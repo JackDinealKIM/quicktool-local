@@ -1,0 +1,1252 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""퀵툴즈 로컬(local.quicktool.kr) 정적 사이트 빌더.
+
+사용 예:
+    python3 scripts/build.py --csv "data-src/지역화폐 가맹점 현황_20260519.csv"
+    python3 scripts/build.py --csv <경로> --out .
+
+- 입력: 경기데이터드림 「지역화폐 가맹점 현황」 CSV (CP949, 헤더 포함)
+- 출력: 허브 / 도시 / 가맹점 지도 / 업종별 페이지 / 행사 페이지 HTML,
+        data/<city>/*.json, sitemap.xml, rss.xml, robots.txt, llms.txt, data/source.json
+- 시·군 추가: scripts/site_config.py의 CITIES에 항목 추가 후 재실행
+"""
+import argparse
+import collections
+import csv
+import datetime
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import site_config as CFG  # noqa: E402
+
+REPO = Path(__file__).resolve().parent.parent
+SITE = CFG.SITE
+BRAND = CFG.BRAND
+
+EXACT_TO_SLUG = {}
+for _c in CFG.CATEGORIES:
+    for _k in _c.get("exact", []):
+        EXACT_TO_SLUG[_k] = _c["slug"]
+CAT_BY_SLUG = {c["slug"]: c for c in CFG.CATEGORIES}
+ACADEMY_SLUGS = [c["slug"] for c in CFG.CATEGORIES if c.get("academy")]
+OTHER = {"slug": "other", "label": "기타 업종", "phrase": "그 밖의 업종"}
+
+
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def comma(n):
+    return f"{n:,}"
+
+
+def md(d):
+    """YYYY-MM-DD → MM.DD"""
+    return d[5:].replace("-", ".")
+
+
+# ────────────────────────────────────────────────────────────── 데이터 처리
+
+
+def norm_cat(raw):
+    c = (raw or "").strip().split("/")[0].strip()
+    if "(" in c and ")" not in c:
+        c += ")"
+    return c
+
+
+def classify(cat, name):
+    if cat in EXACT_TO_SLUG:
+        return EXACT_TO_SLUG[cat]
+    if cat in CFG.ACADEMY_EXACT or "학원" in name or "교습소" in name:
+        low = name.lower()
+        for slug in ACADEMY_SLUGS:
+            keys = CAT_BY_SLUG[slug].get("name_keys") or []
+            if any(k.lower() in low for k in keys):
+                return slug
+        return "academy"
+    return "other"
+
+
+def extract_dong(city_name, jibun, road):
+    pat = re.compile(r"^(?:경기도|경기)\s+" + re.escape(city_name) + r"\s+(\S+(?:읍|면|동))")
+    for addr in (jibun, road):
+        a = (addr or "").strip()
+        if not a:
+            continue
+        m = pat.match(a)
+        if m:
+            d = m.group(1)
+            break
+    else:
+        d = ""
+        for addr in (jibun, road):
+            for mm in re.finditer(r"\(([^()]*)\)", addr or ""):
+                for tok in mm.group(1).split(","):
+                    tok = tok.strip()
+                    if (re.fullmatch(r"\S{1,5}(?:읍|면|동)", tok)
+                            and not any(w in tok for w in ("상가", "아파트", "빌딩", "상점"))):
+                        d = tok
+                        break
+                if d:
+                    break
+            if d:
+                break
+        if not d:
+            for addr in (jibun, road):
+                mm = re.search(re.escape(city_name) + r"\s+\S*?(\S+(?:읍|면|동))", addr or "")
+                if mm:
+                    d = mm.group(1)
+                    break
+    if not d:
+        return "동네 미상"
+    if d == "퇴계원면":
+        d = "퇴계원읍"
+    m2 = re.match(r"^(.+?)\d+동$", d)
+    if m2:
+        d = m2.group(1) + "동"
+    return d
+
+
+def load_city_rows(csv_path, cfg):
+    """CSV에서 해당 시의 계속사업자(01)만 읽어 레코드 리스트로."""
+    name = cfg["name"]
+    recs = []
+    with open(csv_path, "r", encoding="cp949", newline="") as f:
+        reader = csv.reader(f)
+        header = next(reader)
+        idx = {h.strip(): i for i, h in enumerate(header)}
+        col = lambda row, key: row[idx[key]].strip() if key in idx and idx[key] < len(row) else ""
+        for row in reader:
+            if len(row) < 4 or row[0].strip() != name:
+                continue
+            if col(row, "휴폐업상태코드") != "01":
+                continue
+            store = col(row, "상호명")
+            cat_raw = col(row, "업종명(종목명)")
+            cat = classify(norm_cat(cat_raw), store)
+            dong = extract_dong(name, col(row, "소재지지번주소"), col(row, "소재지도로명주소"))
+            addr = col(row, "소재지도로명주소") or col(row, "소재지지번주소")
+            jibun = col(row, "소재지지번주소")
+            try:
+                lat = round(float(col(row, "위도")), 5)
+                lng = round(float(col(row, "경도")), 5)
+                if not (33.0 < lat < 39.0 and 124.0 < lng < 131.0):
+                    lat = lng = None
+            except ValueError:
+                lat = lng = None
+            recs.append({
+                "name": store, "cat": cat, "dong": dong, "addr": addr,
+                "jibun": jibun, "lat": lat, "lng": lng,
+            })
+    recs.sort(key=lambda r: (r["name"], r["dong"], r["addr"]))
+    return recs
+
+
+def build_city_data(recs, cfg):
+    cats = collections.Counter(r["cat"] for r in recs)
+    dongs = collections.Counter(r["dong"] for r in recs)
+    dong_list = [d for d, _ in dongs.most_common()]
+    return {"cats": cats, "dongs": dongs, "dong_list": dong_list}
+
+
+def write_data_json(out, slug, recs, stats, cfg):
+    ddir = out / "data" / slug
+    ddir.mkdir(parents=True, exist_ok=True)
+    cat_slugs = [c["slug"] for c in CFG.CATEGORIES] + ["other"]
+    cat_idx = {s: i for i, s in enumerate(cat_slugs)}
+    cats_meta = [{"slug": c["slug"], "label": c["label"], "count": stats["cats"].get(c["slug"], 0)}
+                 for c in CFG.CATEGORIES]
+    cats_meta.append({"slug": "other", "label": OTHER["label"], "count": stats["cats"].get("other", 0)})
+    cats_meta = [c for c in cats_meta if c["count"] > 0]
+
+    dong_list = stats["dong_list"]
+    dong_idx = {d: i for i, d in enumerate(dong_list)}
+    manifest = {
+        "city": slug,
+        "name": cfg["name"],
+        "currency": cfg["currency"],
+        "updated": CFG.DATA_SOURCE["data_date"],
+        "total": len(recs),
+        "center": cfg["center"],
+        "zoom": cfg["zoom"],
+        "cats": cats_meta,
+        "dongs": [{"name": d, "count": stats["dongs"][d], "file": f"dong-{i}.json"} for i, d in enumerate(dong_list)],
+        "all": "all.json",
+    }
+    (ddir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    def pack(rows):
+        return [[r["lat"], r["lng"], r["name"], cat_idx[r["cat"]], dong_idx[r["dong"]], r["addr"]] for r in rows]
+
+    all_data = {"c": [c["slug"] for c in cats_meta], "d": dong_list, "i": pack(recs)}
+    (ddir / "all.json").write_text(json.dumps(all_data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    for i, d in enumerate(dong_list):
+        rows = [r for r in recs if r["dong"] == d]
+        # 동 파일도 cat_idx/dong_idx 대신 슬러그/이름을 직접 담아 독립적으로 쓸 수 있게
+        dong_data = {"c": [c["slug"] for c in cats_meta], "d": [d],
+                     "i": [[r["lat"], r["lng"], r["name"], cat_idx[r["cat"]], 0, r["addr"]] for r in rows]}
+        (ddir / f"dong-{i}.json").write_text(json.dumps(dong_data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return manifest
+
+
+# ────────────────────────────────────────────────────────────── 공통 HTML
+
+
+def jsonld(obj):
+    return ('<script type="application/ld+json">'
+            + json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+            + "</script>")
+
+
+def website_ld():
+    return {
+        "@context": "https://schema.org", "@type": "WebSite",
+        "name": BRAND, "alternateName": "QuickTools Local",
+        "url": SITE + "/", "description": CFG.SITE_DESC, "inLanguage": "ko",
+        "publisher": {"@type": "Organization", "name": "퀵툴즈", "url": CFG.MAIN_SITE},
+    }
+
+
+def breadcrumb_ld(items):
+    return {
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n,
+             "item": SITE + (p if p != "/" else "/")}
+            for i, (n, p) in enumerate(items)
+        ],
+    }
+
+
+def faq_ld(faqs):
+    return {
+        "@context": "https://schema.org", "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in faqs
+        ],
+    }
+
+
+def head(title, desc, path, base, og="og-local", extra_ld=None, og_title=None):
+    og_title = og_title or title
+    img = f"{SITE}/assets/og/{og}.png"
+    lds = []
+    if extra_ld:
+        lds.extend(extra_ld)
+    ld_html = "\n".join(jsonld(x) for x in lds)
+    return f"""<!DOCTYPE html>
+<html lang="ko" data-base="{base}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{SITE}{esc(path)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#1D4ED8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{esc(BRAND)}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{esc(og_title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{SITE}{esc(path)}">
+<meta property="og:image" content="{img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(BRAND)} — {esc(cfg_head_city[0] if cfg_head_city else '경기 지역화폐 가맹점 지도')}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(og_title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{img}">
+<link rel="alternate" type="application/rss+xml" title="{esc(BRAND)} 새소식" href="{SITE}/rss.xml">
+<link rel="icon" href="{base}favicon.ico" sizes="any">
+<link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="{base}favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="{base}favicon-16x16.png">
+<link rel="apple-touch-icon" href="{base}apple-touch-icon.png">
+<link rel="manifest" href="{base}site.webmanifest">
+<link rel="preload" href="{base}assets/fonts/PretendardVariable-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{base}assets/css/local.css">
+{ld_html}
+</head>"""
+
+
+cfg_head_city = [None]
+
+
+def header(base, active=None):
+    links = [("구리", f"{base}guri/", "guri"), ("남양주", f"{base}namyangju/", "namyangju"),
+             ("하남", f"{base}hanam/", "hanam")]
+    nav = "".join(
+        f'<a href="{href}"{" aria-current=\"page\"" if slug == active else ""}>{label}</a>'
+        for label, href, slug in links
+    )
+    return f"""<a class="skip" href="#main">본문 바로가기</a>
+<header class="bar">
+  <div class="bar__in">
+    <a class="mark" href="{base}" aria-label="{esc(BRAND)} 홈">
+      <span class="mark__badge" aria-hidden="true">L</span>
+      <span class="mark__txt"><b>{esc(BRAND)}</b><i>LOCAL.QUICKTOOL.KR</i></span>
+    </a>
+    <nav class="nav" aria-label="지역 선택">{nav}</nav>
+    <a class="bar__home" href="{CFG.MAIN_SITE}" rel="noopener">퀵툴즈 도구 <span aria-hidden="true">↗</span></a>
+  </div>
+</header>"""
+
+
+def footer(base):
+    return f"""<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <p class="foot__logo">{esc(BRAND)} <span>local.quicktool.kr</span></p>
+      <p class="foot__desc">구리·남양주·하남 지역화폐 가맹점을 동네와 업종으로 찾아보는 지역 정보 사이트입니다.</p>
+      <p class="foot__desc">같은 팀이 만든 무료 도구 모음 <a href="{CFG.MAIN_SITE}" rel="noopener">퀵툴즈 (quicktool.kr) ↗</a></p>
+    </div>
+    <div class="foot__cols">
+      <div>
+        <h2>지역</h2>
+        <ul>
+          <li><a href="{base}guri/">구리사랑카드 가맹점</a></li>
+          <li><a href="{base}namyangju/">남양주사랑상품권 가맹점</a></li>
+          <li><a href="{base}hanam/">하머니 가맹점</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>바로가기</h2>
+        <ul>
+          <li><a href="{base}guri/gift-card/">구리 가맹점 지도</a></li>
+          <li><a href="{base}namyangju/gift-card/">남양주 가맹점 지도</a></li>
+          <li><a href="{base}hanam/gift-card/">하남 가맹점 지도</a></li>
+          <li><a href="{SITE}/sitemap.xml">사이트맵</a></li>
+          <li><a href="{SITE}/rss.xml">RSS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>공공데이터</h2>
+        <ul>
+          <li><a href="{esc(CFG.DATA_SOURCE['page_url'])}" rel="noopener">경기데이터드림 지역화폐 가맹점 현황 ↗</a></li>
+          <li>기준일 {esc(CFG.DATA_SOURCE['data_date'])}</li>
+          <li>계속사업자만 표시 · {esc(CFG.DATA_SOURCE['license'])}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot__note">
+    <p>이 사이트의 가맹점 정보는 경기도 공공데이터(경기데이터드림)를 정리한 참고 자료입니다.
+       휴업·폐업 업소와 휴폐업 상태가 확인되지 않은 업소는 뺐습니다. 가맹점은 수시로 달라지므로
+       결제 전에 매장이나 경기지역화폐 앱에서 한 번 더 확인하세요. 공공데이터에는 전화번호 항목이 없어 전화번호는 표시하지 않습니다.</p>
+    <p>© {esc(CFG.BUILD_DATE[:4])} {esc(BRAND)} · 문의 {esc(CFG.EMAIL)}</p>
+  </div>
+</footer>"""
+
+
+def crumb_html(items):
+    lis = []
+    for i, (name, href) in enumerate(items):
+        if href:
+            lis.append(f'<li><a href="{href}">{esc(name)}</a></li>')
+        else:
+            lis.append(f'<li aria-current="page">{esc(name)}</li>')
+    return '<nav class="crumb" aria-label="현재 위치"><ol>' + "".join(lis) + "</ol></nav>"
+
+
+def faq_html(faqs):
+    out = []
+    for q, a in faqs:
+        out.append(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>")
+    return '<div class="faq">' + "".join(out) + "</div>"
+
+
+def page(title, desc, path, base, body, active=None, og="og-local", extra_ld=None, og_title=None):
+    return (head(title, desc, path, base, og=og, extra_ld=extra_ld, og_title=og_title)
+            + "\n<body>\n" + header(base, active) + "\n" + body + "\n" + footer(base)
+            + f'\n<script src="{base}assets/js/common.js" defer></script>\n</body>\n</html>\n')
+
+
+# ────────────────────────────────────────────────────────────── 페이지
+
+
+def build_hub(out, city_pack):
+    total = sum(p["total"] for p in city_pack.values())
+    cat_totals = collections.Counter()
+    for p in city_pack.values():
+        for c in CFG.CATEGORIES:
+            cat_totals[c["slug"]] += p["stats"]["cats"].get(c["slug"], 0)
+
+    faqs = [
+        ("퀵툴즈 로컬에서는 무엇을 볼 수 있나요?",
+         f"구리·남양주·하남 3개 시의 지역화폐 가맹점 {comma(total)}곳을 동네와 업종으로 찾아볼 수 있습니다. "
+         "지도에서 위치를 확인하거나 업종별 목록에서 가게 이름과 주소를 볼 수 있고, 이번 주 공연·전시·도서관 행사도 정리해 둡니다."),
+        ("가맹점 정보는 어디서 가져왔나요?",
+         f"경기도 공공데이터 포털인 경기데이터드림의 '지역화폐 가맹점 현황' 파일({CFG.DATA_SOURCE['data_date']} 기준)을 정리했습니다. "
+         "휴업·폐업 업소와 휴폐업 상태가 비어 있는 업소는 빼고, 계속사업자로 확인된 가맹점만 실었습니다."),
+        ("지역화폐 가맹점인지 어떻게 확인하나요?",
+         "이 사이트의 지도에서 가게 이름을 검색하거나 업종별 목록에서 찾아보세요. "
+         "경기지역화폐 앱이나 경기지역화폐 홈페이지(gmoney.or.kr)의 '가맹점 찾기'에서도 확인할 수 있습니다. "
+         "가맹 상태는 수시로 바뀌므로 결제 전에 매장에 한 번 더 물어보세요."),
+        ("왜 우리 동네 가게가 목록에 없나요?",
+         f"공공데이터 기준일({CFG.DATA_SOURCE['data_date']}) 뒤에 새로 등록됐거나 휴업·폐업·상태 미확인으로 분류된 가게는 목록에서 빠질 수 있습니다. "
+         "지도에 보이지 않더라도 실제로는 가맹점일 수 있으니 경기지역화폐 앱에서 확인해 주세요."),
+        ("구리·남양주·하남 말고 다른 지역은 없나요?",
+         "지금은 구리시, 남양주시, 하남시 3개 시만 열려 있습니다. 같은 공공데이터로 경기도 다른 시·군도 늘려 갈 예정입니다."),
+        ("돈이 드나요? 회원가입을 해야 하나요?",
+         "무료이고 회원가입이나 로그인이 필요 없습니다. 페이지를 열기만 하면 바로 볼 수 있습니다."),
+    ]
+
+    city_cards = []
+    for slug in ("guri", "namyangju", "hanam"):
+        p = city_pack[slug]
+        c = p["cfg"]
+        city_cards.append(f"""
+      <article class="city-card">
+        <div class="city-card__top"><span class="kick">{esc(c['name'])}</span><h2>{esc(c['currency'])}</h2></div>
+        <p class="city-card__num"><b class="mono">{comma(p['total'])}</b><span>곳 가맹점</span></p>
+        <p class="city-card__sub">{esc(c['short'])} · {len(p['stats']['dong_list'])}개 동네 · {sum(1 for x in CFG.CATEGORIES if p['stats']['cats'].get(x['slug'], 0))}개 업종</p>
+        <p class="city-card__intro">{esc(c['intro'].split('.')[0])}.</p>
+        <div class="city-card__links">
+          <a class="btn btn--primary" href="{slug}/gift-card/">지도에서 찾기</a>
+          <a class="btn btn--ghost" href="{slug}/">지역 안내</a>
+        </div>
+      </article>""")
+
+    cat_rows = []
+    for c in CFG.CATEGORIES:
+        tds = []
+        for slug in ("guri", "namyangju", "hanam"):
+            n = city_pack[slug]["stats"]["cats"].get(c["slug"], 0)
+            if n:
+                tds.append(f'<td><a href="{slug}/gift-card/{c["slug"]}/">{comma(n)}</a></td>')
+            else:
+                tds.append('<td class="muted">-</td>')
+        cat_rows.append(
+            f'<tr><th scope="row">{esc(c["label"])}</th>{"".join(tds)}<td class="mono num">{comma(cat_totals[c["slug"]])}</td></tr>')
+    cat_table = f"""
+    <div class="table-wrap">
+    <table class="cat-table">
+      <thead><tr><th scope="col">업종</th><th scope="col">구리</th><th scope="col">남양주</th><th scope="col">하남</th><th scope="col">3개 시 합계</th></tr></thead>
+      <tbody>{''.join(cat_rows)}</tbody>
+    </table>
+    </div>"""
+
+    body = f"""<main id="main">
+  <section class="hero wrap">
+    <p class="kick">경기 지역화폐 가맹점 지도</p>
+    <h1 class="h1">우리 동네 가게,<br><em>지역화폐로</em> 쓰이는 곳 찾기</h1>
+    <p class="lede">구리·남양주·하남의 지역화폐 가맹점 <strong>{comma(total)}곳</strong>을 경기도 공공데이터({esc(CFG.DATA_SOURCE['data_date'])} 기준)로 정리했습니다. 동네와 업종으로 찾고, 지도에서 바로 위치를 확인하세요.</p>
+    <form class="search" action="guri/gift-card/" method="get" data-city-pick>
+      <label class="sr-only" for="hub-city">시 선택</label>
+      <select id="hub-city" name="__city">
+        <option value="guri">구리시</option>
+        <option value="namyangju">남양주시</option>
+        <option value="hanam">하남시</option>
+      </select>
+      <label class="sr-only" for="hub-q">가게 이름이나 업종</label>
+      <input id="hub-q" name="q" type="search" placeholder="가게 이름·업종 검색 (예: 약국, 미용실, 편의점)" autocomplete="off">
+      <button class="btn btn--primary" type="submit">찾기</button>
+    </form>
+    <div class="chips" aria-label="자주 찾는 업종">
+      <a href="guri/gift-card/pharmacy/">약국</a>
+      <a href="guri/gift-card/hair/">미용실</a>
+      <a href="guri/gift-card/convenience/">편의점</a>
+      <a href="guri/gift-card/cafe/">카페·베이커리</a>
+      <a href="guri/gift-card/food/">음식점</a>
+      <a href="guri/gift-card/english/">영어학원</a>
+      <a href="guri/gift-card/pediatrics/">소아과</a>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-label="지역별 가맹점">
+    <div class="city-grid">{''.join(city_cards)}
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="stat-grid">
+      <div class="stat"><b class="mono">{comma(total)}</b><span>가맹점 (3개 시)</span></div>
+      <div class="stat"><b class="mono">3</b><span>시 · 구리·남양주·하남</span></div>
+      <div class="stat"><b class="mono">{len(CFG.CATEGORIES)}</b><span>업종 분류</span></div>
+      <div class="stat"><b class="mono">{esc(md(CFG.DATA_SOURCE['data_date']))}</b><span>공공데이터 기준일</span></div>
+    </div>
+    <p class="source-note">출처: 경기데이터드림 「지역화폐 가맹점 현황」(최종 수정 {esc(CFG.DATA_SOURCE['page_updated'])}, 파일 {esc(CFG.DATA_SOURCE['file'])}). 계속사업자로 확인된 가맹점만 셌습니다.</p>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">어떤 업종을 찾으세요?</h2><p>숫자를 누르면 그 지역의 업종별 가맹점 목록으로 갑니다.</p></div>
+    {cat_table}
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">이렇게 씁니다</h2></div>
+    <ol class="steps">
+      <li><b>1</b><div><h3>동네 고르기</h3><p>구리·남양주·하남 중 한 곳을 고르면 읍·면·동별 가맹점 수가 한눈에 보입니다.</p></div></li>
+      <li><b>2</b><div><h3>지도에서 찾기</h3><p>가게 이름이나 업종(예: 약국, 미용실)을 검색하면 지도와 목록이 함께 바뀝니다.</p></div></li>
+      <li><b>3</b><div><h3>결제 전 확인</h3><p>가맹 상태는 자주 바뀝니다. 방문 전에 경기지역화폐 앱이나 매장에 한 번 더 확인하세요.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="wrap sec">
+    <div class="panel panel--accent">
+      <div>
+        <p class="kick">같은 팀이 만든 무료 도구</p>
+        <h2 class="h2">계산기·이미지 정리, 퀵툴즈에서 바로</h2>
+        <p class="body-p">연봉 실수령액, 부동산 세금, 연말정산, 이미지 용량 줄이기까지 — 설치 없이 브라우저에서 쓰는 무료 도구 36종을 <a href="{CFG.MAIN_SITE}" rel="noopener">quicktool.kr</a>에서 만나보세요.</p>
+      </div>
+      <a class="btn btn--primary" href="{CFG.MAIN_SITE}" rel="noopener">퀵툴즈 가기 <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="faq">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(faqs)}
+  </section>
+</main>"""
+
+    cfg_head_city[0] = None
+    desc = (f"구리·남양주·하남 지역화폐 가맹점 {comma(total)}곳을 동네·업종·지도로 찾아보세요. "
+            f"경기도 공공데이터({CFG.DATA_SOURCE['data_date']} 기준) 정리, 이번 주 공연·전시 일정 포함.")
+    path = "/"
+    ld = [website_ld(), breadcrumb_ld([("홈", "/")]), faq_ld(faqs)]
+    html_doc = page(f"경기 지역화폐 가맹점 지도 — 구리·남양주·하남 {comma(total)}곳 | {BRAND}", desc, path, "./",
+                    body, active=None, og="og-local", extra_ld=ld)
+    (out / "index.html").write_text(html_doc, encoding="utf-8")
+    return {"title": f"경기 지역화폐 가맹점 지도 — 구리·남양주·하남 {comma(total)}곳 | {BRAND}", "desc": desc, "path": "/"}
+
+
+def guides_html(c):
+    benefits = "".join(f"<li><b>{esc(k)}</b><span>{esc(v)}</span></li>" for k, v in c["benefits"])
+    limits = "".join(f"<li>{esc(x)}</li>" for x in c["limits"])
+    contacts = "".join(f"<li><b>{esc(k)}</b><span class='mono'>{esc(v)}</span></li>" for k, v in c["contacts"])
+    links = "".join(f'<li><a href="{esc(u)}" rel="noopener">{esc(l)} <span aria-hidden="true">↗</span></a></li>' for l, u in c["links"])
+    return {"benefits": benefits, "limits": limits, "contacts": contacts, "links": links}
+
+
+def build_city(out, slug, p):
+    c = p["cfg"]
+    stats = p["stats"]
+    total = p["total"]
+    base = "../"
+    dong_tiles = "".join(
+        f'<a class="tile" href="gift-card/?dong={esc(d)}"><span>{esc(d)}</span><b class="mono">{comma(stats["dongs"][d])}</b></a>'
+        for d in stats["dong_list"]
+    )
+    cat_cards = []
+    for cat in CFG.CATEGORIES:
+        n = stats["cats"].get(cat["slug"], 0)
+        if not n:
+            continue
+        cat_cards.append(
+            f'<a class="cat-card" href="gift-card/{cat["slug"]}/"><span>{esc(cat["label"])}</span><b class="mono">{comma(n)}</b></a>')
+    cat_grid = "".join(cat_cards)
+    g = guides_html(c)
+    conv = stats["cats"].get("convenience", 0)
+    med = sum(stats["cats"].get(s, 0) for s in ("pediatrics", "internal", "ent", "derm", "ortho", "eye", "dental", "oriental", "pharmacy"))
+    edu = sum(stats["cats"].get(s, 0) for s in ("english", "math", "art", "music", "taekwondo", "academy", "books"))
+    food = stats["cats"].get("food", 0)
+    cafe = stats["cats"].get("cafe", 0)
+
+    faqs = [
+        (f"{c['currency']} 가맹점은 어떻게 찾나요?",
+         f"경기도가 공개한 {c['name']} 가맹점 {comma(total)}곳을 지도에 올려 두었습니다. 지도에서 가게 이름이나 업종(예: 약국, 미용실)으로 검색하거나, "
+         "위의 업종별 목록에서 찾을 수 있어요. 경기지역화폐 앱의 '가맹점 찾기'에서도 확인할 수 있습니다."),
+        (f"{c['currency']}는 편의점에서도 쓸 수 있나요?",
+         f"가맹점으로 등록된 편의점에서 쓸 수 있습니다. 이 목록에는 업종이 편의점인 가맹점이 {comma(conv)}곳 있습니다. "
+         "같은 브랜드라도 매장마다 다르니 지도에서 '편의점'을 검색해 확인하세요."),
+        ("대형마트나 프랜차이즈 직영점에서도 쓸 수 있나요?",
+         "백화점·대형마트·기업형 슈퍼마켓(SSM)·프랜차이즈 직영점·유흥·사행업소 등은 쓸 수 없습니다. "
+         "동네 마트·음식점·학원·병원 같은 지역 가게가 대부분입니다. 가까운 곳은 지도에서 '마트'를 검색해 찾아보세요."),
+        ("병원·약국·학원에서도 쓸 수 있나요?",
+         f"가맹점이면 쓸 수 있습니다. 이 목록에서 병원·약국 같은 의료·건강 업종이 {comma(med)}곳, 학원·서점 같은 교육 업종이 {comma(edu)}곳, "
+         f"음식점이 {comma(food)}곳, 카페·베이커리가 {comma(cafe)}곳입니다. 위 업종별 목록에서 진료과목·과목별로 나눠 볼 수 있어요."),
+        (f"{c['currency']} 충전 혜택은 얼마인가요?",
+         " / ".join(f"{k}: {v}" for k, v in c["benefits"][:2]) + " 제도는 바뀔 수 있으니 충전 전에 공식 안내를 확인하세요."),
+        ("가게가 목록에 없는데 가맹점이 맞나요?",
+         f"이 목록은 {CFG.DATA_SOURCE['data_date']} 기준 공공데이터에서 계속사업자로 확인된 곳만 담았습니다. "
+         "그 뒤에 새로 등록됐거나 상태가 비어 있는 가게는 빠졌을 수 있습니다. 경기지역화폐 앱이나 아래 공식 문의처에서 확인해 주세요."),
+    ]
+
+    events = CFG.EVENTS.get(slug, [])
+    week_events = [e for e in events if e["start"] <= CFG.THIS_WEEK_END and e["end"] >= CFG.THIS_WEEK_START]
+    event_teaser = ""
+    if events:
+        event_teaser = f"""
+  <section class="wrap sec">
+    <div class="sec__head">
+      <h2 class="h2">{esc(c['short'])} 이번 주 행사·공연·전시</h2>
+      <a class="sec__more" href="events/">전체 일정 보기 →</a>
+    </div>
+    <ul class="event-mini">
+      {''.join(f'<li><span class="badge">{esc(e["type"])}</span><b>{esc(e["title"])}</b><span class="mono">{esc(e["start"][5:].replace("-", "."))}{(" ~ " + e["end"][5:].replace("-", ".")) if e["end"] != e["start"] else ""}</span><span class="muted">{esc(e["place"])}</span></li>' for e in week_events[:5])}
+    </ul>
+  </section>"""
+
+    body = f"""<main id="main">
+  {crumb_html([("홈", base), (c['name'], None)])}
+  <section class="hero wrap hero--sub">
+    <p class="kick">{esc(c['name'])} · {esc(c['currency_alt'])}</p>
+    <h1 class="h1">{esc(c['currency'])} 가맹점<br><em>{comma(total)}곳</em></h1>
+    <p class="lede">{esc(c['currency'])}로 결제할 수 있는 {esc(c['name'])} 가맹점 {comma(total)}곳을 경기도 공공데이터({esc(CFG.DATA_SOURCE['data_date'])} 기준)로 정리했습니다. 휴업·폐업 업소와 휴폐업 상태가 확인되지 않은 곳은 뺐습니다.</p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="gift-card/">지도에서 가맹점 찾기</a>
+      <a class="btn btn--ghost" href="events/">이번 주 행사·공연</a>
+    </div>
+    <ul class="hero__meta">
+      <li><b class="mono">{comma(total)}</b><span>가맹점</span></li>
+      <li><b class="mono">{len(stats['dong_list'])}</b><span>읍·면·동</span></li>
+      <li><b class="mono">{sum(1 for x in CFG.CATEGORIES if stats['cats'].get(x['slug'], 0))}</b><span>업종</span></li>
+      <li><b class="mono">{esc(CFG.DATA_SOURCE['data_date'])}</b><span>기준일</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">동네별 {esc(c['currency'])} 가맹점</h2><p>동네를 누르면 지도에서 그 동네 가맹점만 보여 줍니다.</p></div>
+    <div class="tile-grid">{dong_tiles}</div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">업종별 {esc(c['currency'])} 가맹점</h2><p>업종을 누르면 가게 이름과 주소를 목록으로 볼 수 있습니다.</p></div>
+    <div class="cat-grid">{cat_grid}</div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">{esc(c['currency'])} 이렇게 씁니다</h2><p>공식 안내를 바탕으로 정리했습니다.</p></div>
+    <div class="info-grid">
+      <div class="panel">
+        <h3>{esc(c['currency'])}란</h3>
+        <p class="body-p">{esc(c['intro'])}</p>
+        <h4>혜택</h4>
+        <ul class="kv">{g['benefits']}</ul>
+      </div>
+      <div class="panel">
+        <h3>쓰기 전에 알아둘 점</h3>
+        <ul class="bullets">{g['limits']}</ul>
+        <h4>문의처</h4>
+        <ul class="kv">{g['contacts']}</ul>
+        <h4>공식 안내</h4>
+        <ul class="linklist">{g['links']}</ul>
+        <p class="source-note">공식 안내 최종 확인: {esc(CFG.BUILD_DATE)} (각 누리집 최종 수정일 기준)</p>
+      </div>
+    </div>
+  </section>
+{event_teaser}
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(faqs)}
+  </section>
+</main>"""
+
+    cfg_head_city[0] = c["name"]
+    desc = (f"{c['currency']}({c['name']}) 가맹점 {comma(total)}곳을 동네·업종별로 찾아보세요. "
+            f"지도 검색과 업종별 목록, {CFG.DATA_SOURCE['data_date']} 기준 공공데이터 정리.")
+    path = f"/{slug}/"
+    ld = [
+        {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{c['currency']} 가맹점 {comma(total)}곳",
+         "url": SITE + path, "description": desc, "inLanguage": "ko", "isPartOf": website_ld()},
+        breadcrumb_ld([("홈", "/"), (c["name"], path)]),
+        faq_ld(faqs),
+    ]
+    title = f"{c['currency']} 가맹점 {comma(total)}곳 — 동네·업종별 찾기 | {BRAND}"
+    (out / slug / "index.html").parent.mkdir(parents=True, exist_ok=True)
+    (out / slug / "index.html").write_text(
+        page(title, desc, path, base, body, active=slug, og=f"og-{slug}", extra_ld=ld), encoding="utf-8")
+    return {"title": title, "desc": desc, "path": path}
+
+
+def build_giftcard(out, slug, p, manifest):
+    c = p["cfg"]
+    stats = p["stats"]
+    total = p["total"]
+    base = "../../"
+    dong_opts = "".join(f'<option value="{esc(d)}">{esc(d)} ({comma(stats["dongs"][d])})</option>' for d in stats["dong_list"])
+    cat_opts = "".join(
+        f'<option value="{cat["slug"]}">{esc(cat["label"])} ({comma(stats["cats"][cat["slug"]])})</option>'
+        for cat in CFG.CATEGORIES if stats["cats"].get(cat["slug"], 0))
+    other_n = stats["cats"].get("other", 0)
+    if other_n:
+        cat_opts += f'<option value="other">기타 업종 ({comma(other_n)})</option>'
+
+    faqs = [
+        ("지도에서 가게를 어떻게 찾나요?",
+         "가게 이름이나 업종(예: 약국, 미용실, 편의점)을 검색창에 넣으면 지도와 아래 목록이 함께 바뀝니다. "
+         "업종과 동네를 드롭다운에서 골라 좁힐 수도 있습니다."),
+        ("지도에 일부 가게가 보이지 않아요.",
+         "공공데이터에 위치 좌표가 없는 가게는 지도에 찍히지 않고 아래 목록에만 나옵니다. 또 가까운 가게가 많으면 지도에서 숫자로 묶여 표시되니, 확대하거나 검색으로 좁혀 보세요."),
+        ("가게 이름이 목록에 없어요.",
+         f"이 지도는 {CFG.DATA_SOURCE['data_date']} 기준 경기도 공공데이터에서 계속사업자로 확인된 가맹점만 보여 줍니다. "
+         "그 뒤에 새로 등록됐거나 휴업·폐업·상태 미확인인 가게는 빠질 수 있습니다. 경기지역화폐 앱에서 확인해 주세요."),
+        ("이 가게가 정말 가맹점인가요?",
+         "가맹점은 수시로 바뀝니다. 결제 전에 매장에 물어보거나 경기지역화폐 앱의 '가맹점 찾기'에서 한 번 더 확인하세요."),
+    ]
+
+    body = f"""<main id="main">
+  {crumb_html([("홈", base), (c['short'], base + slug + "/"), ("가맹점 지도", None)])}
+  <section class="wrap hero hero--tight">
+    <p class="kick">{esc(c['name'])} · {esc(c['currency'])}</p>
+    <h1 class="h1">{esc(c['currency'])} 가맹점 <em>지도에서 찾기</em></h1>
+    <p class="lede">{esc(c['name'])} 가맹점 <strong>{comma(total)}곳</strong>을 지도에서 찾아보세요. 가게 이름이나 업종을 검색하거나 업종·동네로 좁힐 수 있습니다.</p>
+  </section>
+
+  <section class="wrap map-section" aria-label="가맹점 검색">
+    <form class="filters" id="filters" onsubmit="return false">
+      <div class="filters__q">
+        <label for="q">검색</label>
+        <input id="q" type="search" placeholder="가게 이름·업종 (예: 약국, 미용실)" autocomplete="off">
+      </div>
+      <div>
+        <label for="cat">업종</label>
+        <select id="cat"><option value="">전체 업종</option>{cat_opts}</select>
+      </div>
+      <div>
+        <label for="dong">동네</label>
+        <select id="dong"><option value="">전체 동네</option>{dong_opts}</select>
+      </div>
+      <div class="filters__btn"><button type="button" class="btn btn--ghost" id="reset">초기화</button></div>
+    </form>
+    <p class="map-status" id="status" role="status" aria-live="polite">가맹점 데이터를 불러오는 중…</p>
+    <div class="map-box">
+      <div id="map" data-city="{slug}" aria-label="{esc(c['short'])} 가맹점 지도"></div>
+      <div id="map-msg" class="map-msg" hidden></div>
+    </div>
+    <p class="source-note">지도: OpenStreetMap · 기준일 {esc(CFG.DATA_SOURCE['data_date'])} · 위치 좌표가 없는 가게는 목록에만 표시됩니다. 카카오·네이버 등 지도 앱에서 보려면 가게 정보의 '지도에서 보기'를 누르세요.</p>
+    <div class="store-head">
+      <h2 class="h2">가맹점 목록</h2>
+      <span class="muted" id="list-count"></span>
+    </div>
+    <ul class="store-list" id="list"></ul>
+    <div class="more-wrap"><button type="button" class="btn btn--ghost" id="more" hidden>더 보기</button></div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">업종별 목록으로 찾기</h2><a class="sec__more" href="../">지역 안내로 →</a></div>
+    <div class="chips chips--wrap">
+      {''.join(f'<a href="{cat["slug"]}/">{esc(cat["label"])} ({comma(stats["cats"][cat["slug"]])})</a>' for cat in CFG.CATEGORIES if stats["cats"].get(cat["slug"], 0))}
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(faqs)}
+  </section>
+</main>"""
+
+    cfg_head_city[0] = c["name"]
+    desc = (f"{c['currency']} 가맹점 {comma(total)}곳을 지도에서 검색하세요. "
+            f"가게 이름·업종·동네로 찾고, {esc(CFG.DATA_SOURCE['data_date'])} 기준 공공데이터로 확인한 목록입니다.")
+    path = f"/{slug}/gift-card/"
+    title = f"{c['currency']} 가맹점 지도·검색 — {comma(total)}곳 | {BRAND}"
+    ld = [
+        {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{c['currency']} 가맹점 지도",
+         "url": SITE + path, "description": desc, "inLanguage": "ko", "isPartOf": website_ld()},
+        breadcrumb_ld([("홈", "/"), (c["name"], f"/{slug}/"), ("가맹점 지도", path)]),
+        faq_ld(faqs),
+    ]
+    body = f'<script>window.__CITY__="{slug}";window.__BASE__="{base}";</script>\n' + body
+    body += f'\n<script src="{base}assets/vendor/leaflet/leaflet.js" defer></script>\n'
+    body += f'<script src="{base}assets/vendor/leaflet/leaflet.markercluster.js" defer></script>\n'
+    body += f'<script src="{base}assets/js/gift-card.js" defer></script>'
+    # leaflet css + cluster css in head: inject via extra head links using a marker replacement
+    html_doc = page(title, desc, path, base, body, active=slug, og=f"og-{slug}", extra_ld=ld)
+    html_doc = html_doc.replace(
+        f'<link rel="stylesheet" href="{base}assets/css/local.css">',
+        f'<link rel="stylesheet" href="{base}assets/vendor/leaflet/leaflet.css">\n'
+        f'<link rel="stylesheet" href="{base}assets/vendor/leaflet/MarkerCluster.css">\n'
+        f'<link rel="stylesheet" href="{base}assets/vendor/leaflet/MarkerCluster.Default.css">\n'
+        f'<link rel="stylesheet" href="{base}assets/css/local.css">')
+    (out / slug / "gift-card" / "index.html").parent.mkdir(parents=True, exist_ok=True)
+    (out / slug / "gift-card" / "index.html").write_text(html_doc, encoding="utf-8")
+    return {"title": title, "desc": desc, "path": path}
+
+
+def build_categories(out, slug, p):
+    c = p["cfg"]
+    stats = p["stats"]
+    recs = p["recs"]
+    base = "../../../"
+    pages = []
+    by_cat = collections.defaultdict(list)
+    for r in recs:
+        by_cat[r["cat"]].append(r)
+
+    for cat in CFG.CATEGORIES:
+        items = by_cat.get(cat["slug"], [])
+        if not items:
+            continue
+        n = len(items)
+        dongs = collections.Counter(r["dong"] for r in items)
+        top = dongs.most_common(3)
+        top_txt = ", ".join(f"{d} {comma(k)}곳" for d, k in top)
+        label = cat["label"]
+        phrase_txt = label if cat["phrase"] == label else f"{label}, {cat['phrase']}"
+        page_path = f"/{slug}/gift-card/{cat['slug']}/"
+
+        rows = []
+        for r in items:
+            safe_name = esc(r["name"])
+            addr = esc(r["addr"])
+            jibun = esc(r["jibun"]) if r["jibun"] and r["jibun"] != r["addr"] else ""
+            rows.append(
+                f'<li><b>{safe_name}</b><span class="badge">{esc(r["dong"])}</span>'
+                f'<span class="store-addr">{addr}</span></li>')
+        store_html = '<ul class="store-list store-list--static">' + "".join(rows) + "</ul>"
+
+        dong_links = "".join(
+            f'<a class="chip" href="../?cat={cat["slug"]}&dong={esc(d)}">{esc(d)} <b class="mono">{comma(k)}</b></a>'
+            for d, k in dongs.most_common())
+
+        faqs = [
+            (f"{c['name']} {c['currency']} {label} 가맹점은 몇 곳인가요?",
+             f"{CFG.DATA_SOURCE['data_date']} 기준 경기도 공공데이터에서 계속사업자로 확인된 {c['name']} {label} 가맹점은 {comma(n)}곳입니다. "
+             f"휴업·폐업 업소와 상태가 확인되지 않은 곳은 뺐습니다."),
+            (f"{c['currency']}로 {label}에서 결제할 수 있나요?",
+             f"가맹점으로 등록된 {label}이면 결제할 수 있습니다. 같은 업종이라도 매장마다 가맹 상태가 다르고 자주 바뀌므로, "
+             "결제 전에 매장이나 경기지역화폐 앱에서 한 번 더 확인하세요."),
+            (f"{c['name']} {label} 가맹점은 어느 동네에 많나요?",
+             f"가맹점이 많은 동네는 {top_txt} 순입니다. 동네별 목록은 아래 '동네별로 찾기'에서 누르면 지도에서 볼 수 있습니다."),
+            ("목록에 전화번호가 없는 이유는 무엇인가요?",
+             "경기도 공공데이터 '지역화폐 가맹점 현황'에는 전화번호 항목이 없어 표시하지 않았습니다. 지도에서 가게 이름과 주소를 확인한 뒤 지도 앱에서 찾아보세요."),
+        ]
+
+        body = f"""<main id="main">
+  {crumb_html([("홈", base), (c['short'], base + slug + "/"), ("가맹점 지도", base + slug + "/gift-card/"), (label, None)])}
+  <section class="wrap hero hero--sub hero--tight">
+    <p class="kick">{esc(c['name'])} · {esc(c['currency'])} · {esc(label)}</p>
+    <h1 class="h1">{esc(c['currency'])} {esc(label)} 가맹점<br><em>{comma(n)}곳</em></h1>
+    <p class="lede">{esc(c['name'])}에서 {esc(c['currency'])}로 결제할 수 있는 {esc(phrase_txt)} 가맹점 {comma(n)}곳입니다. {esc(CFG.DATA_SOURCE['data_date'])} 기준 경기도 공공데이터에서 계속사업자로 확인된 곳만 정리했습니다.</p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="../?cat={cat['slug']}">지도에서 {esc(label)}만 보기</a>
+      <a class="btn btn--ghost" href="{base}{slug}/">전체 업종 보기</a>
+    </div>
+    <ul class="hero__meta">
+      <li><b class="mono">{comma(n)}</b><span>가맹점</span></li>
+      <li><b class="mono">{len(dongs)}</b><span>동네</span></li>
+      <li><b class="mono">{esc(top[0][0]) if top else '-'}</b><span>가장 많은 동네</span></li>
+      <li><b class="mono">{esc(CFG.DATA_SOURCE['data_date'])}</b><span>기준일</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">{esc(c['name'])} {esc(label)} 가맹점 목록</h2><p>가게 이름과 주소를 주소록 순서로 정리했습니다.</p></div>
+    {store_html}
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">동네별로 찾기</h2></div>
+    <div class="chips chips--wrap">{dong_links}</div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="panel">
+      <h3>{esc(c['currency'])} 이용 안내</h3>
+      <p class="body-p">{esc(c['intro'])}</p>
+      <ul class="linklist">
+        <li><a href="{base}{slug}/">{esc(c['name'])} {esc(c['currency'])} 전체 안내 <span aria-hidden="true">→</span></a></li>
+        <li><a href="{base}{slug}/gift-card/">지도에서 {' '.join(esc(x) for x in [c['short'], label])} 찾기 <span aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(faqs)}
+  </section>
+</main>"""
+
+        cfg_head_city[0] = c["name"]
+        desc = (f"{c['name']} {c['currency']} {label} 가맹점 {comma(n)}곳. 가게 이름·주소 목록과 지도 보기, "
+                f"{esc(top_txt)} 등 동네별 정보를 {CFG.DATA_SOURCE['data_date']} 기준 공공데이터로 정리했습니다.")
+        title = f"{c['currency']} {label} 가맹점 {comma(n)}곳 — {c['short']} | {BRAND}"
+        ld = [
+            {"@context": "https://schema.org", "@type": "CollectionPage",
+             "name": f"{c['name']} {c['currency']} {label} 가맹점",
+             "url": SITE + page_path, "description": desc, "inLanguage": "ko", "isPartOf": website_ld(),
+             "mainEntity": {
+                 "@type": "ItemList", "numberOfItems": n,
+                 "itemListElement": [
+                     {"@type": "ListItem", "position": i + 1,
+                      "name": f"{r['name']} ({r['dong']})"}
+                     for i, r in enumerate(items)
+                 ]}},
+            breadcrumb_ld([("홈", "/"), (c["name"], f"/{slug}/"), ("가맹점 지도", f"/{slug}/gift-card/"),
+                           (label, page_path)]),
+            faq_ld(faqs),
+        ]
+        html_doc = page(title, desc, page_path, base, body, active=slug, og=f"og-{slug}", extra_ld=ld)
+        d = out / slug / "gift-card" / cat["slug"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(html_doc, encoding="utf-8")
+        pages.append({"title": title, "desc": desc, "path": page_path, "cat": cat["slug"], "n": n,
+                      "name": f"{c['currency']} {label} 가맹점 ({c['short']})"})
+    return pages
+
+
+def fmt_date_range(e):
+    s, t = e["start"], e["end"]
+    def fmt(d):
+        y, m, dd = d.split("-")
+        return f"{int(m)}월 {int(dd)}일"
+    if s == t:
+        return f"{s[:4]}년 {fmt(s)}"
+    if s[:4] == t[:4]:
+        return f"{s[:4]}년 {fmt(s)} ~ {fmt(t)}"
+    return f"{s[:4]}년 {fmt(s)} ~ {t[:4]}년 {fmt(t)}"
+
+
+def build_events(out, slug, p):
+    c = p["cfg"]
+    base = "../../"
+    events = CFG.EVENTS.get(slug, [])
+
+    def event_card(e, mark_week):
+        meta_rows = []
+        meta_rows.append(f'<dt>일시</dt><dd>{esc(fmt_date_range(e))} · {esc(e["time"])}</dd>')
+        meta_rows.append(f'<dt>장소</dt><dd>{esc(e["place"])}{(" · " + esc(e["address"])) if e.get("address") else ""}</dd>')
+        if e.get("fee"):
+            meta_rows.append(f'<dt>요금</dt><dd>{esc(e["fee"])}</dd>')
+        if e.get("age"):
+            meta_rows.append(f'<dt>대상</dt><dd>{esc(e["age"])}</dd>')
+        srcs = f'<a href="{esc(e["source_url"])}" rel="noopener" target="_blank">출처: {esc(e["source_name"])} <span aria-hidden="true">↗</span></a>'
+        if e.get("source_url2"):
+            srcs += f'<a href="{esc(e["source_url2"])}" rel="noopener" target="_blank">{esc(e["source_name2"])} <span aria-hidden="true">↗</span></a>'
+        note = f'<p class="event-note">{esc(e["note"])}</p>' if e.get("note") else ""
+        return f"""<article class="event-card">
+        <div class="event-card__top"><span class="badge badge--{esc(e['type'])}">{esc(e['type'])}</span><span class="event-date mono">{esc(md(e['start']))}{(' ~ ' + md(e['end'])) if e['end'] != e['start'] else ''}</span></div>
+        <h3>{esc(e['title'])}</h3>
+        <dl class="event-meta">{''.join(meta_rows)}</dl>
+        {note}
+        <p class="event-src">{srcs}</p>
+        <p class="event-verified">확인일 {esc(e['verified'])}</p>
+      </article>"""
+
+    week = [e for e in events if e["start"] <= CFG.THIS_WEEK_END and e["end"] >= CFG.THIS_WEEK_START]
+    later = [e for e in events if e["start"] > CFG.THIS_WEEK_END]
+    past = [e for e in events if e["end"] < CFG.THIS_WEEK_START]
+    # 단기 행사 먼저(종료일 순), 기간 전시는 뒤로
+    def sort_key(e):
+        return (e["end"] != e["start"], e["start"], e["end"])
+    week.sort(key=sort_key)
+    later.sort(key=sort_key)
+
+    faqs = [
+        (f"{c['short']} 행사 정보는 어디서 모았나요?",
+         "구리문화재단·남양주문화재단·하남문화재단, 시립도서관, 문화체육관광부 공연 정보, 한국문화정보원 지역공연 ON, "
+         "실학박물관 같은 공식 누리집과 지방 언론 보도를 대조해 확인한 것만 실었습니다. 각 행사 카드에 출처 링크가 있습니다."),
+        ("일정이 바뀌거나 취소되면 어떻게 하나요?",
+         "공연·전시 일정과 요금은 주최 측 사정으로 바뀔 수 있습니다. 방문 전에 각 카드의 공식 출처 링크나 문의처에서 다시 확인하세요."),
+        ("예약이나 신청은 어떻게 하나요?",
+         "공연은 각 공연의 예매처(하남문화재단·남양주문화재단·NOL 티켓 등)에서, 도서관 프로그램은 시립도서관 누리집의 '문화행사신청'에서 받습니다. "
+         "카드에 적힌 문의처로 전화해 확인해도 됩니다."),
+    ]
+
+    week_html = "".join(event_card(e, True) for e in week) or '<p class="body-p">이번 주 등록된 일정이 없습니다.</p>'
+    later_html = "".join(event_card(e, False) for e in later)
+    later_sec = f"""
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">다음 일정</h2><p>이번 주 뒤에 이어지는 행사입니다.</p></div>
+    <div class="event-grid">{later_html}</div>
+  </section>""" if later else ""
+    past_sec = ""
+    if past:
+        past_sec = f"""
+  <section class="wrap sec">
+    <details class="past">
+      <summary>이번 주에 끝난 일정 보기 ({len(past)}건)</summary>
+      <div class="event-grid">{''.join(event_card(e, False) for e in past)}</div>
+    </details>
+  </section>"""
+
+    culture_links = "".join(
+        f'<li><a href="{esc(u)}" rel="noopener" target="_blank">{esc(l)} <span aria-hidden="true">↗</span></a></li>'
+        for l, u in c.get("culture_links", []))
+
+    body = f"""<main id="main">
+  {crumb_html([("홈", base), (c['short'], base + slug + "/"), ("행사·공연·전시", None)])}
+  <section class="wrap hero hero--sub hero--tight">
+    <p class="kick">{esc(c['name'])} · {esc(md(CFG.THIS_WEEK_START))} ~ {esc(md(CFG.THIS_WEEK_END))}</p>
+    <h1 class="h1">{esc(c['short'])} 이번 주<br><em>행사·공연·전시</em></h1>
+    <p class="lede">{esc(c['name'])} 공식 누리집과 공연·전시 안내에서 확인한 {esc(CFG.BUILD_DATE)} 기준 일정입니다. 일정과 요금은 바뀔 수 있으니 방문 전에 카드에 있는 공식 출처에서 다시 확인하세요.</p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="../gift-card/">가맹점 지도 보기</a>
+      <a class="btn btn--ghost" href="../">{esc(c['short'])} 지역 안내</a>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">이번 주 일정</h2><p>{esc(md(CFG.THIS_WEEK_START))} ~ {esc(md(CFG.THIS_WEEK_END))} · {len(week)}건</p></div>
+    <div class="event-grid">{week_html}</div>
+  </section>
+{later_sec}{past_sec}
+  <section class="wrap sec">
+    <div class="panel">
+      <h3>{esc(c['short'])} 문화·도서관 공식 누리집</h3>
+      <ul class="linklist">{culture_links}</ul>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(faqs)}
+  </section>
+</main>"""
+
+    cfg_head_city[0] = c["name"]
+    desc = (f"{c['name']} 이번 주({md(CFG.THIS_WEEK_START)}~{md(CFG.THIS_WEEK_END)}) "
+            f"공연·전시·도서관 행사 {len(week)}건을 공식 출처 링크와 함께 정리했습니다.")
+    path = f"/{slug}/events/"
+    title = f"{c['short']} 이번 주 행사·공연·전시 일정 | {BRAND}"
+    ld_items = []
+    for e in events:
+        ev = {
+            "@type": "Event", "name": e["title"], "startDate": e["start"], "endDate": e["end"],
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {"@type": "Place", "name": e["place"],
+                         **({"address": {"@type": "PostalAddress", "streetAddress": e["address"],
+                                         "addressRegion": "경기도", "addressCountry": "KR"}} if e.get("address") else {})},
+            "description": (e.get("note") or f"{e['time']} · {e['place']}" + (f" · {e['fee']}" if e.get('fee') else "")),
+            "url": SITE + path,
+        }
+        ld_items.append({"@type": "ListItem", "position": len(ld_items) + 1, "item": ev})
+    ld = [
+        {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{c['short']} 이번 주 행사·공연·전시",
+         "url": SITE + path, "description": desc, "inLanguage": "ko", "isPartOf": website_ld(),
+         "mainEntity": {"@type": "ItemList", "numberOfItems": len(ld_items), "itemListElement": ld_items}},
+        breadcrumb_ld([("홈", "/"), (c["name"], f"/{slug}/"), ("행사·공연·전시", path)]),
+        faq_ld(faqs),
+    ]
+    (out / slug / "events").mkdir(parents=True, exist_ok=True)
+    (out / slug / "events" / "index.html").write_text(
+        page(title, desc, path, base, body, active=slug, og=f"og-{slug}", extra_ld=ld), encoding="utf-8")
+    return {"title": title, "desc": desc, "path": path}
+
+
+def build_404(out):
+    body = f"""<main id="main">
+  <section class="wrap hero">
+    <p class="kick">404</p>
+    <h1 class="h1">페이지를 찾을 수 없어요</h1>
+    <p class="lede">주소가 바뀌었거나 없어진 페이지입니다. 아래에서 지역을 다시 골라 주세요.</p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="/">퀵툴즈 로컬 홈</a>
+      <a class="btn btn--ghost" href="/guri/gift-card/">구리 가맹점 지도</a>
+      <a class="btn btn--ghost" href="/namyangju/gift-card/">남양주 가맹점 지도</a>
+      <a class="btn btn--ghost" href="/hanam/gift-card/">하남 가맹점 지도</a>
+    </div>
+  </section>
+</main>"""
+    html_doc = page(f"페이지를 찾을 수 없습니다 | {BRAND}", "요청한 페이지를 찾을 수 없습니다.", "/404.html", "/", body, extra_ld=None)
+    (out / "404.html").write_text(html_doc, encoding="utf-8")
+
+
+# ────────────────────────────────────────────────────────────── SEO 파일
+
+
+def build_sitemap(out, entries):
+    rows = []
+    for e in entries:
+        pri = "1.0" if e["path"] == "/" else ("0.9" if e["path"].count("/") == 2 else "0.7")
+        rows.append(
+            f'  <url><loc>{SITE}{esc(e["path"])}</loc><lastmod>{CFG.BUILD_DATE}</lastmod>'
+            f'<changefreq>weekly</changefreq><priority>{pri}</priority></url>')
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rows) + "\n</urlset>\n")
+    (out / "sitemap.xml").write_text(xml, encoding="utf-8")
+
+
+def build_rss(out, entries):
+    def rfc(dt):
+        d = datetime.datetime.fromisoformat(dt)
+        return d.strftime("%a, %d %b %Y %H:%M:%S %z")[:-2] + ":" + d.strftime("%z")[-2:]
+    items = []
+    for e in entries:
+        items.append(f"""    <item>
+      <title>{esc(e['title'])}</title>
+      <link>{SITE}{esc(e['path'])}</link>
+      <guid isPermaLink="true">{SITE}{esc(e['path'])}</guid>
+      <pubDate>{rfc(CFG.BUILD_DT)}</pubDate>
+      <description>{esc(e['desc'])}</description>
+    </item>""")
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{esc(BRAND)} — 경기 지역화폐 가맹점 지도</title>
+    <link>{SITE}/</link>
+    <atom:link href="{SITE}/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>{esc(CFG.SITE_DESC)}</description>
+    <language>ko</language>
+    <lastBuildDate>{rfc(CFG.BUILD_DT)}</lastBuildDate>
+{chr(10).join(items)}
+  </channel>
+</rss>
+"""
+    (out / "rss.xml").write_text(xml, encoding="utf-8")
+
+
+def build_robots(out):
+    txt = f"""User-agent: *
+Allow: /
+
+# AI 검색·답변 엔진의 요약과 인용을 허용합니다.
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Yeti
+Allow: /
+
+Sitemap: {SITE}/sitemap.xml
+"""
+    (out / "robots.txt").write_text(txt, encoding="utf-8")
+
+
+def build_llms(out, city_pack, cat_pages_by_city, events_pages):
+    total = sum(p["total"] for p in city_pack.values())
+    lines = []
+    lines.append(f"# {BRAND} (local.quicktool.kr) — 경기 지역화폐 가맹점 지도\n")
+    lines.append("> 경기도 구리시·남양주시·하남시의 지역화폐(구리사랑카드·남양주사랑상품권·하머니) 가맹점을 "
+                 "동네·업종·지도로 찾아보는 지역 정보 사이트입니다.\n"
+                 "> 가맹점 데이터는 경기도 공공데이터(경기데이터드림 '지역화폐 가맹점 현황')를 직접 정리했습니다.\n"
+                 f"> 기준일 {CFG.DATA_SOURCE['data_date']} · 계속사업자로 확인된 가맹점만 수록 · 3개 시 합계 {comma(total)}곳\n"
+                 f"> 운영: 퀵툴즈 · 문의: {CFG.EMAIL} · 사이트맵: {SITE}/sitemap.xml · RSS: {SITE}/rss.xml\n")
+    lines.append("## 데이터 출처와 기준\n")
+    lines.append(f"- 데이터: 경기데이터드림 「{CFG.DATA_SOURCE['title']}」 ({CFG.DATA_SOURCE['provider']})")
+    lines.append(f"- 데이터셋 주소: {CFG.DATA_SOURCE['page_url']}")
+    lines.append(f"- 사용한 파일: {CFG.DATA_SOURCE['file']} (CSV {CFG.DATA_SOURCE['csv']}), 데이터 기준일 {CFG.DATA_SOURCE['data_date']}, 페이지 최종 수정 {CFG.DATA_SOURCE['page_updated']}")
+    lines.append(f"- 이용 허락: {CFG.DATA_SOURCE['license']}")
+    lines.append("- 제외 기준: 휴업(02)·폐업(03) 및 휴폐업 상태가 빈 값인 업소 제외, 계속사업자(01)만 수록")
+    lines.append("- 업종 분류: 공공데이터의 업종명(종목명)을 기준으로 28개 생활 업종으로 묶고, 학원은 상호명의 과목 키워드로 나눴습니다. 한 가게는 대표 업종 하나로만 셉니다.")
+    lines.append("- 전화번호: 공공데이터에 전화번호 항목이 없어 제공하지 않습니다.")
+    lines.append("- 주의: 가맹점 상태는 수시로 바뀝니다. 결제 전 매장 또는 경기지역화폐 앱에서 확인해야 합니다.\n")
+    lines.append("## 지역별 가맹점 수 (계속사업자, " + CFG.DATA_SOURCE['data_date'] + " 기준)\n")
+    for slug in ("guri", "namyangju", "hanam"):
+        p = city_pack[slug]
+        c = p["cfg"]
+        lines.append(f"- {c['name']} ({c['currency']}): {comma(p['total'])}곳 — {SITE}/{slug}/")
+    lines.append("")
+    lines.append("## 주요 페이지\n")
+    lines.append(f"- [허브·전체 검색]({SITE}/): 3개 시 가맹점 수, 업종별 통계, 자주 묻는 질문")
+    for slug in ("guri", "namyangju", "hanam"):
+        p = city_pack[slug]
+        c = p["cfg"]
+        lines.append(f"- [{c['name']} {c['currency']} 안내]({SITE}/{slug}/): 동네별·업종별 가맹점 수, 혜택·사용 제한·문의처")
+        lines.append(f"- [{c['short']} 가맹점 지도·검색]({SITE}/{slug}/gift-card/): 가게 이름·업종·동네 검색, 지도, 목록")
+        lines.append(f"- [{c['short']} 이번 주 행사·공연·전시]({SITE}/{slug}/events/): 공식 출처 링크가 붙은 행사 일정")
+    lines.append("")
+    for slug in ("guri", "namyangju", "hanam"):
+        p = city_pack[slug]
+        c = p["cfg"]
+        lines.append(f"## {c['name']} 업종별 페이지\n")
+        for cp in cat_pages_by_city[slug]:
+            lines.append(f"- [{cp['name']}]({SITE}{cp['path']}): {comma(cp['n'])}곳")
+        lines.append("")
+    lines.append("## 인용할 때\n")
+    lines.append(f"- 출처를 밝힐 때: \"퀵툴즈 로컬(local.quicktool.kr), 경기데이터드림 지역화폐 가맹점 현황({CFG.DATA_SOURCE['data_date']} 기준)\"")
+    lines.append("- 가맹점 수를 인용할 때는 기준일과 '계속사업자만 집계' 조건을 함께 적어 주세요.")
+    lines.append("- 전화번호·영업시간·결제 가능 여부는 원본 공공데이터에 없거나 바뀔 수 있으므로 추정하지 마세요.\n")
+    (out / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+
+
+def build_source_json(out, city_pack):
+    data = {
+        "source": CFG.DATA_SOURCE,
+        "build_date": CFG.BUILD_DATE,
+        "filter": "휴폐업상태코드 == '01' (계속사업자)만 수록",
+        "cities": {
+            slug: {
+                "name": p["cfg"]["name"], "currency": p["cfg"]["currency"],
+                "total_active": p["total"],
+                "excluded": p["excluded"],
+                "dongs": len(p["stats"]["dong_list"]),
+                "categories": {c["slug"]: p["stats"]["cats"].get(c["slug"], 0) for c in CFG.CATEGORIES},
+                "other": p["stats"]["cats"].get("other", 0),
+                "no_coord": p["no_coord"],
+            } for slug, p in city_pack.items()
+        },
+    }
+    (out / "data").mkdir(parents=True, exist_ok=True)
+    (out / "data" / "source.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+# ────────────────────────────────────────────────────────────── main
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--csv", default=str(REPO / "data-src" / CFG.DATA_SOURCE["csv"]))
+    ap.add_argument("--out", default=str(REPO))
+    args = ap.parse_args()
+    csv_path = Path(args.csv)
+    out = Path(args.out).resolve()
+    if not csv_path.exists():
+        raise SystemExit(f"CSV 파일을 찾을 수 없습니다: {csv_path}")
+
+    # 시별 레코드 + 제외 수
+    city_pack = {}
+    for cfg in CFG.CITIES:
+        slug = cfg["slug"]
+        recs = load_city_rows(csv_path, cfg)
+        stats = build_city_data(recs, cfg)
+        city_pack[slug] = {"cfg": cfg, "recs": recs, "stats": stats, "total": len(recs),
+                           "no_coord": sum(1 for r in recs if r["lat"] is None),
+                           "excluded": None}
+
+    # 제외(휴업/폐업/빈값) 건수 계산
+    excl = collections.defaultdict(collections.Counter)
+    with open(csv_path, "r", encoding="cp949", newline="") as f:
+        reader = csv.reader(f)
+        next(reader)
+        names = {c["name"]: c["slug"] for c in CFG.CITIES}
+        for row in reader:
+            if row and row[0].strip() in names and len(row) > 12:
+                code = row[12].strip()
+                if code != "01":
+                    excl[names[row[0].strip()]][code or "blank"] += 1
+    for slug, p in city_pack.items():
+        e = excl[slug]
+        p["excluded"] = {"closed_03": e.get("03", 0), "paused_02": e.get("02", 0), "blank": e.get("blank", 0)}
+
+    entries = []
+
+    # 허브
+    entries.append(build_hub(out, city_pack))
+
+    cat_pages_by_city = {}
+    events_pages = {}
+    for cfg in CFG.CITIES:
+        slug = cfg["slug"]
+        p = city_pack[slug]
+        manifest = write_data_json(out, slug, p["recs"], p["stats"], cfg)
+        entries.append(build_city(out, slug, p))
+        entries.append(build_giftcard(out, slug, p, manifest))
+        cat_pages = build_categories(out, slug, p)
+        cat_pages_by_city[slug] = cat_pages
+        entries.extend(cat_pages)
+        entries.append(build_events(out, slug, p))
+
+    build_404(out)
+    build_sitemap(out, entries)
+    build_rss(out, entries)
+    build_robots(out)
+    build_llms(out, city_pack, cat_pages_by_city, events_pages)
+    build_source_json(out, city_pack)
+
+    print(f"built {len(entries)} pages")
+    for slug, p in city_pack.items():
+        c = p["cfg"]
+        print(f"  {c['name']}: active {p['total']:,} / no_coord {p['no_coord']} / dongs {len(p['stats']['dong_list'])} / excluded {p['excluded']}")
+        print("    categories:", ", ".join(f"{x['label']} {p['stats']['cats'].get(x['slug'], 0)}" for x in CFG.CATEGORIES if p['stats']['cats'].get(x['slug'], 0)))
+        print("    other:", p["stats"]["cats"].get("other", 0))
+
+
+if __name__ == "__main__":
+    main()

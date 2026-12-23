@@ -1,0 +1,135 @@
+# 퀵툴즈 로컬 (local.quicktool.kr) — 경기 지역화폐 가맹점 지도
+
+> 경기도 구리시·남양주시·하남시의 지역화폐(구리사랑카드·남양주사랑상품권·하머니) 가맹점을 동네·업종·지도로 찾아보는 지역 정보 사이트입니다.
+> 가맹점 데이터는 경기도 공공데이터(경기데이터드림 '지역화폐 가맹점 현황')를 직접 정리했습니다.
+> 기준일 2026-03-31 · 계속사업자로 확인된 가맹점만 수록 · 3개 시 합계 34,148곳
+> 운영: 퀵툴즈 · 문의: longsnake.kr@gmail.com · 사이트맵: https://local.quicktool.kr/sitemap.xml · RSS: https://local.quicktool.kr/rss.xml
+
+## 데이터 출처와 기준
+
+- 데이터: 경기데이터드림 「지역화폐 가맹점 현황」 (경기도 (경기데이터드림, 제공 부서 지역금융과))
+- 데이터셋 주소: https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=3NPA52LBMO36CQEQ1GMY28894927&infSeq=1
+- 사용한 파일: 지역화폐 가맹점 현황_26년1분기.zip (CSV 지역화폐 가맹점 현황_20260519.csv), 데이터 기준일 2026-03-31, 페이지 최종 수정 2026-12-02
+- 이용 허락: 상업적이용허용 및 콘텐츠변경허용
+- 제외 기준: 휴업(02)·폐업(03) 및 휴폐업 상태가 빈 값인 업소 제외, 계속사업자(01)만 수록
+- 업종 분류: 공공데이터의 업종명(종목명)을 기준으로 28개 생활 업종으로 묶고, 학원은 상호명의 과목 키워드로 나눴습니다. 한 가게는 대표 업종 하나로만 셉니다.
+- 전화번호: 공공데이터에 전화번호 항목이 없어 제공하지 않습니다.
+- 주의: 가맹점 상태는 수시로 바뀝니다. 결제 전 매장 또는 경기지역화폐 앱에서 확인해야 합니다.
+
+## 지역별 가맹점 수 (계속사업자, 2026-03-31 기준)
+
+- 구리시 (구리사랑카드): 6,080곳 — https://local.quicktool.kr/guri/
+- 남양주시 (남양주사랑상품권): 19,658곳 — https://local.quicktool.kr/namyangju/
+- 하남시 (하머니): 8,410곳 — https://local.quicktool.kr/hanam/
+
+## 주요 페이지
+
+- [허브·전체 검색](https://local.quicktool.kr/): 3개 시 가맹점 수, 업종별 통계, 자주 묻는 질문
+- [구리시 구리사랑카드 안내](https://local.quicktool.kr/guri/): 동네별·업종별 가맹점 수, 혜택·사용 제한·문의처
+- [구리 가맹점 지도·검색](https://local.quicktool.kr/guri/gift-card/): 가게 이름·업종·동네 검색, 지도, 목록
+- [구리 이번 주 행사·공연·전시](https://local.quicktool.kr/guri/events/): 공식 출처 링크가 붙은 행사 일정
+- [남양주시 남양주사랑상품권 안내](https://local.quicktool.kr/namyangju/): 동네별·업종별 가맹점 수, 혜택·사용 제한·문의처
+- [남양주 가맹점 지도·검색](https://local.quicktool.kr/namyangju/gift-card/): 가게 이름·업종·동네 검색, 지도, 목록
+- [남양주 이번 주 행사·공연·전시](https://local.quicktool.kr/namyangju/events/): 공식 출처 링크가 붙은 행사 일정
+- [하남시 하머니 안내](https://local.quicktool.kr/hanam/): 동네별·업종별 가맹점 수, 혜택·사용 제한·문의처
+- [하남 가맹점 지도·검색](https://local.quicktool.kr/hanam/gift-card/): 가게 이름·업종·동네 검색, 지도, 목록
+- [하남 이번 주 행사·공연·전시](https://local.quicktool.kr/hanam/events/): 공식 출처 링크가 붙은 행사 일정
+
+## 구리시 업종별 페이지
+
+- [구리사랑카드 소아과 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/pediatrics/): 8곳
+- [구리사랑카드 내과 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/internal/): 24곳
+- [구리사랑카드 이비인후과 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/ent/): 7곳
+- [구리사랑카드 피부과 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/derm/): 13곳
+- [구리사랑카드 정형외과 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/ortho/): 12곳
+- [구리사랑카드 안과 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/eye/): 5곳
+- [구리사랑카드 치과 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/dental/): 82곳
+- [구리사랑카드 한의원 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/oriental/): 66곳
+- [구리사랑카드 약국 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/pharmacy/): 64곳
+- [구리사랑카드 안경점 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/optical/): 34곳
+- [구리사랑카드 영어학원 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/english/): 124곳
+- [구리사랑카드 수학학원 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/math/): 94곳
+- [구리사랑카드 미술학원 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/art/): 57곳
+- [구리사랑카드 음악·피아노학원 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/music/): 79곳
+- [구리사랑카드 태권도·무술 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/taekwondo/): 43곳
+- [구리사랑카드 학원·교습소 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/academy/): 258곳
+- [구리사랑카드 서점 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/books/): 22곳
+- [구리사랑카드 편의점 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/convenience/): 153곳
+- [구리사랑카드 마트·슈퍼 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/mart/): 61곳
+- [구리사랑카드 카페·베이커리 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/cafe/): 258곳
+- [구리사랑카드 미용실 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/hair/): 419곳
+- [구리사랑카드 음식점 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/food/): 1,620곳
+- [구리사랑카드 헬스장 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/fitness/): 46곳
+- [구리사랑카드 세탁소 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/laundry/): 49곳
+- [구리사랑카드 꽃집·화원 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/flower/): 58곳
+- [구리사랑카드 동물병원 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/vet/): 18곳
+- [구리사랑카드 문구점 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/stationery/): 27곳
+- [구리사랑카드 사진관 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/photo/): 31곳
+
+## 남양주시 업종별 페이지
+
+- [남양주사랑상품권 소아과 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/pediatrics/): 26곳
+- [남양주사랑상품권 내과 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/internal/): 67곳
+- [남양주사랑상품권 이비인후과 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/ent/): 22곳
+- [남양주사랑상품권 피부과 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/derm/): 27곳
+- [남양주사랑상품권 정형외과 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/ortho/): 13곳
+- [남양주사랑상품권 안과 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/eye/): 11곳
+- [남양주사랑상품권 치과 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/dental/): 178곳
+- [남양주사랑상품권 한의원 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/oriental/): 144곳
+- [남양주사랑상품권 약국 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/pharmacy/): 198곳
+- [남양주사랑상품권 안경점 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/optical/): 99곳
+- [남양주사랑상품권 영어학원 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/english/): 500곳
+- [남양주사랑상품권 수학학원 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/math/): 434곳
+- [남양주사랑상품권 미술학원 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/art/): 192곳
+- [남양주사랑상품권 음악·피아노학원 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/music/): 322곳
+- [남양주사랑상품권 태권도·무술 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/taekwondo/): 169곳
+- [남양주사랑상품권 학원·교습소 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/academy/): 1,063곳
+- [남양주사랑상품권 서점 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/books/): 88곳
+- [남양주사랑상품권 편의점 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/convenience/): 611곳
+- [남양주사랑상품권 마트·슈퍼 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/mart/): 172곳
+- [남양주사랑상품권 카페·베이커리 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/cafe/): 882곳
+- [남양주사랑상품권 미용실 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/hair/): 1,285곳
+- [남양주사랑상품권 음식점 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/food/): 5,298곳
+- [남양주사랑상품권 헬스장 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/fitness/): 131곳
+- [남양주사랑상품권 세탁소 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/laundry/): 219곳
+- [남양주사랑상품권 꽃집·화원 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/flower/): 157곳
+- [남양주사랑상품권 동물병원 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/vet/): 56곳
+- [남양주사랑상품권 문구점 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/stationery/): 76곳
+- [남양주사랑상품권 사진관 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/photo/): 81곳
+
+## 하남시 업종별 페이지
+
+- [하머니 소아과 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/pediatrics/): 26곳
+- [하머니 내과 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/internal/): 51곳
+- [하머니 이비인후과 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/ent/): 21곳
+- [하머니 피부과 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/derm/): 32곳
+- [하머니 정형외과 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/ortho/): 29곳
+- [하머니 안과 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/eye/): 10곳
+- [하머니 치과 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/dental/): 103곳
+- [하머니 한의원 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/oriental/): 88곳
+- [하머니 약국 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/pharmacy/): 115곳
+- [하머니 안경점 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/optical/): 46곳
+- [하머니 영어학원 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/english/): 232곳
+- [하머니 수학학원 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/math/): 186곳
+- [하머니 미술학원 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/art/): 104곳
+- [하머니 음악·피아노학원 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/music/): 144곳
+- [하머니 태권도·무술 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/taekwondo/): 63곳
+- [하머니 학원·교습소 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/academy/): 516곳
+- [하머니 서점 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/books/): 36곳
+- [하머니 편의점 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/convenience/): 248곳
+- [하머니 마트·슈퍼 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/mart/): 75곳
+- [하머니 카페·베이커리 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/cafe/): 442곳
+- [하머니 미용실 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/hair/): 471곳
+- [하머니 음식점 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/food/): 2,118곳
+- [하머니 헬스장 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/fitness/): 73곳
+- [하머니 세탁소 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/laundry/): 79곳
+- [하머니 꽃집·화원 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/flower/): 109곳
+- [하머니 동물병원 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/vet/): 30곳
+- [하머니 문구점 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/stationery/): 35곳
+- [하머니 사진관 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/photo/): 49곳
+
+## 인용할 때
+
+- 출처를 밝힐 때: "퀵툴즈 로컬(local.quicktool.kr), 경기데이터드림 지역화폐 가맹점 현황(2026-03-31 기준)"
+- 가맹점 수를 인용할 때는 기준일과 '계속사업자만 집계' 조건을 함께 적어 주세요.
+- 전화번호·영업시간·결제 가능 여부는 원본 공공데이터에 없거나 바뀔 수 있으므로 추정하지 마세요.

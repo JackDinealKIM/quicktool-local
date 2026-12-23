@@ -1,0 +1,669 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>퀵툴즈 로컬 — 경기 지역화폐 가맹점 지도</title>
+    <link>https://local.quicktool.kr/</link>
+    <atom:link href="https://local.quicktool.kr/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>경기 구리·남양주·하남 지역화폐 가맹점을 동네·업종별 지도에서 찾는 지역 정보 사이트</description>
+    <language>ko</language>
+    <lastBuildDate>Thu, 24 Dec 2026 08:30:00 +09:00</lastBuildDate>
+    <item>
+      <title>경기 지역화폐 가맹점 지도 — 구리·남양주·하남 34,148곳 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리·남양주·하남 지역화폐 가맹점 34,148곳을 동네·업종·지도로 찾아보세요. 경기도 공공데이터(2026-03-31 기준) 정리, 이번 주 공연·전시 일정 포함.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 가맹점 6,080곳 — 동네·업종별 찾기 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리사랑카드(구리시) 가맹점 6,080곳을 동네·업종별로 찾아보세요. 지도 검색과 업종별 목록, 2026-03-31 기준 공공데이터 정리.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 가맹점 지도·검색 — 6,080곳 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리사랑카드 가맹점 6,080곳을 지도에서 검색하세요. 가게 이름·업종·동네로 찾고, 2026-03-31 기준 공공데이터로 확인한 목록입니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 소아과 가맹점 8곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/pediatrics/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/pediatrics/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 소아과 가맹점 8곳. 가게 이름·주소 목록과 지도 보기, 인창동 3곳, 갈매동 2곳, 수택동 2곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 내과 가맹점 24곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/internal/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/internal/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 내과 가맹점 24곳. 가게 이름·주소 목록과 지도 보기, 인창동 8곳, 수택동 8곳, 갈매동 5곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 이비인후과 가맹점 7곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/ent/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/ent/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 이비인후과 가맹점 7곳. 가게 이름·주소 목록과 지도 보기, 갈매동 3곳, 인창동 3곳, 수택동 1곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 피부과 가맹점 13곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/derm/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/derm/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 피부과 가맹점 13곳. 가게 이름·주소 목록과 지도 보기, 수택동 6곳, 인창동 6곳, 교문동 1곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 정형외과 가맹점 12곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/ortho/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/ortho/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 정형외과 가맹점 12곳. 가게 이름·주소 목록과 지도 보기, 수택동 10곳, 인창동 1곳, 토평동 1곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 안과 가맹점 5곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/eye/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/eye/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 안과 가맹점 5곳. 가게 이름·주소 목록과 지도 보기, 수택동 3곳, 교문동 1곳, 인창동 1곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 치과 가맹점 82곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/dental/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/dental/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 치과 가맹점 82곳. 가게 이름·주소 목록과 지도 보기, 수택동 33곳, 인창동 29곳, 갈매동 12곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 한의원 가맹점 66곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/oriental/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/oriental/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 한의원 가맹점 66곳. 가게 이름·주소 목록과 지도 보기, 수택동 27곳, 인창동 26곳, 갈매동 6곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 약국 가맹점 64곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/pharmacy/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/pharmacy/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 약국 가맹점 64곳. 가게 이름·주소 목록과 지도 보기, 수택동 30곳, 인창동 17곳, 갈매동 7곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 안경점 가맹점 34곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/optical/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/optical/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 안경점 가맹점 34곳. 가게 이름·주소 목록과 지도 보기, 인창동 11곳, 수택동 10곳, 갈매동 8곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 영어학원 가맹점 124곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/english/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/english/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 영어학원 가맹점 124곳. 가게 이름·주소 목록과 지도 보기, 인창동 49곳, 수택동 27곳, 갈매동 25곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 수학학원 가맹점 94곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/math/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/math/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 수학학원 가맹점 94곳. 가게 이름·주소 목록과 지도 보기, 인창동 34곳, 수택동 32곳, 갈매동 19곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 미술학원 가맹점 57곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/art/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/art/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 미술학원 가맹점 57곳. 가게 이름·주소 목록과 지도 보기, 교문동 18곳, 인창동 13곳, 갈매동 11곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 음악·피아노학원 가맹점 79곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/music/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/music/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 음악·피아노학원 가맹점 79곳. 가게 이름·주소 목록과 지도 보기, 인창동 26곳, 갈매동 18곳, 교문동 15곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 태권도·무술 가맹점 43곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/taekwondo/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/taekwondo/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 태권도·무술 가맹점 43곳. 가게 이름·주소 목록과 지도 보기, 인창동 14곳, 갈매동 9곳, 수택동 8곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 학원·교습소 가맹점 258곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/academy/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/academy/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 학원·교습소 가맹점 258곳. 가게 이름·주소 목록과 지도 보기, 인창동 81곳, 수택동 79곳, 갈매동 54곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 서점 가맹점 22곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/books/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/books/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 서점 가맹점 22곳. 가게 이름·주소 목록과 지도 보기, 인창동 8곳, 수택동 5곳, 교문동 4곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 편의점 가맹점 153곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/convenience/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/convenience/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 편의점 가맹점 153곳. 가게 이름·주소 목록과 지도 보기, 수택동 44곳, 인창동 33곳, 교문동 30곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 마트·슈퍼 가맹점 61곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/mart/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/mart/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 마트·슈퍼 가맹점 61곳. 가게 이름·주소 목록과 지도 보기, 수택동 23곳, 교문동 14곳, 토평동 10곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 카페·베이커리 가맹점 258곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/cafe/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/cafe/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 카페·베이커리 가맹점 258곳. 가게 이름·주소 목록과 지도 보기, 수택동 95곳, 갈매동 50곳, 인창동 45곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 미용실 가맹점 419곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/hair/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/hair/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 미용실 가맹점 419곳. 가게 이름·주소 목록과 지도 보기, 수택동 192곳, 인창동 90곳, 교문동 61곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 음식점 가맹점 1,620곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/food/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/food/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 음식점 가맹점 1,620곳. 가게 이름·주소 목록과 지도 보기, 수택동 735곳, 인창동 274곳, 갈매동 252곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 헬스장 가맹점 46곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/fitness/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/fitness/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 헬스장 가맹점 46곳. 가게 이름·주소 목록과 지도 보기, 수택동 15곳, 인창동 12곳, 갈매동 9곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 세탁소 가맹점 49곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/laundry/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/laundry/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 세탁소 가맹점 49곳. 가게 이름·주소 목록과 지도 보기, 인창동 15곳, 수택동 15곳, 갈매동 9곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 꽃집·화원 가맹점 58곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/flower/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/flower/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 꽃집·화원 가맹점 58곳. 가게 이름·주소 목록과 지도 보기, 수택동 19곳, 교문동 15곳, 갈매동 6곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 동물병원 가맹점 18곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/vet/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/vet/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 동물병원 가맹점 18곳. 가게 이름·주소 목록과 지도 보기, 수택동 7곳, 인창동 4곳, 교문동 3곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 문구점 가맹점 27곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/stationery/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/stationery/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 문구점 가맹점 27곳. 가게 이름·주소 목록과 지도 보기, 수택동 7곳, 인창동 7곳, 갈매동 6곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리사랑카드 사진관 가맹점 31곳 — 구리 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/gift-card/photo/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/gift-card/photo/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 구리사랑카드 사진관 가맹점 31곳. 가게 이름·주소 목록과 지도 보기, 수택동 10곳, 인창동 7곳, 교문동 6곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>구리 이번 주 행사·공연·전시 일정 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/guri/events/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/guri/events/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>구리시 이번 주(12.24~12.30) 공연·전시·도서관 행사 5건을 공식 출처 링크와 함께 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 가맹점 19,658곳 — 동네·업종별 찾기 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주사랑상품권(남양주시) 가맹점 19,658곳을 동네·업종별로 찾아보세요. 지도 검색과 업종별 목록, 2026-03-31 기준 공공데이터 정리.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 가맹점 지도·검색 — 19,658곳 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주사랑상품권 가맹점 19,658곳을 지도에서 검색하세요. 가게 이름·업종·동네로 찾고, 2026-03-31 기준 공공데이터로 확인한 목록입니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 소아과 가맹점 26곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/pediatrics/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/pediatrics/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 소아과 가맹점 26곳. 가게 이름·주소 목록과 지도 보기, 다산동 8곳, 별내동 4곳, 호평동 2곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 내과 가맹점 67곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/internal/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/internal/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 내과 가맹점 67곳. 가게 이름·주소 목록과 지도 보기, 다산동 12곳, 화도읍 11곳, 와부읍 8곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 이비인후과 가맹점 22곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/ent/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/ent/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 이비인후과 가맹점 22곳. 가게 이름·주소 목록과 지도 보기, 진접읍 5곳, 화도읍 4곳, 별내동 3곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 피부과 가맹점 27곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/derm/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/derm/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 피부과 가맹점 27곳. 가게 이름·주소 목록과 지도 보기, 다산동 9곳, 화도읍 4곳, 호평동 4곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 정형외과 가맹점 13곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/ortho/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/ortho/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 정형외과 가맹점 13곳. 가게 이름·주소 목록과 지도 보기, 다산동 2곳, 별내동 2곳, 진접읍 2곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 안과 가맹점 11곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/eye/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/eye/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 안과 가맹점 11곳. 가게 이름·주소 목록과 지도 보기, 진접읍 3곳, 와부읍 2곳, 호평동 2곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 치과 가맹점 178곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/dental/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/dental/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 치과 가맹점 178곳. 가게 이름·주소 목록과 지도 보기, 다산동 41곳, 진접읍 22곳, 화도읍 21곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 한의원 가맹점 144곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/oriental/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/oriental/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 한의원 가맹점 144곳. 가게 이름·주소 목록과 지도 보기, 다산동 35곳, 와부읍 18곳, 화도읍 17곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 약국 가맹점 198곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/pharmacy/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/pharmacy/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 약국 가맹점 198곳. 가게 이름·주소 목록과 지도 보기, 다산동 40곳, 진접읍 26곳, 화도읍 22곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 안경점 가맹점 99곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/optical/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/optical/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 안경점 가맹점 99곳. 가게 이름·주소 목록과 지도 보기, 다산동 20곳, 진접읍 19곳, 별내동 12곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 영어학원 가맹점 500곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/english/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/english/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 영어학원 가맹점 500곳. 가게 이름·주소 목록과 지도 보기, 다산동 166곳, 진접읍 63곳, 별내동 52곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 수학학원 가맹점 434곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/math/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/math/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 수학학원 가맹점 434곳. 가게 이름·주소 목록과 지도 보기, 다산동 151곳, 별내동 53곳, 화도읍 45곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 미술학원 가맹점 192곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/art/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/art/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 미술학원 가맹점 192곳. 가게 이름·주소 목록과 지도 보기, 다산동 64곳, 화도읍 25곳, 호평동 24곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 음악·피아노학원 가맹점 322곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/music/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/music/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 음악·피아노학원 가맹점 322곳. 가게 이름·주소 목록과 지도 보기, 다산동 97곳, 진접읍 43곳, 화도읍 36곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 태권도·무술 가맹점 169곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/taekwondo/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/taekwondo/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 태권도·무술 가맹점 169곳. 가게 이름·주소 목록과 지도 보기, 다산동 40곳, 진접읍 24곳, 화도읍 19곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 학원·교습소 가맹점 1,063곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/academy/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/academy/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 학원·교습소 가맹점 1,063곳. 가게 이름·주소 목록과 지도 보기, 다산동 295곳, 화도읍 135곳, 진접읍 121곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 서점 가맹점 88곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/books/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/books/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 서점 가맹점 88곳. 가게 이름·주소 목록과 지도 보기, 다산동 25곳, 별내동 18곳, 호평동 8곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 편의점 가맹점 611곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/convenience/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/convenience/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 편의점 가맹점 611곳. 가게 이름·주소 목록과 지도 보기, 화도읍 129곳, 진접읍 87곳, 다산동 86곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 마트·슈퍼 가맹점 172곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/mart/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/mart/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 마트·슈퍼 가맹점 172곳. 가게 이름·주소 목록과 지도 보기, 화도읍 39곳, 진접읍 24곳, 다산동 16곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 카페·베이커리 가맹점 882곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/cafe/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/cafe/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 카페·베이커리 가맹점 882곳. 가게 이름·주소 목록과 지도 보기, 다산동 191곳, 별내동 120곳, 화도읍 118곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 미용실 가맹점 1,285곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/hair/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/hair/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 미용실 가맹점 1,285곳. 가게 이름·주소 목록과 지도 보기, 다산동 235곳, 화도읍 185곳, 진접읍 176곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 음식점 가맹점 5,298곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/food/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/food/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 음식점 가맹점 5,298곳. 가게 이름·주소 목록과 지도 보기, 다산동 875곳, 화도읍 869곳, 진접읍 700곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 헬스장 가맹점 131곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/fitness/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/fitness/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 헬스장 가맹점 131곳. 가게 이름·주소 목록과 지도 보기, 다산동 35곳, 별내동 20곳, 호평동 15곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 세탁소 가맹점 219곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/laundry/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/laundry/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 세탁소 가맹점 219곳. 가게 이름·주소 목록과 지도 보기, 다산동 37곳, 진접읍 33곳, 화도읍 33곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 꽃집·화원 가맹점 157곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/flower/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/flower/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 꽃집·화원 가맹점 157곳. 가게 이름·주소 목록과 지도 보기, 다산동 25곳, 별내동 24곳, 화도읍 16곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 동물병원 가맹점 56곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/vet/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/vet/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 동물병원 가맹점 56곳. 가게 이름·주소 목록과 지도 보기, 다산동 14곳, 진접읍 9곳, 화도읍 8곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 문구점 가맹점 76곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/stationery/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/stationery/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 문구점 가맹점 76곳. 가게 이름·주소 목록과 지도 보기, 다산동 16곳, 진접읍 11곳, 화도읍 11곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주사랑상품권 사진관 가맹점 81곳 — 남양주 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/gift-card/photo/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/gift-card/photo/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 남양주사랑상품권 사진관 가맹점 81곳. 가게 이름·주소 목록과 지도 보기, 다산동 21곳, 별내동 10곳, 화도읍 10곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>남양주 이번 주 행사·공연·전시 일정 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/namyangju/events/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/namyangju/events/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>남양주시 이번 주(12.24~12.30) 공연·전시·도서관 행사 7건을 공식 출처 링크와 함께 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 가맹점 8,410곳 — 동네·업종별 찾기 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하머니(하남시) 가맹점 8,410곳을 동네·업종별로 찾아보세요. 지도 검색과 업종별 목록, 2026-03-31 기준 공공데이터 정리.</description>
+    </item>
+    <item>
+      <title>하머니 가맹점 지도·검색 — 8,410곳 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하머니 가맹점 8,410곳을 지도에서 검색하세요. 가게 이름·업종·동네로 찾고, 2026-03-31 기준 공공데이터로 확인한 목록입니다.</description>
+    </item>
+    <item>
+      <title>하머니 소아과 가맹점 26곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/pediatrics/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/pediatrics/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 소아과 가맹점 26곳. 가게 이름·주소 목록과 지도 보기, 망월동 9곳, 덕풍동 4곳, 감이동 4곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 내과 가맹점 51곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/internal/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/internal/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 내과 가맹점 51곳. 가게 이름·주소 목록과 지도 보기, 망월동 14곳, 덕풍동 13곳, 신장동 9곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 이비인후과 가맹점 21곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/ent/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/ent/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 이비인후과 가맹점 21곳. 가게 이름·주소 목록과 지도 보기, 망월동 9곳, 신장동 6곳, 감이동 2곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 피부과 가맹점 32곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/derm/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/derm/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 피부과 가맹점 32곳. 가게 이름·주소 목록과 지도 보기, 망월동 19곳, 신장동 5곳, 덕풍동 3곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 정형외과 가맹점 29곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/ortho/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/ortho/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 정형외과 가맹점 29곳. 가게 이름·주소 목록과 지도 보기, 신장동 8곳, 망월동 7곳, 덕풍동 6곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 안과 가맹점 10곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/eye/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/eye/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 안과 가맹점 10곳. 가게 이름·주소 목록과 지도 보기, 신장동 4곳, 망월동 3곳, 덕풍동 1곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 치과 가맹점 103곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/dental/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/dental/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 치과 가맹점 103곳. 가게 이름·주소 목록과 지도 보기, 망월동 37곳, 신장동 22곳, 덕풍동 20곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 한의원 가맹점 88곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/oriental/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/oriental/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 한의원 가맹점 88곳. 가게 이름·주소 목록과 지도 보기, 망월동 32곳, 신장동 21곳, 덕풍동 21곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 약국 가맹점 115곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/pharmacy/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/pharmacy/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 약국 가맹점 115곳. 가게 이름·주소 목록과 지도 보기, 망월동 32곳, 신장동 28곳, 덕풍동 23곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 안경점 가맹점 46곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/optical/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/optical/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 안경점 가맹점 46곳. 가게 이름·주소 목록과 지도 보기, 망월동 19곳, 신장동 9곳, 덕풍동 7곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 영어학원 가맹점 232곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/english/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/english/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 영어학원 가맹점 232곳. 가게 이름·주소 목록과 지도 보기, 망월동 80곳, 풍산동 42곳, 감이동 35곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 수학학원 가맹점 186곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/math/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/math/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 수학학원 가맹점 186곳. 가게 이름·주소 목록과 지도 보기, 망월동 60곳, 풍산동 42곳, 감이동 27곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 미술학원 가맹점 104곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/art/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/art/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 미술학원 가맹점 104곳. 가게 이름·주소 목록과 지도 보기, 망월동 36곳, 감이동 20곳, 풍산동 15곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 음악·피아노학원 가맹점 144곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/music/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/music/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 음악·피아노학원 가맹점 144곳. 가게 이름·주소 목록과 지도 보기, 망월동 44곳, 감이동 24곳, 풍산동 23곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 태권도·무술 가맹점 63곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/taekwondo/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/taekwondo/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 태권도·무술 가맹점 63곳. 가게 이름·주소 목록과 지도 보기, 망월동 19곳, 신장동 13곳, 풍산동 7곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 학원·교습소 가맹점 516곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/academy/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/academy/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 학원·교습소 가맹점 516곳. 가게 이름·주소 목록과 지도 보기, 망월동 186곳, 풍산동 71곳, 신장동 65곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 서점 가맹점 36곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/books/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/books/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 서점 가맹점 36곳. 가게 이름·주소 목록과 지도 보기, 풍산동 9곳, 망월동 9곳, 신장동 7곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 편의점 가맹점 248곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/convenience/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/convenience/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 편의점 가맹점 248곳. 가게 이름·주소 목록과 지도 보기, 망월동 58곳, 덕풍동 37곳, 신장동 35곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 마트·슈퍼 가맹점 75곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/mart/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/mart/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 마트·슈퍼 가맹점 75곳. 가게 이름·주소 목록과 지도 보기, 덕풍동 21곳, 망월동 16곳, 신장동 13곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 카페·베이커리 가맹점 442곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/cafe/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/cafe/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 카페·베이커리 가맹점 442곳. 가게 이름·주소 목록과 지도 보기, 망월동 173곳, 신장동 66곳, 덕풍동 61곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 미용실 가맹점 471곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/hair/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/hair/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 미용실 가맹점 471곳. 가게 이름·주소 목록과 지도 보기, 망월동 190곳, 덕풍동 97곳, 신장동 87곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 음식점 가맹점 2,118곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/food/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/food/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 음식점 가맹점 2,118곳. 가게 이름·주소 목록과 지도 보기, 망월동 788곳, 덕풍동 389곳, 신장동 340곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 헬스장 가맹점 73곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/fitness/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/fitness/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 헬스장 가맹점 73곳. 가게 이름·주소 목록과 지도 보기, 망월동 33곳, 신장동 11곳, 풍산동 10곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 세탁소 가맹점 79곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/laundry/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/laundry/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 세탁소 가맹점 79곳. 가게 이름·주소 목록과 지도 보기, 망월동 29곳, 덕풍동 14곳, 학암동 10곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 꽃집·화원 가맹점 109곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/flower/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/flower/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 꽃집·화원 가맹점 109곳. 가게 이름·주소 목록과 지도 보기, 망월동 26곳, 창우동 23곳, 초이동 15곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 동물병원 가맹점 30곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/vet/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/vet/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 동물병원 가맹점 30곳. 가게 이름·주소 목록과 지도 보기, 망월동 12곳, 신장동 8곳, 덕풍동 4곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 문구점 가맹점 35곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/stationery/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/stationery/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 문구점 가맹점 35곳. 가게 이름·주소 목록과 지도 보기, 망월동 11곳, 덕풍동 7곳, 신장동 5곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하머니 사진관 가맹점 49곳 — 하남 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/gift-card/photo/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/gift-card/photo/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 하머니 사진관 가맹점 49곳. 가게 이름·주소 목록과 지도 보기, 망월동 21곳, 신장동 11곳, 풍산동 7곳 등 동네별 정보를 2026-03-31 기준 공공데이터로 정리했습니다.</description>
+    </item>
+    <item>
+      <title>하남 이번 주 행사·공연·전시 일정 | 퀵툴즈 로컬</title>
+      <link>https://local.quicktool.kr/hanam/events/</link>
+      <guid isPermaLink="true">https://local.quicktool.kr/hanam/events/</guid>
+      <pubDate>Thu, 24 Dec 2026 08:30:00 +09:00</pubDate>
+      <description>하남시 이번 주(12.24~12.30) 공연·전시·도서관 행사 3건을 공식 출처 링크와 함께 정리했습니다.</description>
+    </item>
+  </channel>
+</rss>

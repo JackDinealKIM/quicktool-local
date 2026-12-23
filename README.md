@@ -1,0 +1,89 @@
+# 퀵툴즈 로컬 (local.quicktool.kr)
+
+경기도 구리시·남양주시·하남시의 **지역화폐 가맹점**을 동네·업종·지도로 찾아보는 정적 사이트입니다.
+모든 페이지는 경기도 공공데이터(경기데이터드림 「지역화폐 가맹점 현황」)를 직접 내려받아 생성합니다.
+
+- 라이브: https://local.quicktool.kr (GitHub Pages, `JackDinealKIM/quicktool-local`)
+- 같은 팀 사이트: https://quicktool.kr (퀵툴즈 — 무료 계산기·이미지 도구)
+- 문의: longsnake.kr@gmail.com
+
+## 구성
+
+```
+/                              허브 (3개 시 카드 · 검색 · 업종별 통계 · FAQ)
+/{city}/                       도시 안내 (동네별·업종별 가맹점 수, 혜택·사용 제한·문의처, FAQ)
+/{city}/gift-card/             실시간 검색·필터 · Leaflet+OpenStreetMap 지도 (클러스터링)
+/{city}/gift-card/{category}/  업종별 정적 페이지 (가게 이름·주소 목록, FAQ, ItemList JSON-LD)
+/{city}/events/                이번 주 행사·공연·전시 (공식 출처 링크·확인일)
+/data/{city}/manifest.json     도시 메타 (업종·동네·건수·좌표 중심)
+/data/{city}/all.json          전체 가맹점 경량 배열 JSON
+/data/{city}/dong-{i}.json     동별 분할 JSON (동네 파라미터로 진입할 때만 로드)
+/data/source.json              데이터 출처·제외 건수·분류별 건수
+sitemap.xml / rss.xml / robots.txt / llms.txt
+favicon.ico · favicon.svg · favicon-16/32/48 · icon-192/512 · apple-touch-icon · site.webmanifest
+assets/og/og-local.png, og-guri.png, og-namyangju.png, og-hanam.png (1200×630)
+495d4f330c460d943f445b542949d37b.txt   IndexNow 키 파일
+scripts/build.py               사이트 빌더 (설정 + CSV → 전체 페이지)
+scripts/site_config.py         도시·업종·행사·안내 문구 설정
+scripts/ping_indexnow.py       IndexNow 제출 스크립트 (DNS 연결 뒤 실행)
+```
+
+## 데이터 출처
+
+- 경기데이터드림 「지역화폐 가맹점 현황」
+  - 데이터셋: https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=3NPA52LBMO36CQEQ1GMY28894927&infSeq=1
+  - 사용 파일: `지역화폐 가맹점 현황_26년1분기.zip` → `지역화폐 가맹점 현황_20260519.csv` (CP949)
+  - 데이터 기준일(CSV `데이터기준일자`): **2026-03-31**, 페이지 최종 수정 2026-12-02
+  - 이용 허락: 상업적이용허용 및 콘텐츠변경허용
+- 포함 기준: `휴폐업상태코드 == '01'`(계속사업자)만.
+  휴업(02)·폐업(03)·상태 미확인(빈 값)은 제외.
+- 제외 건수 (3개 시):
+
+| 시 | 계속사업자(수록) | 폐업(03) | 휴업(02) | 상태 미확인(빈값) |
+|---|---:|---:|---:|---:|
+| 구리시 | 6,080 | 29 | 10 | 213 |
+| 남양주시 | 19,658 | 101 | 49 | 842 |
+| 하남시 | 8,410 | 32 | 20 | 457 |
+| 합계 | **34,148** | 162 | 79 | 1,512 |
+
+- 공공데이터에 **전화번호 항목이 없어** 전화번호는 표시하지 않습니다.
+- 위치 좌표가 비었거나 범위를 벗어난 가게(495곳)는 지도에 찍지 않고 목록에만 표시합니다.
+
+### CSV 내려받기 (수동)
+
+1. 위 데이터셋 페이지의 **File** 탭으로 이동 (infSeq=4)
+2. `지역화폐 가맹점 현황_26년1분기.zip` 의 **다운로드** → 활용 목적 선택 → 다운로드
+3. 압축을 풀어 `data-src/지역화폐 가맹점 현황_20260519.csv` 로 둡니다. (`data-src/`는 `.gitignore`에 있어 커밋되지 않습니다)
+
+API(`openapi.gg.go.kr/RegionMnyFacltStus`)는 인증키가 필요하며, 인증키 없이 호출하면 차단됩니다.
+파일 다운로드는 로그인·키 없이 가능합니다.
+
+## 빌드
+
+```bash
+python3 scripts/build.py --csv "data-src/지역화폐 가맹점 현황_20260519.csv"
+```
+
+- Python 3 표준 라이브러리만 사용합니다.
+- `scripts/site_config.py`의 `CITIES`에 시·군을 추가하고 같은 CSV로 다시 돌리면
+  도시 페이지·지도·업종 페이지·데이터 JSON·사이트맵·RSS·llms.txt가 함께 생성됩니다.
+  (지도 타일·좌표·안내 문구는 설정에 넣음)
+- 행사 정보(`EVENTS`)는 공식 누리집·보도에서 확인한 것만 넣고, 카드마다 출처 링크와 확인일을 답니다.
+
+## 데이터 분류 규칙
+
+- CSV `업종명(종목명)`에서 `/` 앞부분을 정리해 28개 생활 업종으로 매핑 (`site_config.CATEGORIES`)
+- 학원 계열(입시·보습, 외국어, 예체능, 기타교육 등)은 상호명 키워드로
+  영어 / 수학 / 미술 / 음악·피아노 / 태권도·무술 / 그 밖의 학원으로 나눔
+- 한 가게는 대표 업종 하나로만 셉니다. 어느 분류에도 안 맞는 가게는 지도·목록에는 나오지만 업종 페이지는 없습니다(`기타 업종`).
+
+## 배포
+
+- GitHub Pages · `main` 브랜치 root · `CNAME` = `local.quicktool.kr`
+- DNS (호스팅케이알): `local` CNAME → `jackdinealkim.github.io`
+- HTTPS 강제 설정 후 `python3 scripts/ping_indexnow.py --dry-run` → `python3 scripts/ping_indexnow.py`
+
+## 검증
+
+- Playwright로 데스크톱(1440×900)·모바일(390×844) 스크린샷, 콘솔 에러 0, 내부 링크 200, 가로 넘침 0px 확인
+- JSON-LD 파싱, canonical/og/og:image, sitemap URL 전수 200 확인
