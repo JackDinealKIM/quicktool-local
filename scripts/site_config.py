@@ -9,7 +9,7 @@
 SITE = "https://local.quicktool.kr"
 BRAND = "퀵툴즈 로컬"
 BRAND_EN = "QuickTools Local"
-SITE_DESC = "경기 구리·남양주·하남 지역화폐 가맹점을 동네·업종별 지도에서 찾는 지역 정보 사이트"
+SITE_DESC = "경기도 31개 시·군 지역화폐 가맹점을 동네·업종별 지도에서 찾는 지역 정보 사이트"
 EMAIL = "longsnake.kr@gmail.com"
 MAIN_SITE = "https://quicktool.kr/"
 MAIN_SITE_NAME = "퀵툴즈"
@@ -160,6 +160,233 @@ CITIES = [
                           "2027년 1월 할인 안내가 12-23에 올라왔습니다. 달마다 할인율이 달라지니 충전 전에 확인하세요.",
     },
 ]
+
+# ── 경기 31개 시·군 (2026-12-24 확장) ───────────────────────────────────────
+# 시·군 지역화폐 공식 명칭·운영 형태는 경기지역화폐 포털(gmoney.or.kr)의
+# 「경기지역화폐란?」 시군별 현황과 각 시청 안내를 대조해 확인했다.
+# 인센티브율·월 한도·문의처는 경기지역화폐 포털 「인센티브 현황」(2026년 12월)을
+# 2026-12-24에 확인한 값이다. 달마다·예산에 따라 바뀐다.
+GMONE_CITY_MAP = "https://www.gmoney.or.kr/base/gmoney/map/list?menuLevel=2&menuNo=4"
+GMONE_INCENTIVE = "https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72"
+GMONE_INCENTIVE_NAME = "경기지역화폐 인센티브 현황 (2026년 12월)"
+INCENTIVE_CHECKED = "2026-12-24"
+
+# 권역 구분: 행정 구역이 아니라 지도를 펼쳐 볼 때 찾기 쉽게 묶은 참고 구분이다.
+REGIONS = [
+    {"slug": "dongbuk", "name": "동북부",
+     "desc": "구리·남양주·하남·의정부·양주·포천·동두천·가평·연천",
+     "slugs": ["guri", "namyangju", "hanam", "uijeongbu", "yangju", "pocheon", "dongducheon", "gapyeong", "yeoncheon"]},
+    {"slug": "seobuk", "name": "서북부", "desc": "고양·파주·김포",
+     "slugs": ["goyang", "paju", "gimpo"]},
+    {"slug": "seonam", "name": "서남부", "desc": "부천·광명·시흥·안산·화성",
+     "slugs": ["bucheon", "gwangmyeong", "siheung", "ansan", "hwaseong"]},
+    {"slug": "jungbu", "name": "중부", "desc": "수원·성남·안양·과천·의왕·군포",
+     "slugs": ["suwon", "seongnam", "anyang", "gwacheon", "uiwang", "gunpo"]},
+    {"slug": "namdong", "name": "남동부", "desc": "용인·광주·이천·여주·양평",
+     "slugs": ["yongin", "gwangju", "icheon", "yeoju", "yangpyeong"]},
+    {"slug": "nambu", "name": "남부", "desc": "평택·오산·안성",
+     "slugs": ["pyeongtaek", "osan", "anseong"]},
+]
+
+_DEFAULT_RULE = "연매출 30억 원 이하 소상공인(경기지역화폐 안내 기준, 시·군별 기준은 시청 공식 안내 확인)"
+
+# (slug, name, short, currency, currency_alt, (lat, lng), zoom,
+#  rate(%), limit(원), max(원), method, phone, city_hall_url, types, app, note, register_rule)
+# center 좌표는 경기데이터드림 CSV의 계속사업자 좌표 중앙값으로 계산했다.
+_EXTRA_CITY_ROWS = [
+    ("suwon", "수원시", "수원", "수원페이", "경기지역화폐 카드형", (37.2732, 127.0193), 11,
+     10, 500000, 50000, "추가형", "031-5191-3893",
+     "https://www.suwon.go.kr/sw-www/deptHome/dep_eco/eco11/eco11_01.jsp",
+     "카드형(정책·일반)", "default", "수원시 제8회 새빛세일페스타 2026/12/04~2026/12/10", None),
+    ("yongin", "용인시", "용인", "용인와이페이", "용인 지역화폐", (37.2778, 127.1201), 11,
+     10, 300000, 30000, "추가형", "031-6193-3529",
+     "https://www.yongin.go.kr/home/www/www08/www08_03/www08_03_07.jsp",
+     "카드형(정책·일반)", "default", None, None),
+    ("seongnam", "성남시", "성남", "성남사랑상품권", "성남사랑카드", (37.4135, 127.1268), 11,
+     8, 300000, 24000, "할인형", "031-729-2593", "https://www.seongnam.go.kr/ec010200",
+     "카드형(정책)·모바일형(정책·일반)·지류형(정책·일반)", "chak",
+     "모바일 할인 판매는 2026-12-02 07:00, 지류는 2026-12-01 09:00 시작", None),
+    ("bucheon", "부천시", "부천", "부천페이", "부천 지역화폐", (37.4955, 126.7810), 12,
+     10, 300000, 30000, "추가형", "032-625-2729",
+     "https://www.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=148006004013001",
+     "카드형(정책·일반)", "default", None, None),
+    ("ansan", "안산시", "안산", "안산화폐 다온", "다온", (37.3134, 126.8365), 11,
+     10, 300000, 30000, "추가형", "031-481-2921",
+     "https://www.ansan.go.kr/www/common/cntnts/selectContents.do?cntnts_id=C0001274",
+     "카드형(정책·일반)·지류형(정책·일반)", "ansan", None,
+     "연매출 12억 원 이하 소상공인(병원·약국은 30억 원 이하, 안산시 제한업종 별도)"),
+    ("hwaseong", "화성시", "화성", "희망화성지역화폐", "화성페이", (37.2022, 127.0388), 10,
+     10, 500000, 50000, "추가형", "031-5189-3519",
+     "https://www.hscity.go.kr/www/information/ntcnInfo/hhcLocal/localInfo.jsp",
+     "카드형(정책·일반)", "default",
+     "코리요 그랜드 페스티벌(2026) 10% 캐시백 2026/12/01~2026/12/31",
+     "연매출 12억 원 이하 소상공인(병원·약국은 30억 원 이하)"),
+    ("anyang", "안양시", "안양", "안양사랑상품권", "안양사랑페이", (37.3961, 126.9500), 12,
+     8, 200000, 16000, "추가형", "031-8045-2955",
+     "https://www.anyang.go.kr/main/contents.do?key=367",
+     "카드형(정책·일반)·지류형(일반)", "default", None, None),
+    ("pyeongtaek", "평택시", "평택", "평택사랑상품권", "평택 지역화폐", (37.0039, 127.0640), 11,
+     8, 500000, 40000, "추가형", "031-8024-3542",
+     "https://www.pyeongtaek.go.kr/depart/contents.do?mid=1305010000",
+     "카드형(정책)·지류형(정책·일반)", "default", None, None),
+    ("siheung", "시흥시", "시흥", "시흥화폐 시루", "시루", (37.3773, 126.7840), 11,
+     8, 300000, 24000, "할인형", "031-310-3547", "https://www.si-ru.kr/",
+     "모바일형(정책·일반)·지류형(정책·일반)", "chak", None, None),
+    ("gimpo", "김포시", "김포", "김포페이", "김포 지역화폐", (37.6426, 126.6728), 11,
+     8, 200000, 16000, "할인형", "031-980-2892",
+     "https://www.gimpo.go.kr/portal/contents.do?key=1281",
+     "카드형(정책·일반)·모바일형(정책·일반)", "gimpo", None, None),
+    ("gwangmyeong", "광명시", "광명", "광명사랑화폐", "광명페이", (37.4672, 126.8696), 12,
+     10, 300000, 30000, "추가형", "02-2680-6326",
+     "https://www.gm.go.kr/pt/partInfo/re/gmPay/gmPay1.jsp",
+     "카드형(정책·일반)", "default", None, None),
+    ("gwangju", "광주시", "광주", "광주사랑카드", "광주 지역화폐", (37.3925, 127.2548), 11,
+     10, 500000, 50000, "추가형", "031-760-4733",
+     "https://www.gjcity.go.kr/depart/contents.do?mId=0106010000",
+     "카드형(정책·일반)", "default", None, None),
+    ("gunpo", "군포시", "군포", "군포애머니", "군포愛머니", (37.3589, 126.9376), 12,
+     8, 400000, 32000, "추가형", "031-390-0267",
+     "https://www.gunpo.go.kr/www/contents.do?key=1005979",
+     "카드형(정책·일반)", "default", None, None),
+    ("icheon", "이천시", "이천", "이천사랑지역화폐", "이천 지역화폐", (37.2794, 127.4480), 10,
+     10, 1000000, 100000, "추가형", "031-644-4178",
+     "https://www.icheon.go.kr/biz/contents.do?mid=0300000000",
+     "카드형(정책·일반)", "default", None, None),
+    ("osan", "오산시", "오산", "오산화폐 오색전", "오색전", (37.1524, 127.0683), 12,
+     8, 500000, 40000, "추가형", "031-8036-7558",
+     "https://www.osan.go.kr/money/front/main.do",
+     "카드형(정책·일반)", "default", None, None),
+    ("anseong", "안성시", "안성", "안성사랑카드", "안성 지역화폐", (37.0080, 127.2599), 10,
+     10, 2000000, 200000, "추가형", "031-678-2435",
+     "https://www.anseong.go.kr/depart/contents.do?mId=0108000000",
+     "카드형(정책·일반)", "default", None, None),
+    ("uiwang", "의왕시", "의왕", "의왕사랑상품권", "의왕 지역화폐", (37.3698, 126.9740), 12,
+     8, 300000, 24000, "할인형", "031-345-2354",
+     "https://www.uiwang.go.kr/UWKORECO0801",
+     "카드형(정책·일반)·지류형(일반)", "default", None, None),
+    ("yeoju", "여주시", "여주", "여주사랑카드", "여주 지역화폐", (37.2955, 127.6354), 11,
+     8, 1000000, 80000, "추가형", "031-887-2274",
+     "https://www.yeoju.go.kr/www/selectBbsNttList.do?bbsNo=71&key=1974",
+     "카드형(정책·일반)", "default", None, None),
+    ("yangpyeong", "양평군", "양평", "양평통보", "양평 지역화폐", (37.4923, 127.4940), 10,
+     8, 500000, 40000, "추가형", "031-770-2636",
+     "https://www.yp21.go.kr/www/contents.do?key=1506",
+     "카드형(정책·일반)", "default", None, None),
+    ("gwacheon", "과천시", "과천", "과천화폐 과천토리", "과천토리", (37.4273, 126.9925), 12,
+     8, 400000, 32000, "추가형", "02-3677-2445",
+     "https://www.gccity.go.kr/dept/contents.do?mId=0104010100",
+     "카드형(정책·일반)·지류형(일반)", "default", None, None),
+    ("goyang", "고양시", "고양", "고양페이", "고양페이카드", (37.6615, 126.7909), 11,
+     8, 400000, 32000, "추가형", "031-8075-3728",
+     "https://www.goyang.go.kr/www/www03/www03_4/www03_4_12/www03_4_12_tab1.jsp",
+     "카드형(정책·일반)", "default",
+     "고양시는 2026년 12월 한 달만 인센티브 지급 한도를 월 40만 원으로 확대했다고 밝혔습니다(고양시 시정회의 보도, 2026-12-02)",
+     "연매출 12억 원 이하 소상공인(고양시 보도 기준)"),
+    ("uijeongbu", "의정부시", "의정부", "의정부사랑카드", "의정부 지역화폐", (37.7406, 127.0512), 12,
+     10, 300000, 30000, "추가형", "031-828-2853",
+     "https://www.ui4u.go.kr/depart/contents.do?mId=0408000000",
+     "카드형(정책·일반)", "default",
+     "2026년 의정부 소비자의 날 5% 캐시백 2026/12/01~2026/12/05", None),
+    ("paju", "파주시", "파주", "파주페이", "파주Pay", (37.7452, 126.7635), 11,
+     10, 700000, 70000, "추가형", "031-940-4522",
+     "https://www.paju.go.kr/www/www_02/industry/industry_01/industry_01_06.jsp",
+     "카드형(정책·일반)", "default",
+     "2026년 전통시장 5% 캐시백 2026/12/01~2026/12/31", None),
+    ("yangju", "양주시", "양주", "양주사랑카드", "양주사랑상품권", (37.8190, 127.0678), 11,
+     8, 200000, 16000, "추가형", "031-8082-6033",
+     "https://www.yangju.go.kr/www/contents.do?key=2643",
+     "카드형(정책·일반)", "default", None, None),
+    ("pocheon", "포천시", "포천", "포천사랑상품권", "포천 지역화폐", (37.8849, 127.1983), 10,
+     10, 800000, 80000, "추가형", "031-538-3200",
+     "https://www.pocheon.go.kr/www/contents.do?key=3881",
+     "카드형(정책)·지류형(일반)", "default",
+     "2026년 12월 포천시 소비지원금 10% 캐시백 리워드 2026/12/01~2026/12/31", None),
+    ("dongducheon", "동두천시", "동두천", "동두천사랑카드", "동두천 지역화폐", (37.8996, 127.0542), 12,
+     8, 1000000, 80000, "추가형", "031-860-2319",
+     "https://www.ddc.go.kr/ddc/selectBbsNttView.do?key=104&bbsNo=24&nttNo=93422",
+     "카드형(정책·일반)", "default", None, None),
+    ("gapyeong", "가평군", "가평", "가평GP페이", "가평사랑상품권", (37.8164, 127.4867), 11,
+     12, 1000000, 120000, "추가형", "031-580-2953",
+     "https://www.gp.go.kr/portal/selectBbsNttList.do?bbsNo=528&key=2141",
+     "카드형(정책·일반)", "default",
+     "가평군은 2026년 3월부터 연말까지 충전 혜택을 12%로 상향했습니다(연합뉴스 2026-02-25)", None),
+    ("yeoncheon", "연천군", "연천", "연천사랑상품권", "연천 지역화폐", (38.0278, 127.0690), 11,
+     12, 2000000, 240000, "추가형", "031-839-2384",
+     "https://www.yeoncheon.go.kr/www/contents.do?key=3517",
+     "카드형(정책·일반)", "default",
+     "2026 연천군 통큰세일 2026/12/04~2026/12/10", None),
+]
+
+_APP_TEXT = {
+    "default": "경기지역화폐 앱에서 카드를 신청하고 충전합니다.",
+    "chak": "모바일 상품권은 지역상품권 chak 앱에서 구매·충전합니다.",
+    "gimpo": "김포페이 전용 앱에서 신청·충전합니다.",
+    "ansan": "경기지역화폐 앱에서 카드를 신청하고 충전합니다. 지류형은 안산시 안내 기준 2023-01-01부터 신규 발행이 중단됐습니다.",
+}
+
+
+def _iga(name):
+    """받침에 맞는 주격 조사(군 → 이, 그 밖의 시 → 가)."""
+    return "이" if name.endswith("군") else "가"
+
+
+for _row in _EXTRA_CITY_ROWS:
+    (slug, name, short, currency, alt, center, zoom, rate, limit, mx, method,
+     phone, link, types, app, note, rule) = _row
+    _rule = rule or _DEFAULT_RULE
+    _app = _APP_TEXT[app]
+    if app == "chak" and slug == "seongnam":
+        _app = "모바일 상품권은 지역상품권 chak 앱에서 사고, 카드는 경기지역화폐 앱과 NH농협은행 등에서 신청합니다."
+    _benefits = [
+        ("충전 할인" if method == "할인형" else "충전 인센티브",
+         f"2026년 12월 기준 {rate:g}% · 월 {limit:,}원 한도(최대 {mx:,}원). "
+         + ("상품권을 할인된 가격에 사는 할인형입니다. " if method == "할인형"
+            else "충전한 금액에 비율만큼 인센티브가 더해지는 추가형입니다. ")
+         + "예산이 소진되면 조기에 끝날 수 있습니다."),
+    ]
+    if note:
+        _benefits.append(("2026년 12월 추가 혜택", note + "."))
+    if "카드" in types:
+        _benefits.append(("소득공제", "카드형으로 결제한 금액은 연말정산 소득공제 30%를 받을 수 있습니다. 신청 방법과 적용 시점은 앱·시청 공식 안내를 확인하세요."))
+    else:
+        _benefits.append(("소득공제", "모바일형·지류형은 카드형과 소득공제 적용 방식이 다를 수 있으니 시청 공식 안내를 확인하세요."))
+    _benefits.append(("운영 형태", types + ". " + _app))
+    _benefits.append(("신청 대상", "만 14세 이상이면 누구나 신청할 수 있습니다(거주 지역 관계없음). " + _app))
+    CITIES.append({
+        "slug": slug,
+        "name": name,
+        "short": short,
+        "currency": currency,
+        "currency_alt": alt,
+        "center": list(center),
+        "zoom": zoom,
+        "intro": (f"{currency}는 {name}{_iga(name)} 발행하는 지역화폐입니다. "
+                  f"{name} 안의 가맹점에서 현금처럼 결제할 수 있고, 충전(구매)할 때 "
+                  "인센티브(할인)와 소득공제 혜택이 있습니다."),
+        "benefits": _benefits,
+        "limits": [
+            "백화점, 대형마트, 기업형 슈퍼마켓(SSM), 프랜차이즈 직영점, 유흥·사행업소 등에서는 사용할 수 없습니다.",
+            f"{short} 밖에서는 결제되지 않습니다.",
+            f"가맹점 등록 기준은 {_rule}.",
+        ],
+        "contacts": [
+            (f"{name} 지역화폐 문의처", phone),
+            ("경기지역화폐 고객센터", "1899-7997"),
+        ],
+        "links": [
+            (f"{name}청 {currency} 안내", link),
+            ("경기지역화폐 가맹점 찾기", GMONE_CITY_MAP),
+            ("경기지역화폐 인센티브 현황", GMONE_INCENTIVE),
+        ],
+        "official_updated": BUILD_DATE,
+        "culture_links": [],
+        "gift_page_note": "",
+        "_extra": {"rate": float(rate), "limit": limit, "max": mx, "method": method,
+                   "phone": phone, "link": link, "note": note, "rule": _rule},
+    })
+
+CITY_BY_SLUG = {c["slug"]: c for c in CITIES}
+CITY_REGION = {slug: r["slug"] for r in REGIONS for slug in r["slugs"]}
 
 # 업종 분류 (순서 = 화면 노출 순서)
 #   match_keys: CSV '업종명(종목명)'에서 '/' 앞부분을 정리한 값과 정확히 같을 때
@@ -875,6 +1102,33 @@ INCENTIVES = [
         "source_url": "https://www.hanam.go.kr/www/selectBbsNttView.do?key=3782&bbsNo=964&nttNo=505138&searchCtgry=&searchCnd=all&searchKrwd=&pageIndex=1&integrDeptCode=&selectPageUnit=",
     },
 ]
+
+# 확장한 28개 시·군의 인센티브 프리셋과 업종 페이지용 등록 기준을 채운다.
+for _c in CITIES:
+    _ex = _c.get("_extra")
+    if not _ex:
+        continue
+    CITY_REGISTER_RULE[_c["slug"]] = _ex["rule"]
+    _basis = (f"2026년 12월 기준 {_ex['rate']:g}% · 월 {_ex['limit']:,}원 한도"
+              f"(최대 {_ex['max']:,}원). "
+              + ("할인된 가격으로 구매하는 할인형입니다. " if _ex["method"] == "할인형"
+                 else "충전하면 비율만큼 추가로 지급되는 추가형입니다. ")
+              + "예산이 소진되면 조기에 끝날 수 있습니다.")
+    if _ex["note"]:
+        _basis += f" 같은 달 추가 혜택: {_ex['note']}."
+    INCENTIVES.append({
+        "slug": _c["slug"],
+        "name": _c["currency"],
+        "city": _c["slug"],
+        "rate": float(_ex["rate"]),
+        "limit": _ex["limit"],
+        "special_rate": None,
+        "special_limit": None,
+        "basis": _basis,
+        "verified": INCENTIVE_CHECKED,
+        "source_name": GMONE_INCENTIVE_NAME,
+        "source_url": GMONE_INCENTIVE,
+    })
 
 # 소식 상세 기준 공통 문구
 NEWS_SOURCE_NOTE = ("모든 소식은 시청·공공기관 공식 누리집 또는 언론 보도를 직접 확인해 정리했고, "

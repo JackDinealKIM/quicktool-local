@@ -36,6 +36,8 @@
   var favFilterActive = false;
   var nearbyActive = false;
   var userPos = null;      // {lat, lng}
+  var targetRow = null;    // 공유 딥링크(?store=)로 찾은 가게
+  var pendingStore = "";   // 주소의 ?store= 값
 
   function fmt(n) { return Number(n).toLocaleString("ko-KR"); }
 
@@ -201,6 +203,31 @@
     return (m / 1000).toFixed(1) + "km";
   }
 
+  function storeShareUrl(row) {
+    var id = row && row[6] ? String(row[6]) : "";
+    var path = location.pathname;
+    if (path.charAt(path.length - 1) !== "/") path += "/";
+    return location.origin + path + "?store=" + encodeURIComponent(id);
+  }
+
+  function shareRow(row) {
+    var url = storeShareUrl(row);
+    var title = row[2] + (row[5] ? " — " + row[5] : "");
+    if (window.qlShare) {
+      window.qlShare(url, title);
+      return;
+    }
+    if (navigator.share) {
+      navigator.share({ title: row[2], text: title, url: url }).catch(function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        if (window.qlToast) window.qlToast("링크가 복사됐어요");
+      }, function () {});
+    }
+  }
+
   function computeDistances() {
     if (!userPos || !current) return;
     for (var i = 0; i < current.i.length; i++) {
@@ -338,6 +365,16 @@
       setPopFav(favBtn, row);
     });
     wrap.appendChild(favBtn);
+    var shareBtn = document.createElement("button");
+    shareBtn.type = "button";
+    shareBtn.className = "pop-share";
+    shareBtn.textContent = "공유";
+    shareBtn.setAttribute("aria-label", row[2] + " 링크 공유하기");
+    shareBtn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      shareRow(row);
+    });
+    wrap.appendChild(shareBtn);
     return wrap;
   }
 
@@ -391,6 +428,10 @@
         return da - db;
       });
     }
+    if (targetRow) {
+      var ti = rows.indexOf(targetRow);
+      if (ti > 0) { rows.splice(ti, 1); rows.unshift(targetRow); }
+    }
     return rows;
   }
 
@@ -436,8 +477,19 @@
       fav._row = r;
       setFavBtn(fav, r);
       fav.addEventListener("click", (function (row) { return function (ev) { ev.stopPropagation(); toggleFav(row); }; })(r));
+      var actions = document.createElement("div");
+      actions.className = "hit-actions";
+      var share = document.createElement("button");
+      share.type = "button";
+      share.className = "share-btn hit-share";
+      share.textContent = "공유";
+      share.setAttribute("aria-label", r[2] + " 링크 공유하기");
+      share.addEventListener("click", (function (row) { return function (ev) { ev.stopPropagation(); shareRow(row); }; })(r));
+      actions.appendChild(share);
+      actions.appendChild(fav);
       li.appendChild(btn);
-      li.appendChild(fav);
+      li.appendChild(actions);
+      if (targetRow && r === targetRow) li.classList.add("is-target");
       frag.appendChild(li);
     }
     el.list.appendChild(frag);
@@ -555,10 +607,44 @@
     var q = p.get("q") || "";
     var cat = p.get("cat") || "";
     var dong = p.get("dong") || "";
+    var store = p.get("store") || "";
     el.q.value = q;
     if (cat && Array.prototype.some.call(el.cat.options, function (o) { return o.value === cat; })) el.cat.value = cat;
     if (dong && Array.prototype.some.call(el.dong.options, function (o) { return o.value === dong; })) el.dong.value = dong;
-    return { q: q, cat: cat, dong: dong };
+    return { q: q, cat: cat, dong: dong, store: store };
+  }
+
+  function handleDeepLink(sid) {
+    ensureAll().then(function () {
+      var rows = current.i;
+      var found = null;
+      for (var i = 0; i < rows.length; i++) {
+        if (String(rows[i][6]) === String(sid)) { found = rows[i]; break; }
+      }
+      if (!found) {
+        el.status.textContent = "공유된 가게를 찾지 못했습니다.";
+        if (el.msg) showMsg("공유 링크의 가게를 찾을 수 없어요. 가맹점 목록이 바뀌었거나 주소가 바뀐 가게일 수 있습니다. 아래 지도와 목록에서 다른 가게를 찾아보세요.");
+        setNote("공유 링크의 가게를 찾지 못해 전체 가맹점을 보여 주고 있습니다.");
+        apply(false);
+        return;
+      }
+      el.q.value = "";
+      el.cat.value = "";
+      el.dong.value = "";
+      favFilterActive = false;
+      nearbyActive = false;
+      if (el.favFilter) el.favFilter.setAttribute("aria-pressed", "false");
+      if (el.nearby) el.nearby.setAttribute("aria-pressed", "false");
+      if (el.msg) el.msg.hidden = true;
+      targetRow = found;
+      apply(true);
+      openStore(found);
+      setNote("공유된 가게를 지도에서 보여 주고 있어요: " + found[2]);
+      el.status.textContent = "공유된 가게: " + found[2] + " · 전체 " + fmt(manifest.total) + "곳 중";
+    }).catch(function (e) {
+      el.status.textContent = "가맹점 데이터를 불러오지 못했습니다.";
+      showMsg("공유된 가게 정보를 불러오지 못했습니다 (" + e.message + ").");
+    });
   }
 
   function start() {
@@ -568,6 +654,7 @@
       manifest = m;
       (m.cats || []).forEach(function (c) { catLabel[c.slug] = c.label; });
       var initial = readUrl();
+      pendingStore = initial.store || "";
       initMap();
       bindUI();
       updateFavCount();
@@ -583,7 +670,11 @@
       }
       return ensureAll();
     }).then(function () {
-      apply(false);
+      if (pendingStore) {
+        handleDeepLink(pendingStore);
+      } else {
+        apply(false);
+      }
     }).catch(function (e) {
       el.status.textContent = "가맹점 데이터를 불러오지 못했습니다.";
       showMsg("가맹점 데이터를 불러오지 못했습니다 (" + e.message + "). 잠시 뒤 다시 열어 주세요.");
