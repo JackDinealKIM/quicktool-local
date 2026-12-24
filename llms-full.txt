@@ -26,6 +26,55 @@
 - [사이트맵](https://local.quicktool.kr/sitemap.xml) · [새 소식 RSS](https://local.quicktool.kr/rss.xml) · [llms.txt](https://local.quicktool.kr/llms.txt) · [llms-full.txt](https://local.quicktool.kr/llms-full.txt)
 - 공식 출처: [경기데이터드림 지역화폐 가맹점 현황](https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=3NPA52LBMO36CQEQ1GMY28894927&infSeq=1) · [경기지역화폐 인센티브 현황](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72) · [경기지역화폐 가맹점 찾기](https://www.gmoney.or.kr/base/gmoney/map/list?menuLevel=2&menuNo=4)
 
+## 생활 공공데이터 6종 (사이트 빌드 2026-12-24)
+
+경기도 31개 시·군을 시·군 단위로 나눠 정리한 생활 공공데이터입니다. 시·군마다 데이터 기준일·커버리지가 다르므로 각 페이지의 기준일과 '자료 없음' 안내를 함께 읽어야 합니다.
+
+- [착한가격업소](https://local.quicktool.kr/good-price/): 경기 31개 시·군 1,906곳(구리 49 · 남양주 72 · 하남 22) · 대표 메뉴·가격, 지도 좌표 확인 1,833곳, 지역화폐 가맹점 매칭 표시 1,447곳 · 출처: 행정안전부 「착한가격업소 현황 (파일데이터, data.go.kr 3045247)」(https://www.data.go.kr/data/3045247/fileData.do) · 기준일 2026-09-30 · 라이선스: 이용허락 제한 없음
+- [공영주차장·전기차 충전소](https://local.quicktool.kr/parking/): 공영주차장 3,242곳(무료 1,926곳, 구리 무료 0곳·유료 15곳, 남양주 84곳, 하남 34곳), 민영 40곳 제외 · 한전 EV 충전소 772곳(2025-12-31 기준) · 환경공단 충전기 50,016기(2022-10-27 파일, 20만행 상한·좌표 없음)
+- [달빛어린이병원](https://local.quicktool.kr/night-clinic/): 국립중앙의료원 경기도 목록 45곳, 21개 시·군(남양주 2 · 하남 2 · 구리 0). 병원이 없는 10개 시·군은 시청 기준 가까운 인접 시 병원을 거리순 안내 · 확인일 2026-12-24 · 응급 증상은 119
+- [도서관](https://local.quicktool.kr/library/): 31개 시·군 501곳(공공 307곳 · 작은 183곳) · 출처: 문화체육관광부·한국도서관협회·지방자치단체 「전국도서관표준데이터 (data.go.kr 15013109)」(https://www.data.go.kr/data/15013109/standard.do) · 시·군별 기준일 상이 · 라이선스: 공공누리 제1유형(출처표시)
+- [생활쓰레기·대형폐기물·의류수거함](https://local.quicktool.kr/waste/): 31개 시·군 배출요일 1,219건(구리 2026-12-02 · 남양주 7권역 2026-04-07 · 하남 2025-12-19), 대형폐기물 수수료 3,934항목(20개 시·군, 구리·하남 0), 의류수거함 4,016곳(7개 시·군, 구리 200곳 · 남양주·하남 0곳)
+- [지역 축제](https://local.quicktool.kr/festivals/): 31개 시·군 243건(구리 20 · 남양주 2 · 하남 2) · 2026년 월별 달력 · 지난 축제는 연례 참고로 구분 · 출처: 문화체육관광부·한국관광공사·지방자치단체 「전국문화축제표준데이터 (data.go.kr 15013104)」(https://www.data.go.kr/data/15013104/standard.do) · 라이선스: 공공누리 제1유형(출처표시)
+
+### 생활 공공데이터 시·군별 요약
+
+| 시·군 | 착한가격업소 | 공영주차장(무료) | 한전 EV | 달빛어린이병원 | 도서관 | 배출요일 기준일 | 대형폐기물 | 의류수거함 | 축제 |
+|---|---:|---:|---:|---:|---:|---|---:|---:|---:|
+| 구리시 | 49 | 15 (0) | 12 | 0 (4곳 안내) | 8 | 2026-12-02 | 자료 없음 | 200 | 20 |
+| 남양주시 | 72 | 84 (36) | 56 | 2 | 13 | 2026-04-07 | 231 | 자료 없음 | 2 |
+| 하남시 | 22 | 34 (5) | 32 | 2 | 9 | 2025-12-19 | 자료 없음 | 자료 없음 | 2 |
+| 수원시 | 182 | 52 (0) | 52 | 5 | 25 | 2026-11-15 | 203 | 1,578 | 4 |
+| 용인시 | 117 | 207 (164) | 85 | 2 | 27 | 2026-05-12 | 227 | 138 | 3 |
+| 성남시 | 66 | 164 (0) | 37 | 2 | 40 | 2026-12-10 | 자료 없음 | 자료 없음 | 54 |
+| 부천시 | 63 | 109 (1) | 17 | 2 | 35 | 2026-12-07 | 자료 없음 | 자료 없음 | 4 |
+| 안산시 | 115 | 797 (745) | 18 | 2 | 27 | 2026-11-23 | 248 | 자료 없음 | 37 |
+| 화성시 | 122 | 127 (45) | 54 | 3 | 32 | 2025-01-01 | 283 | 자료 없음 | 9 |
+| 안양시 | 76 | 117 (39) | 17 | 1 | 11 | 2026-05-22 | 145 | 814 | 33 |
+| 평택시 | 76 | 161 (109) | 23 | 3 | 14 | 2026-12-03 | 283 | 986 | 6 |
+| 시흥시 | 68 | 199 (106) | 21 | 0 (4곳 안내) | 29 | 2026-05-18 | 146 | 자료 없음 | 6 |
+| 김포시 | 83 | 45 (2) | 54 | 3 | 7 | 2026-12-08 | 자료 없음 | 자료 없음 | 5 |
+| 광명시 | 53 | 28 (2) | 9 | 2 | 6 | 2026-12-09 | 220 | 자료 없음 | 5 |
+| 광주시 | 42 | 55 (43) | 23 | 1 | 16 | 2026-05-22 | 자료 없음 | 자료 없음 | 2 |
+| 군포시 | 39 | 80 (36) | 5 | 0 (4곳 안내) | 42 | 2026-12-14 | 자료 없음 | 자료 없음 | 2 |
+| 이천시 | 41 | 80 (37) | 9 | 0 (4곳 안내) | 5 | 2026-12-01 | 192 | 자료 없음 | 3 |
+| 오산시 | 35 | 44 (25) | 16 | 2 | 7 | 2026-11-27 | 220 | 자료 없음 | 3 |
+| 안성시 | 37 | 45 (37) | 7 | 1 | 17 | 2026-11-30 | 199 | 자료 없음 | 2 |
+| 의왕시 | 16 | 55 (33) | 7 | 1 | 13 | 2024-06-30 | 자료 없음 | 자료 없음 | 3 |
+| 여주시 | 21 | 38 (16) | 18 | 0 (4곳 안내) | 9 | 2022-08-31 | 168 | 자료 없음 | 7 |
+| 양평군 | 68 | 51 (46) | 11 | 0 (4곳 안내) | 12 | 2026-12-10 | 192 | 자료 없음 | 7 |
+| 과천시 | 23 | 98 (55) | 9 | 0 (4곳 안내) | 4 | 2026-12-11 | 138 | 99 | 1 |
+| 고양시 | 96 | 88 (23) | 58 | 3 | 25 | 2025-01-01 | 181 | 자료 없음 | 2 |
+| 의정부시 | 85 | 72 (27) | 35 | 3 | 19 | 2026-12-04 | 자료 없음 | 자료 없음 | 2 |
+| 파주시 | 82 | 155 (111) | 27 | 3 | 21 | 2026-05-19 | 161 | 자료 없음 | 8 |
+| 양주시 | 40 | 37 (30) | 22 | 1 | 10 | 2026-05-12 | 156 | 자료 없음 | 2 |
+| 포천시 | 43 | 82 (68) | 7 | 1 | 7 | 2022-10-31 | 자료 없음 | 자료 없음 | 3 |
+| 동두천시 | 24 | 64 (52) | 11 | 0 (4곳 안내) | 5 | 2026-12-01 | 130 | 자료 없음 | 3 |
+| 가평군 | 28 | 49 (25) | 10 | 0 (4곳 안내) | 4 | 2026-11-30 | 211 | 201 | 1 |
+| 연천군 | 22 | 10 (8) | 10 | 0 (4곳 안내) | 2 | 2024-07-31 | 자료 없음 | 자료 없음 | 2 |
+
+생활 데이터의 정직한 공백: 구리시는 표준데이터 기준 무료 공영주차장 0곳·달빛어린이병원 0곳·대형폐기물 수수료 0항목이고, 남양주시·하남시는 의류수거함 표준데이터가 0곳입니다. 해당 페이지는 빈 목록 대신 가까운 인접 시 병원이나 시청 공식 안내로 연결합니다. 기준일이 2025년 이전인 자료에는 '기준일 오래됨' 표시를 붙였습니다.
+
 ## 31개 시·군 인센티브 요약 (2026년 12월 기준)
 
 출처: [경기지역화폐 인센티브 현황](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72) (경기도시장상권진흥원 운영 경기지역화폐 포털) · 확인일 2026-12-24 · 시·군 공식 안내를 함께 대조했습니다. 인센티브율과 월 한도는 달마다·예산에 따라 바뀝니다.
@@ -72,6 +121,7 @@
 - 확인일 2026-12-24 · 출처: [구리시청 구리사랑카드 안내](https://www.guri.go.kr/www/contents.do?key=615)
 - 가맹점: 6,080곳 · 동네 9곳 · 업종 28개 — [구리 안내](https://local.quicktool.kr/guri/), [가맹점 지도](https://local.quicktool.kr/guri/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [구리시청 구리사랑카드 안내](https://www.guri.go.kr/www/contents.do?key=615)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/guri/good-price/) · [공영주차장·EV](https://local.quicktool.kr/guri/parking/) · [달빛어린이병원](https://local.quicktool.kr/guri/night-clinic/) · [도서관](https://local.quicktool.kr/guri/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/guri/waste/) · [지역 축제](https://local.quicktool.kr/guri/festivals/)
 
 #### 남양주시 — 남양주사랑상품권
 
@@ -79,6 +129,7 @@
 - 확인일 2026-12-24 · 출처: [남양주시청 남양주사랑상품권 소개](https://www.nyj.go.kr/www/contents.do?key=2961)
 - 가맹점: 19,658곳 · 동네 22곳 · 업종 28개 — [남양주 안내](https://local.quicktool.kr/namyangju/), [가맹점 지도](https://local.quicktool.kr/namyangju/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [남양주시청 남양주사랑상품권 소개](https://www.nyj.go.kr/www/contents.do?key=2961)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/namyangju/good-price/) · [공영주차장·EV](https://local.quicktool.kr/namyangju/parking/) · [달빛어린이병원](https://local.quicktool.kr/namyangju/night-clinic/) · [도서관](https://local.quicktool.kr/namyangju/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/namyangju/waste/) · [지역 축제](https://local.quicktool.kr/namyangju/festivals/)
 
 #### 하남시 — 하머니
 
@@ -86,6 +137,7 @@
 - 확인일 2026-12-24 · 출처: [하남시청 하머니 알림판 (2026-12-23)](https://www.hanam.go.kr/www/selectBbsNttView.do?key=3782&bbsNo=964&nttNo=505138&searchCtgry=&searchCnd=all&searchKrwd=&pageIndex=1&integrDeptCode=&selectPageUnit=)
 - 가맹점: 8,410곳 · 동네 24곳 · 업종 28개 — [하남 안내](https://local.quicktool.kr/hanam/), [가맹점 지도](https://local.quicktool.kr/hanam/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [하남시청 하머니 소개](https://www.hanam.go.kr/www/contents.do?key=3781)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/hanam/good-price/) · [공영주차장·EV](https://local.quicktool.kr/hanam/parking/) · [달빛어린이병원](https://local.quicktool.kr/hanam/night-clinic/) · [도서관](https://local.quicktool.kr/hanam/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/hanam/waste/) · [지역 축제](https://local.quicktool.kr/hanam/festivals/)
 
 #### 수원시 — 수원페이
 
@@ -93,6 +145,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 34,467곳 · 동네 57곳 · 업종 26개 — [수원 안내](https://local.quicktool.kr/suwon/), [가맹점 지도](https://local.quicktool.kr/suwon/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [수원시청 수원페이 안내](https://www.suwon.go.kr/sw-www/deptHome/dep_eco/eco11/eco11_01.jsp)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/suwon/good-price/) · [공영주차장·EV](https://local.quicktool.kr/suwon/parking/) · [달빛어린이병원](https://local.quicktool.kr/suwon/night-clinic/) · [도서관](https://local.quicktool.kr/suwon/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/suwon/waste/) · [지역 축제](https://local.quicktool.kr/suwon/festivals/)
 
 #### 용인시 — 용인와이페이
 
@@ -100,6 +153,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 26,041곳 · 동네 54곳 · 업종 5개 — [용인 안내](https://local.quicktool.kr/yongin/), [가맹점 지도](https://local.quicktool.kr/yongin/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [용인시청 용인와이페이 안내](https://www.yongin.go.kr/home/www/www08/www08_03/www08_03_07.jsp)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/yongin/good-price/) · [공영주차장·EV](https://local.quicktool.kr/yongin/parking/) · [달빛어린이병원](https://local.quicktool.kr/yongin/night-clinic/) · [도서관](https://local.quicktool.kr/yongin/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/yongin/waste/) · [지역 축제](https://local.quicktool.kr/yongin/festivals/)
 
 #### 성남시 — 성남사랑상품권
 
@@ -107,6 +161,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 21,538곳 · 동네 49곳 · 업종 7개 — [성남 안내](https://local.quicktool.kr/seongnam/), [가맹점 지도](https://local.quicktool.kr/seongnam/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [성남시청 성남사랑상품권 안내](https://www.seongnam.go.kr/ec010200)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/seongnam/good-price/) · [공영주차장·EV](https://local.quicktool.kr/seongnam/parking/) · [달빛어린이병원](https://local.quicktool.kr/seongnam/night-clinic/) · [도서관](https://local.quicktool.kr/seongnam/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/seongnam/waste/) · [지역 축제](https://local.quicktool.kr/seongnam/festivals/)
 
 #### 부천시 — 부천페이
 
@@ -114,6 +169,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 24,186곳 · 동네 26곳 · 업종 26개 — [부천 안내](https://local.quicktool.kr/bucheon/), [가맹점 지도](https://local.quicktool.kr/bucheon/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [부천시청 부천페이 안내](https://www.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=148006004013001)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/bucheon/good-price/) · [공영주차장·EV](https://local.quicktool.kr/bucheon/parking/) · [달빛어린이병원](https://local.quicktool.kr/bucheon/night-clinic/) · [도서관](https://local.quicktool.kr/bucheon/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/bucheon/waste/) · [지역 축제](https://local.quicktool.kr/bucheon/festivals/)
 
 #### 안산시 — 안산화폐 다온
 
@@ -121,6 +177,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 20,357곳 · 동네 32곳 · 업종 26개 — [안산 안내](https://local.quicktool.kr/ansan/), [가맹점 지도](https://local.quicktool.kr/ansan/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [안산시청 안산화폐 다온 안내](https://www.ansan.go.kr/www/common/cntnts/selectContents.do?cntnts_id=C0001274)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/ansan/good-price/) · [공영주차장·EV](https://local.quicktool.kr/ansan/parking/) · [달빛어린이병원](https://local.quicktool.kr/ansan/night-clinic/) · [도서관](https://local.quicktool.kr/ansan/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/ansan/waste/) · [지역 축제](https://local.quicktool.kr/ansan/festivals/)
 
 #### 화성시 — 희망화성지역화폐
 
@@ -128,6 +185,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 28,000곳 · 동네 50곳 · 업종 26개 — [화성 안내](https://local.quicktool.kr/hwaseong/), [가맹점 지도](https://local.quicktool.kr/hwaseong/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [화성시청 희망화성지역화폐 안내](https://www.hscity.go.kr/www/information/ntcnInfo/hhcLocal/localInfo.jsp)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/hwaseong/good-price/) · [공영주차장·EV](https://local.quicktool.kr/hwaseong/parking/) · [달빛어린이병원](https://local.quicktool.kr/hwaseong/night-clinic/) · [도서관](https://local.quicktool.kr/hwaseong/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/hwaseong/waste/) · [지역 축제](https://local.quicktool.kr/hwaseong/festivals/)
 
 #### 안양시 — 안양사랑상품권
 
@@ -135,6 +193,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 15,956곳 · 동네 18곳 · 업종 28개 — [안양 안내](https://local.quicktool.kr/anyang/), [가맹점 지도](https://local.quicktool.kr/anyang/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [안양시청 안양사랑상품권 안내](https://www.anyang.go.kr/main/contents.do?key=367)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/anyang/good-price/) · [공영주차장·EV](https://local.quicktool.kr/anyang/parking/) · [달빛어린이병원](https://local.quicktool.kr/anyang/night-clinic/) · [도서관](https://local.quicktool.kr/anyang/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/anyang/waste/) · [지역 축제](https://local.quicktool.kr/anyang/festivals/)
 
 #### 평택시 — 평택사랑상품권
 
@@ -142,6 +201,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 18,453곳 · 동네 40곳 · 업종 26개 — [평택 안내](https://local.quicktool.kr/pyeongtaek/), [가맹점 지도](https://local.quicktool.kr/pyeongtaek/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [평택시청 평택사랑상품권 안내](https://www.pyeongtaek.go.kr/depart/contents.do?mid=1305010000)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/pyeongtaek/good-price/) · [공영주차장·EV](https://local.quicktool.kr/pyeongtaek/parking/) · [달빛어린이병원](https://local.quicktool.kr/pyeongtaek/night-clinic/) · [도서관](https://local.quicktool.kr/pyeongtaek/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/pyeongtaek/waste/) · [지역 축제](https://local.quicktool.kr/pyeongtaek/festivals/)
 
 #### 시흥시 — 시흥화폐 시루
 
@@ -149,6 +209,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 13,020곳 · 동네 33곳 · 업종 6개 — [시흥 안내](https://local.quicktool.kr/siheung/), [가맹점 지도](https://local.quicktool.kr/siheung/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [시흥시청 시흥화폐 시루 안내](https://www.si-ru.kr/)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/siheung/good-price/) · [공영주차장·EV](https://local.quicktool.kr/siheung/parking/) · [달빛어린이병원](https://local.quicktool.kr/siheung/night-clinic/) · [도서관](https://local.quicktool.kr/siheung/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/siheung/waste/) · [지역 축제](https://local.quicktool.kr/siheung/festivals/)
 
 #### 김포시 — 김포페이
 
@@ -156,6 +217,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 13,529곳 · 동네 17곳 · 업종 9개 — [김포 안내](https://local.quicktool.kr/gimpo/), [가맹점 지도](https://local.quicktool.kr/gimpo/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [김포시청 김포페이 안내](https://www.gimpo.go.kr/portal/contents.do?key=1281)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/gimpo/good-price/) · [공영주차장·EV](https://local.quicktool.kr/gimpo/parking/) · [달빛어린이병원](https://local.quicktool.kr/gimpo/night-clinic/) · [도서관](https://local.quicktool.kr/gimpo/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/gimpo/waste/) · [지역 축제](https://local.quicktool.kr/gimpo/festivals/)
 
 #### 광명시 — 광명사랑화폐
 
@@ -163,6 +225,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 7,663곳 · 동네 9곳 · 업종 5개 — [광명 안내](https://local.quicktool.kr/gwangmyeong/), [가맹점 지도](https://local.quicktool.kr/gwangmyeong/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [광명시청 광명사랑화폐 안내](https://www.gm.go.kr/pt/partInfo/re/gmPay/gmPay1.jsp)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/gwangmyeong/good-price/) · [공영주차장·EV](https://local.quicktool.kr/gwangmyeong/parking/) · [달빛어린이병원](https://local.quicktool.kr/gwangmyeong/night-clinic/) · [도서관](https://local.quicktool.kr/gwangmyeong/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/gwangmyeong/waste/) · [지역 축제](https://local.quicktool.kr/gwangmyeong/festivals/)
 
 #### 광주시 — 광주사랑카드
 
@@ -170,6 +233,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 10,590곳 · 동네 26곳 · 업종 26개 — [광주 안내](https://local.quicktool.kr/gwangju/), [가맹점 지도](https://local.quicktool.kr/gwangju/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [광주시청 광주사랑카드 안내](https://www.gjcity.go.kr/depart/contents.do?mId=0106010000)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/gwangju/good-price/) · [공영주차장·EV](https://local.quicktool.kr/gwangju/parking/) · [달빛어린이병원](https://local.quicktool.kr/gwangju/night-clinic/) · [도서관](https://local.quicktool.kr/gwangju/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/gwangju/waste/) · [지역 축제](https://local.quicktool.kr/gwangju/festivals/)
 
 #### 군포시 — 군포애머니
 
@@ -177,6 +241,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 6,876곳 · 동네 15곳 · 업종 28개 — [군포 안내](https://local.quicktool.kr/gunpo/), [가맹점 지도](https://local.quicktool.kr/gunpo/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [군포시청 군포애머니 안내](https://www.gunpo.go.kr/www/contents.do?key=1005979)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/gunpo/good-price/) · [공영주차장·EV](https://local.quicktool.kr/gunpo/parking/) · [달빛어린이병원](https://local.quicktool.kr/gunpo/night-clinic/) · [도서관](https://local.quicktool.kr/gunpo/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/gunpo/waste/) · [지역 축제](https://local.quicktool.kr/gunpo/festivals/)
 
 #### 이천시 — 이천사랑지역화폐
 
@@ -184,6 +249,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 8,351곳 · 동네 25곳 · 업종 5개 — [이천 안내](https://local.quicktool.kr/icheon/), [가맹점 지도](https://local.quicktool.kr/icheon/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [이천시청 이천사랑지역화폐 안내](https://www.icheon.go.kr/biz/contents.do?mid=0300000000)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/icheon/good-price/) · [공영주차장·EV](https://local.quicktool.kr/icheon/parking/) · [달빛어린이병원](https://local.quicktool.kr/icheon/night-clinic/) · [도서관](https://local.quicktool.kr/icheon/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/icheon/waste/) · [지역 축제](https://local.quicktool.kr/icheon/festivals/)
 
 #### 오산시 — 오산화폐 오색전
 
@@ -191,6 +257,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 6,692곳 · 동네 25곳 · 업종 5개 — [오산 안내](https://local.quicktool.kr/osan/), [가맹점 지도](https://local.quicktool.kr/osan/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [오산시청 오산화폐 오색전 안내](https://www.osan.go.kr/money/front/main.do)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/osan/good-price/) · [공영주차장·EV](https://local.quicktool.kr/osan/parking/) · [달빛어린이병원](https://local.quicktool.kr/osan/night-clinic/) · [도서관](https://local.quicktool.kr/osan/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/osan/waste/) · [지역 축제](https://local.quicktool.kr/osan/festivals/)
 
 #### 안성시 — 안성사랑카드
 
@@ -198,6 +265,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 7,513곳 · 동네 44곳 · 업종 25개 — [안성 안내](https://local.quicktool.kr/anseong/), [가맹점 지도](https://local.quicktool.kr/anseong/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [안성시청 안성사랑카드 안내](https://www.anseong.go.kr/depart/contents.do?mId=0108000000)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/anseong/good-price/) · [공영주차장·EV](https://local.quicktool.kr/anseong/parking/) · [달빛어린이병원](https://local.quicktool.kr/anseong/night-clinic/) · [도서관](https://local.quicktool.kr/anseong/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/anseong/waste/) · [지역 축제](https://local.quicktool.kr/anseong/festivals/)
 
 #### 의왕시 — 의왕사랑상품권
 
@@ -205,6 +273,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 3,310곳 · 동네 11곳 · 업종 27개 — [의왕 안내](https://local.quicktool.kr/uiwang/), [가맹점 지도](https://local.quicktool.kr/uiwang/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [의왕시청 의왕사랑상품권 안내](https://www.uiwang.go.kr/UWKORECO0801)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/uiwang/good-price/) · [공영주차장·EV](https://local.quicktool.kr/uiwang/parking/) · [달빛어린이병원](https://local.quicktool.kr/uiwang/night-clinic/) · [도서관](https://local.quicktool.kr/uiwang/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/uiwang/waste/) · [지역 축제](https://local.quicktool.kr/uiwang/festivals/)
 
 #### 여주시 — 여주사랑카드
 
@@ -212,6 +281,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 4,709곳 · 동네 33곳 · 업종 28개 — [여주 안내](https://local.quicktool.kr/yeoju/), [가맹점 지도](https://local.quicktool.kr/yeoju/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [여주시청 여주사랑카드 안내](https://www.yeoju.go.kr/www/selectBbsNttList.do?bbsNo=71&key=1974)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/yeoju/good-price/) · [공영주차장·EV](https://local.quicktool.kr/yeoju/parking/) · [달빛어린이병원](https://local.quicktool.kr/yeoju/night-clinic/) · [도서관](https://local.quicktool.kr/yeoju/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/yeoju/waste/) · [지역 축제](https://local.quicktool.kr/yeoju/festivals/)
 
 #### 양평군 — 양평통보
 
@@ -219,6 +289,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 4,210곳 · 동네 13곳 · 업종 28개 — [양평 안내](https://local.quicktool.kr/yangpyeong/), [가맹점 지도](https://local.quicktool.kr/yangpyeong/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [양평군청 양평통보 안내](https://www.yp21.go.kr/www/contents.do?key=1506)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/yangpyeong/good-price/) · [공영주차장·EV](https://local.quicktool.kr/yangpyeong/parking/) · [달빛어린이병원](https://local.quicktool.kr/yangpyeong/night-clinic/) · [도서관](https://local.quicktool.kr/yangpyeong/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/yangpyeong/waste/) · [지역 축제](https://local.quicktool.kr/yangpyeong/festivals/)
 
 #### 과천시 — 과천화폐 과천토리
 
@@ -226,6 +297,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 1,740곳 · 동네 11곳 · 업종 27개 — [과천 안내](https://local.quicktool.kr/gwacheon/), [가맹점 지도](https://local.quicktool.kr/gwacheon/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [과천시청 과천화폐 과천토리 안내](https://www.gccity.go.kr/dept/contents.do?mId=0104010100)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/gwacheon/good-price/) · [공영주차장·EV](https://local.quicktool.kr/gwacheon/parking/) · [달빛어린이병원](https://local.quicktool.kr/gwacheon/night-clinic/) · [도서관](https://local.quicktool.kr/gwacheon/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/gwacheon/waste/) · [지역 축제](https://local.quicktool.kr/gwacheon/festivals/)
 
 #### 고양시 — 고양페이
 
@@ -233,6 +305,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 25,303곳 · 동네 53곳 · 업종 5개 — [고양 안내](https://local.quicktool.kr/goyang/), [가맹점 지도](https://local.quicktool.kr/goyang/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [고양시청 고양페이 안내](https://www.goyang.go.kr/www/www03/www03_4/www03_4_12/www03_4_12_tab1.jsp)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/goyang/good-price/) · [공영주차장·EV](https://local.quicktool.kr/goyang/parking/) · [달빛어린이병원](https://local.quicktool.kr/goyang/night-clinic/) · [도서관](https://local.quicktool.kr/goyang/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/goyang/waste/) · [지역 축제](https://local.quicktool.kr/goyang/festivals/)
 
 #### 의정부시 — 의정부사랑카드
 
@@ -240,6 +313,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 12,910곳 · 동네 14곳 · 업종 28개 — [의정부 안내](https://local.quicktool.kr/uijeongbu/), [가맹점 지도](https://local.quicktool.kr/uijeongbu/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [의정부시청 의정부사랑카드 안내](https://www.ui4u.go.kr/depart/contents.do?mId=0408000000)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/uijeongbu/good-price/) · [공영주차장·EV](https://local.quicktool.kr/uijeongbu/parking/) · [달빛어린이병원](https://local.quicktool.kr/uijeongbu/night-clinic/) · [도서관](https://local.quicktool.kr/uijeongbu/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/uijeongbu/waste/) · [지역 축제](https://local.quicktool.kr/uijeongbu/festivals/)
 
 #### 파주시 — 파주페이
 
@@ -247,6 +321,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 15,744곳 · 동네 36곳 · 업종 28개 — [파주 안내](https://local.quicktool.kr/paju/), [가맹점 지도](https://local.quicktool.kr/paju/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [파주시청 파주페이 안내](https://www.paju.go.kr/www/www_02/industry/industry_01/industry_01_06.jsp)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/paju/good-price/) · [공영주차장·EV](https://local.quicktool.kr/paju/parking/) · [달빛어린이병원](https://local.quicktool.kr/paju/night-clinic/) · [도서관](https://local.quicktool.kr/paju/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/paju/waste/) · [지역 축제](https://local.quicktool.kr/paju/festivals/)
 
 #### 양주시 — 양주사랑카드
 
@@ -254,6 +329,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 8,259곳 · 동네 22곳 · 업종 28개 — [양주 안내](https://local.quicktool.kr/yangju/), [가맹점 지도](https://local.quicktool.kr/yangju/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [양주시청 양주사랑카드 안내](https://www.yangju.go.kr/www/contents.do?key=2643)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/yangju/good-price/) · [공영주차장·EV](https://local.quicktool.kr/yangju/parking/) · [달빛어린이병원](https://local.quicktool.kr/yangju/night-clinic/) · [도서관](https://local.quicktool.kr/yangju/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/yangju/waste/) · [지역 축제](https://local.quicktool.kr/yangju/festivals/)
 
 #### 포천시 — 포천사랑상품권
 
@@ -261,6 +337,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 6,128곳 · 동네 18곳 · 업종 26개 — [포천 안내](https://local.quicktool.kr/pocheon/), [가맹점 지도](https://local.quicktool.kr/pocheon/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [포천시청 포천사랑상품권 안내](https://www.pocheon.go.kr/www/contents.do?key=3881)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/pocheon/good-price/) · [공영주차장·EV](https://local.quicktool.kr/pocheon/parking/) · [달빛어린이병원](https://local.quicktool.kr/pocheon/night-clinic/) · [도서관](https://local.quicktool.kr/pocheon/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/pocheon/waste/) · [지역 축제](https://local.quicktool.kr/pocheon/festivals/)
 
 #### 동두천시 — 동두천사랑카드
 
@@ -268,6 +345,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 3,124곳 · 동네 12곳 · 업종 5개 — [동두천 안내](https://local.quicktool.kr/dongducheon/), [가맹점 지도](https://local.quicktool.kr/dongducheon/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [동두천시청 동두천사랑카드 안내](https://www.ddc.go.kr/ddc/selectBbsNttView.do?key=104&bbsNo=24&nttNo=93422)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/dongducheon/good-price/) · [공영주차장·EV](https://local.quicktool.kr/dongducheon/parking/) · [달빛어린이병원](https://local.quicktool.kr/dongducheon/night-clinic/) · [도서관](https://local.quicktool.kr/dongducheon/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/dongducheon/waste/) · [지역 축제](https://local.quicktool.kr/dongducheon/festivals/)
 
 #### 가평군 — 가평GP페이
 
@@ -275,6 +353,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 3,380곳 · 동네 6곳 · 업종 23개 — [가평 안내](https://local.quicktool.kr/gapyeong/), [가맹점 지도](https://local.quicktool.kr/gapyeong/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [가평군청 가평GP페이 안내](https://www.gp.go.kr/portal/selectBbsNttList.do?bbsNo=528&key=2141)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/gapyeong/good-price/) · [공영주차장·EV](https://local.quicktool.kr/gapyeong/parking/) · [달빛어린이병원](https://local.quicktool.kr/gapyeong/night-clinic/) · [도서관](https://local.quicktool.kr/gapyeong/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/gapyeong/waste/) · [지역 축제](https://local.quicktool.kr/gapyeong/festivals/)
 
 #### 연천군 — 연천사랑상품권
 
@@ -282,6 +361,7 @@
 - 확인일 2026-12-24 · 출처: [경기지역화폐 인센티브 현황 (2026년 12월)](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72)
 - 가맹점: 1,964곳 · 동네 10곳 · 업종 23개 — [연천 안내](https://local.quicktool.kr/yeoncheon/), [가맹점 지도](https://local.quicktool.kr/yeoncheon/gift-card/), [절약 계산기](https://local.quicktool.kr/calculator/)
 - 공식 안내: [연천군청 연천사랑상품권 안내](https://www.yeoncheon.go.kr/www/contents.do?key=3517)
+- 생활 정보 6종: [착한가격업소](https://local.quicktool.kr/yeoncheon/good-price/) · [공영주차장·EV](https://local.quicktool.kr/yeoncheon/parking/) · [달빛어린이병원](https://local.quicktool.kr/yeoncheon/night-clinic/) · [도서관](https://local.quicktool.kr/yeoncheon/library/) · [생활쓰레기·대형폐기물](https://local.quicktool.kr/yeoncheon/waste/) · [지역 축제](https://local.quicktool.kr/yeoncheon/festivals/)
 
 ## 최신 소식 요약 (2026-12-24 기준, 9건)
 

@@ -21,6 +21,12 @@
 - [퀵툴즈 로컬 새 소식](https://local.quicktool.kr/news/): 구리·남양주·하남의 지역화폐·교통·행정 최신 소식 9건(2026-12-24 기준), 소식마다 개별 상세 페이지와 출처 링크·확인일
 - [지역화폐 인센티브 절약 계산기](https://local.quicktool.kr/calculator/): 경기 31개 시·군의 2026년 12월 기준 인센티브율·월 한도로 월·연 절약액과 체감 할인율 계산
 - [개인정보 처리방침](https://local.quicktool.kr/privacy/): 단골 즐겨찾기는 브라우저에만 저장, 위치는 거리 계산에만 쓰고 서버로 보내지 않음, 공공데이터 출처·오류 제보 이메일 안내
+- [착한가격업소](https://local.quicktool.kr/good-price/): 경기 31개 시·군 착한가격업소 1,906곳 — 대표 메뉴·가격, 지역화폐 사용 가능 표시, 지도 (행정안전부 3045247 · 2026-09-30 기준)
+- [공영주차장·전기차 충전소](https://local.quicktool.kr/parking/): 경기 31개 시·군 공영주차장 3,242곳(무료 1,926곳)과 한전·환경공단 EV 충전소 (전국주차장정보표준데이터 15012896 · 15039545 · 15119741)
+- [달빛어린이병원](https://local.quicktool.kr/night-clinic/): 국립중앙의료원 경기도 목록 45곳(21개 시·군)과 병원이 없는 시·군의 가까운 인접 시 병원 안내 (2026-12-24 확인)
+- [도서관](https://local.quicktool.kr/library/): 경기 31개 시·군 도서관 501곳(공공 307곳·작은 183곳) 운영시간·휴관일·좌석·장서 (전국도서관표준데이터 15013109)
+- [생활쓰레기·대형폐기물·의류수거함](https://local.quicktool.kr/waste/): 31개 시·군 생활쓰레기 배출요일 1,219건, 대형폐기물 수수료 3,934항목(20개 시·군), 의류수거함 4,016곳(7개 시·군)
+- [지역 축제](https://local.quicktool.kr/festivals/): 경기 31개 시·군 축제·행사 243건 — 2026년 월별 달력, 지난 축제는 연례 참고로 구분 (전국문화축제표준데이터 15013104)
 - [전체 요약 (llms-full.txt)](https://local.quicktool.kr/llms-full.txt): 31개 시·군 인센티브 요약·최신 소식 요약·주요 허브 링크를 한 문서에 모은 전체 버전
 - [경기지역화폐 인센티브 현황](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72): 경기도시장상권진흥원 운영 경기지역화폐 포털의 2026년 12월 시·군별 인센티브율·지급 한도
 - [경기데이터드림 지역화폐 가맹점 현황](https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=3NPA52LBMO36CQEQ1GMY28894927&amp;infSeq=1): 데이터 출처, 데이터 기준일 2026-03-31, 상업적이용허용 및 콘텐츠변경허용
@@ -48,6 +54,12 @@
 - [구리 새 소식 RSS](https://local.quicktool.kr/guri/rss.xml): 구리시 소식만 담은 RSS 2.0 피드
 - [구리 이번 주 행사·공연·전시](https://local.quicktool.kr/guri/events/): 공식 누리집에서 확인한 이번 주 일정과 출처 링크
 - [구리시청 구리사랑카드 안내](https://www.guri.go.kr/www/contents.do?key=615): 구리시 공식 안내
+- [구리 착한가격업소](https://local.quicktool.kr/guri/good-price/): 49곳 — 대표 메뉴·가격, 지역화폐 가능 표시 36곳
+- [구리 공영주차장·EV](https://local.quicktool.kr/guri/parking/): 공영주차장 15곳(무료 0곳) · 한전 EV 12곳 · 환경공단 충전기 652기
+- [구리 달빛어린이병원 안내](https://local.quicktool.kr/guri/night-clinic/): 자체 병원 없음 — 가까운 곳 아이맘어린이병원(남양주시 약 3.8km), 다산청아람어린이병원(남양주시 약 4.2km)
+- [구리 도서관](https://local.quicktool.kr/guri/library/): 8곳(공공 4곳·작은 4곳) — 운영시간·휴관일·좌석
+- [구리 생활쓰레기·대형폐기물](https://local.quicktool.kr/guri/waste/): 배출요일 1건(2026-12-02) · 대형폐기물 자료 없음항목 · 의류수거함 200곳
+- [구리 지역 축제](https://local.quicktool.kr/guri/festivals/): 20건(2026년 3건) — 지난 축제는 연례 참고
 - [구리사랑카드 소아과 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/pediatrics/): 8곳 — 동네별 분포·가게 목록·이용 팁
 - [구리사랑카드 내과 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/internal/): 24곳 — 동네별 분포·가게 목록·이용 팁
 - [구리사랑카드 이비인후과 가맹점 (구리)](https://local.quicktool.kr/guri/gift-card/ent/): 7곳 — 동네별 분포·가게 목록·이용 팁
@@ -85,6 +97,12 @@
 - [남양주 새 소식 RSS](https://local.quicktool.kr/namyangju/rss.xml): 남양주시 소식만 담은 RSS 2.0 피드
 - [남양주 이번 주 행사·공연·전시](https://local.quicktool.kr/namyangju/events/): 공식 누리집에서 확인한 이번 주 일정과 출처 링크
 - [남양주시청 남양주사랑상품권 소개](https://www.nyj.go.kr/www/contents.do?key=2961): 남양주시 공식 안내
+- [남양주 착한가격업소](https://local.quicktool.kr/namyangju/good-price/): 72곳 — 대표 메뉴·가격, 지역화폐 가능 표시 55곳
+- [남양주 공영주차장·EV](https://local.quicktool.kr/namyangju/parking/): 공영주차장 84곳(무료 36곳) · 한전 EV 56곳 · 환경공단 충전기 2,965기
+- [남양주 달빛어린이병원](https://local.quicktool.kr/namyangju/night-clinic/): 2곳
+- [남양주 도서관](https://local.quicktool.kr/namyangju/library/): 13곳(공공 13곳·작은 0곳) — 운영시간·휴관일·좌석
+- [남양주 생활쓰레기·대형폐기물](https://local.quicktool.kr/namyangju/waste/): 배출요일 14건(2026-04-07) · 대형폐기물 231항목 · 의류수거함 자료 없음곳
+- [남양주 지역 축제](https://local.quicktool.kr/namyangju/festivals/): 2건(2026년 2건) — 지난 축제는 연례 참고
 - [남양주사랑상품권 소아과 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/pediatrics/): 26곳 — 동네별 분포·가게 목록·이용 팁
 - [남양주사랑상품권 내과 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/internal/): 67곳 — 동네별 분포·가게 목록·이용 팁
 - [남양주사랑상품권 이비인후과 가맹점 (남양주)](https://local.quicktool.kr/namyangju/gift-card/ent/): 22곳 — 동네별 분포·가게 목록·이용 팁
@@ -122,6 +140,12 @@
 - [하남 새 소식 RSS](https://local.quicktool.kr/hanam/rss.xml): 하남시 소식만 담은 RSS 2.0 피드
 - [하남 이번 주 행사·공연·전시](https://local.quicktool.kr/hanam/events/): 공식 누리집에서 확인한 이번 주 일정과 출처 링크
 - [하남시청 하머니 소개](https://www.hanam.go.kr/www/contents.do?key=3781): 하남시 공식 안내
+- [하남 착한가격업소](https://local.quicktool.kr/hanam/good-price/): 22곳 — 대표 메뉴·가격, 지역화폐 가능 표시 14곳
+- [하남 공영주차장·EV](https://local.quicktool.kr/hanam/parking/): 공영주차장 34곳(무료 5곳) · 한전 EV 32곳 · 환경공단 충전기 1,415기
+- [하남 달빛어린이병원](https://local.quicktool.kr/hanam/night-clinic/): 2곳
+- [하남 도서관](https://local.quicktool.kr/hanam/library/): 9곳(공공 9곳·작은 0곳) — 운영시간·휴관일·좌석
+- [하남 생활쓰레기·대형폐기물](https://local.quicktool.kr/hanam/waste/): 배출요일 1건(2025-12-19) · 대형폐기물 자료 없음항목 · 의류수거함 자료 없음곳
+- [하남 지역 축제](https://local.quicktool.kr/hanam/festivals/): 2건(2026년 2건) — 지난 축제는 연례 참고
 - [하머니 소아과 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/pediatrics/): 26곳 — 동네별 분포·가게 목록·이용 팁
 - [하머니 내과 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/internal/): 51곳 — 동네별 분포·가게 목록·이용 팁
 - [하머니 이비인후과 가맹점 (하남)](https://local.quicktool.kr/hanam/gift-card/ent/): 21곳 — 동네별 분포·가게 목록·이용 팁
@@ -156,6 +180,12 @@
 - [수원시 수원페이 안내](https://local.quicktool.kr/suwon/): 가맹점 34,467곳, 동네 57곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [수원 가맹점 지도·검색](https://local.quicktool.kr/suwon/gift-card/): 34,467곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [수원시청 수원페이 안내](https://www.suwon.go.kr/sw-www/deptHome/dep_eco/eco11/eco11_01.jsp): 수원시 공식 안내
+- [수원 착한가격업소](https://local.quicktool.kr/suwon/good-price/): 182곳 — 대표 메뉴·가격, 지역화폐 가능 표시 140곳
+- [수원 공영주차장·EV](https://local.quicktool.kr/suwon/parking/): 공영주차장 52곳(무료 0곳) · 한전 EV 52곳 · 환경공단 충전기 4,112기
+- [수원 달빛어린이병원](https://local.quicktool.kr/suwon/night-clinic/): 5곳
+- [수원 도서관](https://local.quicktool.kr/suwon/library/): 25곳(공공 21곳·작은 0곳) — 운영시간·휴관일·좌석
+- [수원 생활쓰레기·대형폐기물](https://local.quicktool.kr/suwon/waste/): 배출요일 1건(2026-11-15) · 대형폐기물 203항목 · 의류수거함 1,578곳
+- [수원 지역 축제](https://local.quicktool.kr/suwon/festivals/): 4건(2026년 4건) — 지난 축제는 연례 참고
 - [수원페이 소아과 가맹점 (수원)](https://local.quicktool.kr/suwon/gift-card/pediatrics/): 34곳 — 동네별 분포·가게 목록·이용 팁
 - [수원페이 내과 가맹점 (수원)](https://local.quicktool.kr/suwon/gift-card/internal/): 112곳 — 동네별 분포·가게 목록·이용 팁
 - [수원페이 이비인후과 가맹점 (수원)](https://local.quicktool.kr/suwon/gift-card/ent/): 34곳 — 동네별 분포·가게 목록·이용 팁
@@ -188,6 +218,12 @@
 - [용인시 용인와이페이 안내](https://local.quicktool.kr/yongin/): 가맹점 26,041곳, 동네 54곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [용인 가맹점 지도·검색](https://local.quicktool.kr/yongin/gift-card/): 26,041곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [용인시청 용인와이페이 안내](https://www.yongin.go.kr/home/www/www08/www08_03/www08_03_07.jsp): 용인시 공식 안내
+- [용인 착한가격업소](https://local.quicktool.kr/yongin/good-price/): 117곳 — 대표 메뉴·가격, 지역화폐 가능 표시 90곳
+- [용인 공영주차장·EV](https://local.quicktool.kr/yongin/parking/): 공영주차장 207곳(무료 164곳) · 한전 EV 85곳 · 환경공단 충전기 5,354기
+- [용인 달빛어린이병원](https://local.quicktool.kr/yongin/night-clinic/): 2곳
+- [용인 도서관](https://local.quicktool.kr/yongin/library/): 27곳(공공 21곳·작은 6곳) — 운영시간·휴관일·좌석
+- [용인 생활쓰레기·대형폐기물](https://local.quicktool.kr/yongin/waste/): 배출요일 1건(2026-05-12) · 대형폐기물 227항목 · 의류수거함 138곳
+- [용인 지역 축제](https://local.quicktool.kr/yongin/festivals/): 3건(2026년 3건) — 지난 축제는 연례 참고
 - [용인와이페이 영어학원 가맹점 (용인)](https://local.quicktool.kr/yongin/gift-card/english/): 583곳 — 동네별 분포·가게 목록·이용 팁
 - [용인와이페이 수학학원 가맹점 (용인)](https://local.quicktool.kr/yongin/gift-card/math/): 504곳 — 동네별 분포·가게 목록·이용 팁
 - [용인와이페이 미술학원 가맹점 (용인)](https://local.quicktool.kr/yongin/gift-card/art/): 304곳 — 동네별 분포·가게 목록·이용 팁
@@ -199,6 +235,12 @@
 - [성남시 성남사랑상품권 안내](https://local.quicktool.kr/seongnam/): 가맹점 21,538곳, 동네 49곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [성남 가맹점 지도·검색](https://local.quicktool.kr/seongnam/gift-card/): 21,538곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [성남시청 성남사랑상품권 안내](https://www.seongnam.go.kr/ec010200): 성남시 공식 안내
+- [성남 착한가격업소](https://local.quicktool.kr/seongnam/good-price/): 66곳 — 대표 메뉴·가격, 지역화폐 가능 표시 34곳
+- [성남 공영주차장·EV](https://local.quicktool.kr/seongnam/parking/): 공영주차장 164곳(무료 0곳) · 한전 EV 37곳 · 환경공단 충전기 3,866기
+- [성남 달빛어린이병원](https://local.quicktool.kr/seongnam/night-clinic/): 2곳
+- [성남 도서관](https://local.quicktool.kr/seongnam/library/): 40곳(공공 19곳·작은 21곳) — 운영시간·휴관일·좌석
+- [성남 생활쓰레기·대형폐기물](https://local.quicktool.kr/seongnam/waste/): 배출요일 2건(2026-12-10) · 대형폐기물 자료 없음항목 · 의류수거함 자료 없음곳
+- [성남 지역 축제](https://local.quicktool.kr/seongnam/festivals/): 54건(2026년 54건) — 지난 축제는 연례 참고
 - [성남사랑상품권 영어학원 가맹점 (성남)](https://local.quicktool.kr/seongnam/gift-card/english/): 422곳 — 동네별 분포·가게 목록·이용 팁
 - [성남사랑상품권 수학학원 가맹점 (성남)](https://local.quicktool.kr/seongnam/gift-card/math/): 363곳 — 동네별 분포·가게 목록·이용 팁
 - [성남사랑상품권 미술학원 가맹점 (성남)](https://local.quicktool.kr/seongnam/gift-card/art/): 202곳 — 동네별 분포·가게 목록·이용 팁
@@ -212,6 +254,12 @@
 - [부천시 부천페이 안내](https://local.quicktool.kr/bucheon/): 가맹점 24,186곳, 동네 26곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [부천 가맹점 지도·검색](https://local.quicktool.kr/bucheon/gift-card/): 24,186곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [부천시청 부천페이 안내](https://www.bucheon.go.kr/site/homepage/menu/viewMenu?menuid=148006004013001): 부천시 공식 안내
+- [부천 착한가격업소](https://local.quicktool.kr/bucheon/good-price/): 63곳 — 대표 메뉴·가격, 지역화폐 가능 표시 45곳
+- [부천 공영주차장·EV](https://local.quicktool.kr/bucheon/parking/): 공영주차장 109곳(무료 1곳) · 한전 EV 17곳 · 환경공단 충전기 1,760기
+- [부천 달빛어린이병원](https://local.quicktool.kr/bucheon/night-clinic/): 2곳
+- [부천 도서관](https://local.quicktool.kr/bucheon/library/): 35곳(공공 16곳·작은 19곳) — 운영시간·휴관일·좌석
+- [부천 생활쓰레기·대형폐기물](https://local.quicktool.kr/bucheon/waste/): 배출요일 6건(2026-12-07) · 대형폐기물 자료 없음항목 · 의류수거함 자료 없음곳
+- [부천 지역 축제](https://local.quicktool.kr/bucheon/festivals/): 4건(2026년 4건) — 지난 축제는 연례 참고
 - [부천페이 소아과 가맹점 (부천)](https://local.quicktool.kr/bucheon/gift-card/pediatrics/): 22곳 — 동네별 분포·가게 목록·이용 팁
 - [부천페이 내과 가맹점 (부천)](https://local.quicktool.kr/bucheon/gift-card/internal/): 90곳 — 동네별 분포·가게 목록·이용 팁
 - [부천페이 이비인후과 가맹점 (부천)](https://local.quicktool.kr/bucheon/gift-card/ent/): 27곳 — 동네별 분포·가게 목록·이용 팁
@@ -244,6 +292,12 @@
 - [안산시 안산화폐 다온 안내](https://local.quicktool.kr/ansan/): 가맹점 20,357곳, 동네 32곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [안산 가맹점 지도·검색](https://local.quicktool.kr/ansan/gift-card/): 20,357곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [안산시청 안산화폐 다온 안내](https://www.ansan.go.kr/www/common/cntnts/selectContents.do?cntnts_id=C0001274): 안산시 공식 안내
+- [안산 착한가격업소](https://local.quicktool.kr/ansan/good-price/): 115곳 — 대표 메뉴·가격, 지역화폐 가능 표시 93곳
+- [안산 공영주차장·EV](https://local.quicktool.kr/ansan/parking/): 공영주차장 797곳(무료 745곳) · 한전 EV 18곳 · 환경공단 충전기 1,580기
+- [안산 달빛어린이병원](https://local.quicktool.kr/ansan/night-clinic/): 2곳
+- [안산 도서관](https://local.quicktool.kr/ansan/library/): 27곳(공공 17곳·작은 10곳) — 운영시간·휴관일·좌석
+- [안산 생활쓰레기·대형폐기물](https://local.quicktool.kr/ansan/waste/): 배출요일 1건(2026-11-23) · 대형폐기물 248항목 · 의류수거함 자료 없음곳
+- [안산 지역 축제](https://local.quicktool.kr/ansan/festivals/): 37건(2026년 3건) — 지난 축제는 연례 참고
 - [안산화폐 다온 소아과 가맹점 (안산)](https://local.quicktool.kr/ansan/gift-card/pediatrics/): 20곳 — 동네별 분포·가게 목록·이용 팁
 - [안산화폐 다온 내과 가맹점 (안산)](https://local.quicktool.kr/ansan/gift-card/internal/): 96곳 — 동네별 분포·가게 목록·이용 팁
 - [안산화폐 다온 이비인후과 가맹점 (안산)](https://local.quicktool.kr/ansan/gift-card/ent/): 17곳 — 동네별 분포·가게 목록·이용 팁
@@ -276,6 +330,12 @@
 - [화성시 희망화성지역화폐 안내](https://local.quicktool.kr/hwaseong/): 가맹점 28,000곳, 동네 50곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [화성 가맹점 지도·검색](https://local.quicktool.kr/hwaseong/gift-card/): 28,000곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [화성시청 희망화성지역화폐 안내](https://www.hscity.go.kr/www/information/ntcnInfo/hhcLocal/localInfo.jsp): 화성시 공식 안내
+- [화성 착한가격업소](https://local.quicktool.kr/hwaseong/good-price/): 122곳 — 대표 메뉴·가격, 지역화폐 가능 표시 104곳
+- [화성 공영주차장·EV](https://local.quicktool.kr/hwaseong/parking/): 공영주차장 127곳(무료 45곳) · 한전 EV 54곳 · 환경공단 충전기 4,182기
+- [화성 달빛어린이병원](https://local.quicktool.kr/hwaseong/night-clinic/): 3곳
+- [화성 도서관](https://local.quicktool.kr/hwaseong/library/): 32곳(공공 18곳·작은 11곳) — 운영시간·휴관일·좌석
+- [화성 생활쓰레기·대형폐기물](https://local.quicktool.kr/hwaseong/waste/): 배출요일 1건(2025-01-01) · 대형폐기물 283항목 · 의류수거함 자료 없음곳
+- [화성 지역 축제](https://local.quicktool.kr/hwaseong/festivals/): 9건(2026년 9건) — 지난 축제는 연례 참고
 - [희망화성지역화폐 소아과 가맹점 (화성)](https://local.quicktool.kr/hwaseong/gift-card/pediatrics/): 29곳 — 동네별 분포·가게 목록·이용 팁
 - [희망화성지역화폐 내과 가맹점 (화성)](https://local.quicktool.kr/hwaseong/gift-card/internal/): 72곳 — 동네별 분포·가게 목록·이용 팁
 - [희망화성지역화폐 이비인후과 가맹점 (화성)](https://local.quicktool.kr/hwaseong/gift-card/ent/): 27곳 — 동네별 분포·가게 목록·이용 팁
@@ -308,6 +368,12 @@
 - [안양시 안양사랑상품권 안내](https://local.quicktool.kr/anyang/): 가맹점 15,956곳, 동네 18곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [안양 가맹점 지도·검색](https://local.quicktool.kr/anyang/gift-card/): 15,956곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [안양시청 안양사랑상품권 안내](https://www.anyang.go.kr/main/contents.do?key=367): 안양시 공식 안내
+- [안양 착한가격업소](https://local.quicktool.kr/anyang/good-price/): 76곳 — 대표 메뉴·가격, 지역화폐 가능 표시 53곳
+- [안양 공영주차장·EV](https://local.quicktool.kr/anyang/parking/): 공영주차장 117곳(무료 39곳) · 한전 EV 17곳 · 환경공단 충전기 1,444기
+- [안양 달빛어린이병원](https://local.quicktool.kr/anyang/night-clinic/): 1곳
+- [안양 도서관](https://local.quicktool.kr/anyang/library/): 11곳(공공 11곳·작은 0곳) — 운영시간·휴관일·좌석
+- [안양 생활쓰레기·대형폐기물](https://local.quicktool.kr/anyang/waste/): 배출요일 1건(2026-05-22) · 대형폐기물 145항목 · 의류수거함 814곳
+- [안양 지역 축제](https://local.quicktool.kr/anyang/festivals/): 33건(2026년 2건) — 지난 축제는 연례 참고
 - [안양사랑상품권 소아과 가맹점 (안양)](https://local.quicktool.kr/anyang/gift-card/pediatrics/): 17곳 — 동네별 분포·가게 목록·이용 팁
 - [안양사랑상품권 내과 가맹점 (안양)](https://local.quicktool.kr/anyang/gift-card/internal/): 73곳 — 동네별 분포·가게 목록·이용 팁
 - [안양사랑상품권 이비인후과 가맹점 (안양)](https://local.quicktool.kr/anyang/gift-card/ent/): 19곳 — 동네별 분포·가게 목록·이용 팁
@@ -342,6 +408,12 @@
 - [평택시 평택사랑상품권 안내](https://local.quicktool.kr/pyeongtaek/): 가맹점 18,453곳, 동네 40곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [평택 가맹점 지도·검색](https://local.quicktool.kr/pyeongtaek/gift-card/): 18,453곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [평택시청 평택사랑상품권 안내](https://www.pyeongtaek.go.kr/depart/contents.do?mid=1305010000): 평택시 공식 안내
+- [평택 착한가격업소](https://local.quicktool.kr/pyeongtaek/good-price/): 76곳 — 대표 메뉴·가격, 지역화폐 가능 표시 62곳
+- [평택 공영주차장·EV](https://local.quicktool.kr/pyeongtaek/parking/): 공영주차장 161곳(무료 109곳) · 한전 EV 23곳 · 환경공단 충전기 2,975기
+- [평택 달빛어린이병원](https://local.quicktool.kr/pyeongtaek/night-clinic/): 3곳
+- [평택 도서관](https://local.quicktool.kr/pyeongtaek/library/): 14곳(공공 10곳·작은 4곳) — 운영시간·휴관일·좌석
+- [평택 생활쓰레기·대형폐기물](https://local.quicktool.kr/pyeongtaek/waste/): 배출요일 7건(2026-12-03) · 대형폐기물 283항목 · 의류수거함 986곳
+- [평택 지역 축제](https://local.quicktool.kr/pyeongtaek/festivals/): 6건(2026년 6건) — 지난 축제는 연례 참고
 - [평택사랑상품권 소아과 가맹점 (평택)](https://local.quicktool.kr/pyeongtaek/gift-card/pediatrics/): 12곳 — 동네별 분포·가게 목록·이용 팁
 - [평택사랑상품권 내과 가맹점 (평택)](https://local.quicktool.kr/pyeongtaek/gift-card/internal/): 63곳 — 동네별 분포·가게 목록·이용 팁
 - [평택사랑상품권 이비인후과 가맹점 (평택)](https://local.quicktool.kr/pyeongtaek/gift-card/ent/): 12곳 — 동네별 분포·가게 목록·이용 팁
@@ -374,6 +446,12 @@
 - [시흥시 시흥화폐 시루 안내](https://local.quicktool.kr/siheung/): 가맹점 13,020곳, 동네 33곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [시흥 가맹점 지도·검색](https://local.quicktool.kr/siheung/gift-card/): 13,020곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [시흥시청 시흥화폐 시루 안내](https://www.si-ru.kr/): 시흥시 공식 안내
+- [시흥 착한가격업소](https://local.quicktool.kr/siheung/good-price/): 68곳 — 대표 메뉴·가격, 지역화폐 가능 표시 43곳
+- [시흥 공영주차장·EV](https://local.quicktool.kr/siheung/parking/): 공영주차장 199곳(무료 106곳) · 한전 EV 21곳 · 환경공단 충전기 1,906기
+- [시흥 달빛어린이병원 안내](https://local.quicktool.kr/siheung/night-clinic/): 자체 병원 없음 — 가까운 곳 고잔연세소아청소년과의원(안산시 약 8.3km), 의료법인플러스의료재단단원병원(안산시 약 9.0km)
+- [시흥 도서관](https://local.quicktool.kr/siheung/library/): 29곳(공공 13곳·작은 16곳) — 운영시간·휴관일·좌석
+- [시흥 생활쓰레기·대형폐기물](https://local.quicktool.kr/siheung/waste/): 배출요일 11건(2026-05-18) · 대형폐기물 146항목 · 의류수거함 자료 없음곳
+- [시흥 지역 축제](https://local.quicktool.kr/siheung/festivals/): 6건(2026년 6건) — 지난 축제는 연례 참고
 - [시흥화폐 시루 영어학원 가맹점 (시흥)](https://local.quicktool.kr/siheung/gift-card/english/): 287곳 — 동네별 분포·가게 목록·이용 팁
 - [시흥화폐 시루 수학학원 가맹점 (시흥)](https://local.quicktool.kr/siheung/gift-card/math/): 217곳 — 동네별 분포·가게 목록·이용 팁
 - [시흥화폐 시루 미술학원 가맹점 (시흥)](https://local.quicktool.kr/siheung/gift-card/art/): 108곳 — 동네별 분포·가게 목록·이용 팁
@@ -386,6 +464,12 @@
 - [김포시 김포페이 안내](https://local.quicktool.kr/gimpo/): 가맹점 13,529곳, 동네 17곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [김포 가맹점 지도·검색](https://local.quicktool.kr/gimpo/gift-card/): 13,529곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [김포시청 김포페이 안내](https://www.gimpo.go.kr/portal/contents.do?key=1281): 김포시 공식 안내
+- [김포 착한가격업소](https://local.quicktool.kr/gimpo/good-price/): 83곳 — 대표 메뉴·가격, 지역화폐 가능 표시 62곳
+- [김포 공영주차장·EV](https://local.quicktool.kr/gimpo/parking/): 공영주차장 45곳(무료 2곳) · 한전 EV 54곳 · 환경공단 충전기 2,519기
+- [김포 달빛어린이병원](https://local.quicktool.kr/gimpo/night-clinic/): 3곳
+- [김포 도서관](https://local.quicktool.kr/gimpo/library/): 7곳(공공 7곳·작은 0곳) — 운영시간·휴관일·좌석
+- [김포 생활쓰레기·대형폐기물](https://local.quicktool.kr/gimpo/waste/): 배출요일 16건(2026-12-08) · 대형폐기물 자료 없음항목 · 의류수거함 자료 없음곳
+- [김포 지역 축제](https://local.quicktool.kr/gimpo/festivals/): 5건(2026년 5건) — 지난 축제는 연례 참고
 - [김포페이 약국 가맹점 (김포)](https://local.quicktool.kr/gimpo/gift-card/pharmacy/): 94곳 — 동네별 분포·가게 목록·이용 팁
 - [김포페이 영어학원 가맹점 (김포)](https://local.quicktool.kr/gimpo/gift-card/english/): 365곳 — 동네별 분포·가게 목록·이용 팁
 - [김포페이 수학학원 가맹점 (김포)](https://local.quicktool.kr/gimpo/gift-card/math/): 241곳 — 동네별 분포·가게 목록·이용 팁
@@ -401,6 +485,12 @@
 - [광명시 광명사랑화폐 안내](https://local.quicktool.kr/gwangmyeong/): 가맹점 7,663곳, 동네 9곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [광명 가맹점 지도·검색](https://local.quicktool.kr/gwangmyeong/gift-card/): 7,663곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [광명시청 광명사랑화폐 안내](https://www.gm.go.kr/pt/partInfo/re/gmPay/gmPay1.jsp): 광명시 공식 안내
+- [광명 착한가격업소](https://local.quicktool.kr/gwangmyeong/good-price/): 53곳 — 대표 메뉴·가격, 지역화폐 가능 표시 42곳
+- [광명 공영주차장·EV](https://local.quicktool.kr/gwangmyeong/parking/): 공영주차장 28곳(무료 2곳) · 한전 EV 9곳 · 환경공단 충전기 720기
+- [광명 달빛어린이병원](https://local.quicktool.kr/gwangmyeong/night-clinic/): 2곳
+- [광명 도서관](https://local.quicktool.kr/gwangmyeong/library/): 6곳(공공 6곳·작은 0곳) — 운영시간·휴관일·좌석
+- [광명 생활쓰레기·대형폐기물](https://local.quicktool.kr/gwangmyeong/waste/): 배출요일 1건(2026-12-09) · 대형폐기물 220항목 · 의류수거함 자료 없음곳
+- [광명 지역 축제](https://local.quicktool.kr/gwangmyeong/festivals/): 5건(2026년 5건) — 지난 축제는 연례 참고
 - [광명사랑화폐 영어학원 가맹점 (광명)](https://local.quicktool.kr/gwangmyeong/gift-card/english/): 157곳 — 동네별 분포·가게 목록·이용 팁
 - [광명사랑화폐 수학학원 가맹점 (광명)](https://local.quicktool.kr/gwangmyeong/gift-card/math/): 150곳 — 동네별 분포·가게 목록·이용 팁
 - [광명사랑화폐 미술학원 가맹점 (광명)](https://local.quicktool.kr/gwangmyeong/gift-card/art/): 71곳 — 동네별 분포·가게 목록·이용 팁
@@ -412,6 +502,12 @@
 - [광주시 광주사랑카드 안내](https://local.quicktool.kr/gwangju/): 가맹점 10,590곳, 동네 26곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [광주 가맹점 지도·검색](https://local.quicktool.kr/gwangju/gift-card/): 10,590곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [광주시청 광주사랑카드 안내](https://www.gjcity.go.kr/depart/contents.do?mId=0106010000): 광주시 공식 안내
+- [광주 착한가격업소](https://local.quicktool.kr/gwangju/good-price/): 42곳 — 대표 메뉴·가격, 지역화폐 가능 표시 32곳
+- [광주 공영주차장·EV](https://local.quicktool.kr/gwangju/parking/): 공영주차장 55곳(무료 43곳) · 한전 EV 23곳 · 환경공단 충전기 1,005기
+- [광주 달빛어린이병원](https://local.quicktool.kr/gwangju/night-clinic/): 1곳
+- [광주 도서관](https://local.quicktool.kr/gwangju/library/): 16곳(공공 10곳·작은 6곳) — 운영시간·휴관일·좌석
+- [광주 생활쓰레기·대형폐기물](https://local.quicktool.kr/gwangju/waste/): 배출요일 16건(2026-05-22) · 대형폐기물 자료 없음항목 · 의류수거함 자료 없음곳
+- [광주 지역 축제](https://local.quicktool.kr/gwangju/festivals/): 2건(2026년 2건) — 지난 축제는 연례 참고
 - [광주사랑카드 소아과 가맹점 (광주)](https://local.quicktool.kr/gwangju/gift-card/pediatrics/): 17곳 — 동네별 분포·가게 목록·이용 팁
 - [광주사랑카드 내과 가맹점 (광주)](https://local.quicktool.kr/gwangju/gift-card/internal/): 52곳 — 동네별 분포·가게 목록·이용 팁
 - [광주사랑카드 이비인후과 가맹점 (광주)](https://local.quicktool.kr/gwangju/gift-card/ent/): 11곳 — 동네별 분포·가게 목록·이용 팁
@@ -444,6 +540,12 @@
 - [군포시 군포애머니 안내](https://local.quicktool.kr/gunpo/): 가맹점 6,876곳, 동네 15곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [군포 가맹점 지도·검색](https://local.quicktool.kr/gunpo/gift-card/): 6,876곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [군포시청 군포애머니 안내](https://www.gunpo.go.kr/www/contents.do?key=1005979): 군포시 공식 안내
+- [군포 착한가격업소](https://local.quicktool.kr/gunpo/good-price/): 39곳 — 대표 메뉴·가격, 지역화폐 가능 표시 28곳
+- [군포 공영주차장·EV](https://local.quicktool.kr/gunpo/parking/): 공영주차장 80곳(무료 36곳) · 한전 EV 5곳 · 환경공단 충전기 594기
+- [군포 달빛어린이병원 안내](https://local.quicktool.kr/gunpo/night-clinic/): 자체 병원 없음 — 가까운 곳 아이생각성모병원(안양시 약 4.2km), 365키즈병원(의왕시 약 5.0km)
+- [군포 도서관](https://local.quicktool.kr/gunpo/library/): 42곳(공공 6곳·작은 35곳) — 운영시간·휴관일·좌석
+- [군포 생활쓰레기·대형폐기물](https://local.quicktool.kr/gunpo/waste/): 배출요일 1건(2026-12-14) · 대형폐기물 자료 없음항목 · 의류수거함 자료 없음곳
+- [군포 지역 축제](https://local.quicktool.kr/gunpo/festivals/): 2건(2026년 2건) — 지난 축제는 연례 참고
 - [군포애머니 소아과 가맹점 (군포)](https://local.quicktool.kr/gunpo/gift-card/pediatrics/): 7곳 — 동네별 분포·가게 목록·이용 팁
 - [군포애머니 내과 가맹점 (군포)](https://local.quicktool.kr/gunpo/gift-card/internal/): 31곳 — 동네별 분포·가게 목록·이용 팁
 - [군포애머니 이비인후과 가맹점 (군포)](https://local.quicktool.kr/gunpo/gift-card/ent/): 11곳 — 동네별 분포·가게 목록·이용 팁
@@ -478,6 +580,12 @@
 - [이천시 이천사랑지역화폐 안내](https://local.quicktool.kr/icheon/): 가맹점 8,351곳, 동네 25곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [이천 가맹점 지도·검색](https://local.quicktool.kr/icheon/gift-card/): 8,351곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [이천시청 이천사랑지역화폐 안내](https://www.icheon.go.kr/biz/contents.do?mid=0300000000): 이천시 공식 안내
+- [이천 착한가격업소](https://local.quicktool.kr/icheon/good-price/): 41곳 — 대표 메뉴·가격, 지역화폐 가능 표시 33곳
+- [이천 공영주차장·EV](https://local.quicktool.kr/icheon/parking/): 공영주차장 80곳(무료 37곳) · 한전 EV 9곳 · 환경공단 충전기 786기
+- [이천 달빛어린이병원 안내](https://local.quicktool.kr/icheon/night-clinic/): 자체 병원 없음 — 가까운 곳 미켈란젤로병원(광주시 약 22.0km), 강남병원(용인시 약 29.8km)
+- [이천 도서관](https://local.quicktool.kr/icheon/library/): 5곳(공공 5곳·작은 0곳) — 운영시간·휴관일·좌석
+- [이천 생활쓰레기·대형폐기물](https://local.quicktool.kr/icheon/waste/): 배출요일 1건(2026-12-01) · 대형폐기물 192항목 · 의류수거함 자료 없음곳
+- [이천 지역 축제](https://local.quicktool.kr/icheon/festivals/): 3건(2026년 3건) — 지난 축제는 연례 참고
 - [이천사랑지역화폐 영어학원 가맹점 (이천)](https://local.quicktool.kr/icheon/gift-card/english/): 107곳 — 동네별 분포·가게 목록·이용 팁
 - [이천사랑지역화폐 수학학원 가맹점 (이천)](https://local.quicktool.kr/icheon/gift-card/math/): 64곳 — 동네별 분포·가게 목록·이용 팁
 - [이천사랑지역화폐 미술학원 가맹점 (이천)](https://local.quicktool.kr/icheon/gift-card/art/): 40곳 — 동네별 분포·가게 목록·이용 팁
@@ -489,6 +597,12 @@
 - [오산시 오산화폐 오색전 안내](https://local.quicktool.kr/osan/): 가맹점 6,692곳, 동네 25곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [오산 가맹점 지도·검색](https://local.quicktool.kr/osan/gift-card/): 6,692곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [오산시청 오산화폐 오색전 안내](https://www.osan.go.kr/money/front/main.do): 오산시 공식 안내
+- [오산 착한가격업소](https://local.quicktool.kr/osan/good-price/): 35곳 — 대표 메뉴·가격, 지역화폐 가능 표시 26곳
+- [오산 공영주차장·EV](https://local.quicktool.kr/osan/parking/): 공영주차장 44곳(무료 25곳) · 한전 EV 16곳 · 환경공단 충전기 824기
+- [오산 달빛어린이병원](https://local.quicktool.kr/osan/night-clinic/): 2곳
+- [오산 도서관](https://local.quicktool.kr/osan/library/): 7곳(공공 7곳·작은 0곳) — 운영시간·휴관일·좌석
+- [오산 생활쓰레기·대형폐기물](https://local.quicktool.kr/osan/waste/): 배출요일 1건(2026-11-27) · 대형폐기물 220항목 · 의류수거함 자료 없음곳
+- [오산 지역 축제](https://local.quicktool.kr/osan/festivals/): 3건(2026년 3건) — 지난 축제는 연례 참고
 - [오산화폐 오색전 영어학원 가맹점 (오산)](https://local.quicktool.kr/osan/gift-card/english/): 97곳 — 동네별 분포·가게 목록·이용 팁
 - [오산화폐 오색전 수학학원 가맹점 (오산)](https://local.quicktool.kr/osan/gift-card/math/): 77곳 — 동네별 분포·가게 목록·이용 팁
 - [오산화폐 오색전 미술학원 가맹점 (오산)](https://local.quicktool.kr/osan/gift-card/art/): 48곳 — 동네별 분포·가게 목록·이용 팁
@@ -500,6 +614,12 @@
 - [안성시 안성사랑카드 안내](https://local.quicktool.kr/anseong/): 가맹점 7,513곳, 동네 44곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [안성 가맹점 지도·검색](https://local.quicktool.kr/anseong/gift-card/): 7,513곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [안성시청 안성사랑카드 안내](https://www.anseong.go.kr/depart/contents.do?mId=0108000000): 안성시 공식 안내
+- [안성 착한가격업소](https://local.quicktool.kr/anseong/good-price/): 37곳 — 대표 메뉴·가격, 지역화폐 가능 표시 26곳
+- [안성 공영주차장·EV](https://local.quicktool.kr/anseong/parking/): 공영주차장 45곳(무료 37곳) · 한전 EV 7곳 · 환경공단 충전기 691기
+- [안성 달빛어린이병원](https://local.quicktool.kr/anseong/night-clinic/): 1곳
+- [안성 도서관](https://local.quicktool.kr/anseong/library/): 17곳(공공 6곳·작은 11곳) — 운영시간·휴관일·좌석
+- [안성 생활쓰레기·대형폐기물](https://local.quicktool.kr/anseong/waste/): 배출요일 515건(2026-11-30) · 대형폐기물 199항목 · 의류수거함 자료 없음곳
+- [안성 지역 축제](https://local.quicktool.kr/anseong/festivals/): 2건(2026년 2건) — 지난 축제는 연례 참고
 - [안성사랑카드 소아과 가맹점 (안성)](https://local.quicktool.kr/anseong/gift-card/pediatrics/): 3곳 — 동네별 분포·가게 목록·이용 팁
 - [안성사랑카드 내과 가맹점 (안성)](https://local.quicktool.kr/anseong/gift-card/internal/): 21곳 — 동네별 분포·가게 목록·이용 팁
 - [안성사랑카드 이비인후과 가맹점 (안성)](https://local.quicktool.kr/anseong/gift-card/ent/): 8곳 — 동네별 분포·가게 목록·이용 팁
@@ -531,6 +651,12 @@
 - [의왕시 의왕사랑상품권 안내](https://local.quicktool.kr/uiwang/): 가맹점 3,310곳, 동네 11곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [의왕 가맹점 지도·검색](https://local.quicktool.kr/uiwang/gift-card/): 3,310곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [의왕시청 의왕사랑상품권 안내](https://www.uiwang.go.kr/UWKORECO0801): 의왕시 공식 안내
+- [의왕 착한가격업소](https://local.quicktool.kr/uiwang/good-price/): 16곳 — 대표 메뉴·가격, 지역화폐 가능 표시 12곳
+- [의왕 공영주차장·EV](https://local.quicktool.kr/uiwang/parking/): 공영주차장 55곳(무료 33곳) · 한전 EV 7곳 · 환경공단 충전기 559기
+- [의왕 달빛어린이병원](https://local.quicktool.kr/uiwang/night-clinic/): 1곳
+- [의왕 도서관](https://local.quicktool.kr/uiwang/library/): 13곳(공공 6곳·작은 7곳) — 운영시간·휴관일·좌석
+- [의왕 생활쓰레기·대형폐기물](https://local.quicktool.kr/uiwang/waste/): 배출요일 348건(2024-06-30) · 대형폐기물 자료 없음항목 · 의류수거함 자료 없음곳
+- [의왕 지역 축제](https://local.quicktool.kr/uiwang/festivals/): 3건(2026년 1건) — 지난 축제는 연례 참고
 - [의왕사랑상품권 소아과 가맹점 (의왕)](https://local.quicktool.kr/uiwang/gift-card/pediatrics/): 4곳 — 동네별 분포·가게 목록·이용 팁
 - [의왕사랑상품권 내과 가맹점 (의왕)](https://local.quicktool.kr/uiwang/gift-card/internal/): 17곳 — 동네별 분포·가게 목록·이용 팁
 - [의왕사랑상품권 이비인후과 가맹점 (의왕)](https://local.quicktool.kr/uiwang/gift-card/ent/): 8곳 — 동네별 분포·가게 목록·이용 팁
@@ -564,6 +690,12 @@
 - [여주시 여주사랑카드 안내](https://local.quicktool.kr/yeoju/): 가맹점 4,709곳, 동네 33곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [여주 가맹점 지도·검색](https://local.quicktool.kr/yeoju/gift-card/): 4,709곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [여주시청 여주사랑카드 안내](https://www.yeoju.go.kr/www/selectBbsNttList.do?bbsNo=71&key=1974): 여주시 공식 안내
+- [여주 착한가격업소](https://local.quicktool.kr/yeoju/good-price/): 21곳 — 대표 메뉴·가격, 지역화폐 가능 표시 15곳
+- [여주 공영주차장·EV](https://local.quicktool.kr/yeoju/parking/): 공영주차장 38곳(무료 16곳) · 한전 EV 18곳 · 환경공단 충전기 404기
+- [여주 달빛어린이병원 안내](https://local.quicktool.kr/yeoju/night-clinic/): 자체 병원 없음 — 가까운 곳 미켈란젤로병원(광주시 약 35.5km), 경기도의료원안성병원(안성시 약 45.4km)
+- [여주 도서관](https://local.quicktool.kr/yeoju/library/): 9곳(공공 7곳·작은 2곳) — 운영시간·휴관일·좌석
+- [여주 생활쓰레기·대형폐기물](https://local.quicktool.kr/yeoju/waste/): 배출요일 1건(2022-08-31) · 대형폐기물 168항목 · 의류수거함 자료 없음곳
+- [여주 지역 축제](https://local.quicktool.kr/yeoju/festivals/): 7건(2026년 7건) — 지난 축제는 연례 참고
 - [여주사랑카드 소아과 가맹점 (여주)](https://local.quicktool.kr/yeoju/gift-card/pediatrics/): 3곳 — 동네별 분포·가게 목록·이용 팁
 - [여주사랑카드 내과 가맹점 (여주)](https://local.quicktool.kr/yeoju/gift-card/internal/): 16곳 — 동네별 분포·가게 목록·이용 팁
 - [여주사랑카드 이비인후과 가맹점 (여주)](https://local.quicktool.kr/yeoju/gift-card/ent/): 3곳 — 동네별 분포·가게 목록·이용 팁
@@ -598,6 +730,12 @@
 - [양평군 양평통보 안내](https://local.quicktool.kr/yangpyeong/): 가맹점 4,210곳, 동네 13곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [양평 가맹점 지도·검색](https://local.quicktool.kr/yangpyeong/gift-card/): 4,210곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [양평군청 양평통보 안내](https://www.yp21.go.kr/www/contents.do?key=1506): 양평군 공식 안내
+- [양평 착한가격업소](https://local.quicktool.kr/yangpyeong/good-price/): 68곳 — 대표 메뉴·가격, 지역화폐 가능 표시 54곳
+- [양평 공영주차장·EV](https://local.quicktool.kr/yangpyeong/parking/): 공영주차장 51곳(무료 46곳) · 한전 EV 11곳 · 환경공단 충전기 243기
+- [양평 달빛어린이병원 안내](https://local.quicktool.kr/yangpyeong/night-clinic/): 자체 병원 없음 — 가까운 곳 미켈란젤로병원(광주시 약 22.6km), 새솔어린이병원(하남시 약 30.0km)
+- [양평 도서관](https://local.quicktool.kr/yangpyeong/library/): 12곳(공공 5곳·작은 7곳) — 운영시간·휴관일·좌석
+- [양평 생활쓰레기·대형폐기물](https://local.quicktool.kr/yangpyeong/waste/): 배출요일 230건(2026-12-10) · 대형폐기물 192항목 · 의류수거함 자료 없음곳
+- [양평 지역 축제](https://local.quicktool.kr/yangpyeong/festivals/): 7건(2026년 7건) — 지난 축제는 연례 참고
 - [양평통보 소아과 가맹점 (양평)](https://local.quicktool.kr/yangpyeong/gift-card/pediatrics/): 2곳 — 동네별 분포·가게 목록·이용 팁
 - [양평통보 내과 가맹점 (양평)](https://local.quicktool.kr/yangpyeong/gift-card/internal/): 14곳 — 동네별 분포·가게 목록·이용 팁
 - [양평통보 이비인후과 가맹점 (양평)](https://local.quicktool.kr/yangpyeong/gift-card/ent/): 1곳 — 동네별 분포·가게 목록·이용 팁
@@ -632,6 +770,12 @@
 - [과천시 과천화폐 과천토리 안내](https://local.quicktool.kr/gwacheon/): 가맹점 1,740곳, 동네 11곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [과천 가맹점 지도·검색](https://local.quicktool.kr/gwacheon/gift-card/): 1,740곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [과천시청 과천화폐 과천토리 안내](https://www.gccity.go.kr/dept/contents.do?mId=0104010100): 과천시 공식 안내
+- [과천 착한가격업소](https://local.quicktool.kr/gwacheon/good-price/): 23곳 — 대표 메뉴·가격, 지역화폐 가능 표시 12곳
+- [과천 공영주차장·EV](https://local.quicktool.kr/gwacheon/parking/): 공영주차장 98곳(무료 55곳) · 한전 EV 9곳 · 환경공단 충전기 221기
+- [과천 달빛어린이병원 안내](https://local.quicktool.kr/gwacheon/night-clinic/): 자체 병원 없음 — 가까운 곳 365키즈병원(의왕시 약 4.3km), 아이생각성모병원(안양시 약 5.8km)
+- [과천 도서관](https://local.quicktool.kr/gwacheon/library/): 4곳(공공 4곳·작은 0곳) — 운영시간·휴관일·좌석
+- [과천 생활쓰레기·대형폐기물](https://local.quicktool.kr/gwacheon/waste/): 배출요일 1건(2026-12-11) · 대형폐기물 138항목 · 의류수거함 99곳
+- [과천 지역 축제](https://local.quicktool.kr/gwacheon/festivals/): 1건(2026년 1건) — 지난 축제는 연례 참고
 - [과천화폐 과천토리 내과 가맹점 (과천)](https://local.quicktool.kr/gwacheon/gift-card/internal/): 3곳 — 동네별 분포·가게 목록·이용 팁
 - [과천화폐 과천토리 이비인후과 가맹점 (과천)](https://local.quicktool.kr/gwacheon/gift-card/ent/): 2곳 — 동네별 분포·가게 목록·이용 팁
 - [과천화폐 과천토리 피부과 가맹점 (과천)](https://local.quicktool.kr/gwacheon/gift-card/derm/): 2곳 — 동네별 분포·가게 목록·이용 팁
@@ -665,6 +809,12 @@
 - [고양시 고양페이 안내](https://local.quicktool.kr/goyang/): 가맹점 25,303곳, 동네 53곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [고양 가맹점 지도·검색](https://local.quicktool.kr/goyang/gift-card/): 25,303곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [고양시청 고양페이 안내](https://www.goyang.go.kr/www/www03/www03_4/www03_4_12/www03_4_12_tab1.jsp): 고양시 공식 안내
+- [고양 착한가격업소](https://local.quicktool.kr/goyang/good-price/): 96곳 — 대표 메뉴·가격, 지역화폐 가능 표시 86곳
+- [고양 공영주차장·EV](https://local.quicktool.kr/goyang/parking/): 공영주차장 88곳(무료 23곳) · 한전 EV 58곳 · 환경공단 충전기 3,710기
+- [고양 달빛어린이병원](https://local.quicktool.kr/goyang/night-clinic/): 3곳
+- [고양 도서관](https://local.quicktool.kr/goyang/library/): 25곳(공공 15곳·작은 7곳) — 운영시간·휴관일·좌석
+- [고양 생활쓰레기·대형폐기물](https://local.quicktool.kr/goyang/waste/): 배출요일 12건(2025-01-01) · 대형폐기물 181항목 · 의류수거함 자료 없음곳
+- [고양 지역 축제](https://local.quicktool.kr/goyang/festivals/): 2건(2026년 2건) — 지난 축제는 연례 참고
 - [고양페이 영어학원 가맹점 (고양)](https://local.quicktool.kr/goyang/gift-card/english/): 525곳 — 동네별 분포·가게 목록·이용 팁
 - [고양페이 수학학원 가맹점 (고양)](https://local.quicktool.kr/goyang/gift-card/math/): 425곳 — 동네별 분포·가게 목록·이용 팁
 - [고양페이 미술학원 가맹점 (고양)](https://local.quicktool.kr/goyang/gift-card/art/): 232곳 — 동네별 분포·가게 목록·이용 팁
@@ -676,6 +826,12 @@
 - [의정부시 의정부사랑카드 안내](https://local.quicktool.kr/uijeongbu/): 가맹점 12,910곳, 동네 14곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [의정부 가맹점 지도·검색](https://local.quicktool.kr/uijeongbu/gift-card/): 12,910곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [의정부시청 의정부사랑카드 안내](https://www.ui4u.go.kr/depart/contents.do?mId=0408000000): 의정부시 공식 안내
+- [의정부 착한가격업소](https://local.quicktool.kr/uijeongbu/good-price/): 85곳 — 대표 메뉴·가격, 지역화폐 가능 표시 64곳
+- [의정부 공영주차장·EV](https://local.quicktool.kr/uijeongbu/parking/): 공영주차장 72곳(무료 27곳) · 한전 EV 35곳 · 환경공단 충전기 1,633기
+- [의정부 달빛어린이병원](https://local.quicktool.kr/uijeongbu/night-clinic/): 3곳
+- [의정부 도서관](https://local.quicktool.kr/uijeongbu/library/): 19곳(공공 7곳·작은 12곳) — 운영시간·휴관일·좌석
+- [의정부 생활쓰레기·대형폐기물](https://local.quicktool.kr/uijeongbu/waste/): 배출요일 1건(2026-12-04) · 대형폐기물 자료 없음항목 · 의류수거함 자료 없음곳
+- [의정부 지역 축제](https://local.quicktool.kr/uijeongbu/festivals/): 2건(2026년 2건) — 지난 축제는 연례 참고
 - [의정부사랑카드 소아과 가맹점 (의정부)](https://local.quicktool.kr/uijeongbu/gift-card/pediatrics/): 8곳 — 동네별 분포·가게 목록·이용 팁
 - [의정부사랑카드 내과 가맹점 (의정부)](https://local.quicktool.kr/uijeongbu/gift-card/internal/): 48곳 — 동네별 분포·가게 목록·이용 팁
 - [의정부사랑카드 이비인후과 가맹점 (의정부)](https://local.quicktool.kr/uijeongbu/gift-card/ent/): 12곳 — 동네별 분포·가게 목록·이용 팁
@@ -710,6 +866,12 @@
 - [파주시 파주페이 안내](https://local.quicktool.kr/paju/): 가맹점 15,744곳, 동네 36곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [파주 가맹점 지도·검색](https://local.quicktool.kr/paju/gift-card/): 15,744곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [파주시청 파주페이 안내](https://www.paju.go.kr/www/www_02/industry/industry_01/industry_01_06.jsp): 파주시 공식 안내
+- [파주 착한가격업소](https://local.quicktool.kr/paju/good-price/): 82곳 — 대표 메뉴·가격, 지역화폐 가능 표시 61곳
+- [파주 공영주차장·EV](https://local.quicktool.kr/paju/parking/): 공영주차장 155곳(무료 111곳) · 한전 EV 27곳 · 환경공단 충전기 1,680기
+- [파주 달빛어린이병원](https://local.quicktool.kr/paju/night-clinic/): 3곳
+- [파주 도서관](https://local.quicktool.kr/paju/library/): 21곳(공공 18곳·작은 3곳) — 운영시간·휴관일·좌석
+- [파주 생활쓰레기·대형폐기물](https://local.quicktool.kr/paju/waste/): 배출요일 13건(2026-05-19) · 대형폐기물 161항목 · 의류수거함 자료 없음곳
+- [파주 지역 축제](https://local.quicktool.kr/paju/festivals/): 8건(2026년 8건) — 지난 축제는 연례 참고
 - [파주페이 소아과 가맹점 (파주)](https://local.quicktool.kr/paju/gift-card/pediatrics/): 13곳 — 동네별 분포·가게 목록·이용 팁
 - [파주페이 내과 가맹점 (파주)](https://local.quicktool.kr/paju/gift-card/internal/): 44곳 — 동네별 분포·가게 목록·이용 팁
 - [파주페이 이비인후과 가맹점 (파주)](https://local.quicktool.kr/paju/gift-card/ent/): 9곳 — 동네별 분포·가게 목록·이용 팁
@@ -744,6 +906,12 @@
 - [양주시 양주사랑카드 안내](https://local.quicktool.kr/yangju/): 가맹점 8,259곳, 동네 22곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [양주 가맹점 지도·검색](https://local.quicktool.kr/yangju/gift-card/): 8,259곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [양주시청 양주사랑카드 안내](https://www.yangju.go.kr/www/contents.do?key=2643): 양주시 공식 안내
+- [양주 착한가격업소](https://local.quicktool.kr/yangju/good-price/): 40곳 — 대표 메뉴·가격, 지역화폐 가능 표시 31곳
+- [양주 공영주차장·EV](https://local.quicktool.kr/yangju/parking/): 공영주차장 37곳(무료 30곳) · 한전 EV 22곳 · 환경공단 충전기 1,192기
+- [양주 달빛어린이병원](https://local.quicktool.kr/yangju/night-clinic/): 1곳
+- [양주 도서관](https://local.quicktool.kr/yangju/library/): 10곳(공공 10곳·작은 0곳) — 운영시간·휴관일·좌석
+- [양주 생활쓰레기·대형폐기물](https://local.quicktool.kr/yangju/waste/): 배출요일 7건(2026-05-12) · 대형폐기물 156항목 · 의류수거함 자료 없음곳
+- [양주 지역 축제](https://local.quicktool.kr/yangju/festivals/): 2건(2026년 2건) — 지난 축제는 연례 참고
 - [양주사랑카드 소아과 가맹점 (양주)](https://local.quicktool.kr/yangju/gift-card/pediatrics/): 10곳 — 동네별 분포·가게 목록·이용 팁
 - [양주사랑카드 내과 가맹점 (양주)](https://local.quicktool.kr/yangju/gift-card/internal/): 22곳 — 동네별 분포·가게 목록·이용 팁
 - [양주사랑카드 이비인후과 가맹점 (양주)](https://local.quicktool.kr/yangju/gift-card/ent/): 6곳 — 동네별 분포·가게 목록·이용 팁
@@ -778,6 +946,12 @@
 - [포천시 포천사랑상품권 안내](https://local.quicktool.kr/pocheon/): 가맹점 6,128곳, 동네 18곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [포천 가맹점 지도·검색](https://local.quicktool.kr/pocheon/gift-card/): 6,128곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [포천시청 포천사랑상품권 안내](https://www.pocheon.go.kr/www/contents.do?key=3881): 포천시 공식 안내
+- [포천 착한가격업소](https://local.quicktool.kr/pocheon/good-price/): 43곳 — 대표 메뉴·가격, 지역화폐 가능 표시 36곳
+- [포천 공영주차장·EV](https://local.quicktool.kr/pocheon/parking/): 공영주차장 82곳(무료 68곳) · 한전 EV 7곳 · 환경공단 충전기 358기
+- [포천 달빛어린이병원](https://local.quicktool.kr/pocheon/night-clinic/): 1곳
+- [포천 도서관](https://local.quicktool.kr/pocheon/library/): 7곳(공공 7곳·작은 0곳) — 운영시간·휴관일·좌석
+- [포천 생활쓰레기·대형폐기물](https://local.quicktool.kr/pocheon/waste/): 배출요일 4건(2022-10-31) · 대형폐기물 자료 없음항목 · 의류수거함 자료 없음곳
+- [포천 지역 축제](https://local.quicktool.kr/pocheon/festivals/): 3건(2026년 1건) — 지난 축제는 연례 참고
 - [포천사랑상품권 소아과 가맹점 (포천)](https://local.quicktool.kr/pocheon/gift-card/pediatrics/): 4곳 — 동네별 분포·가게 목록·이용 팁
 - [포천사랑상품권 내과 가맹점 (포천)](https://local.quicktool.kr/pocheon/gift-card/internal/): 10곳 — 동네별 분포·가게 목록·이용 팁
 - [포천사랑상품권 피부과 가맹점 (포천)](https://local.quicktool.kr/pocheon/gift-card/derm/): 2곳 — 동네별 분포·가게 목록·이용 팁
@@ -810,6 +984,12 @@
 - [동두천시 동두천사랑카드 안내](https://local.quicktool.kr/dongducheon/): 가맹점 3,124곳, 동네 12곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [동두천 가맹점 지도·검색](https://local.quicktool.kr/dongducheon/gift-card/): 3,124곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [동두천시청 동두천사랑카드 안내](https://www.ddc.go.kr/ddc/selectBbsNttView.do?key=104&bbsNo=24&nttNo=93422): 동두천시 공식 안내
+- [동두천 착한가격업소](https://local.quicktool.kr/dongducheon/good-price/): 24곳 — 대표 메뉴·가격, 지역화폐 가능 표시 21곳
+- [동두천 공영주차장·EV](https://local.quicktool.kr/dongducheon/parking/): 공영주차장 64곳(무료 52곳) · 한전 EV 11곳 · 환경공단 충전기 340기
+- [동두천 달빛어린이병원 안내](https://local.quicktool.kr/dongducheon/night-clinic/): 자체 병원 없음 — 가까운 곳 드림365소아청소년과의원(양주시 약 9.6km), 의료법인 일심의료재단 포천우리병원(포천시 약 11.5km)
+- [동두천 도서관](https://local.quicktool.kr/dongducheon/library/): 5곳(공공 3곳·작은 2곳) — 운영시간·휴관일·좌석
+- [동두천 생활쓰레기·대형폐기물](https://local.quicktool.kr/dongducheon/waste/): 배출요일 1건(2026-12-01) · 대형폐기물 130항목 · 의류수거함 자료 없음곳
+- [동두천 지역 축제](https://local.quicktool.kr/dongducheon/festivals/): 3건(2026년 3건) — 지난 축제는 연례 참고
 - [동두천사랑카드 영어학원 가맹점 (동두천)](https://local.quicktool.kr/dongducheon/gift-card/english/): 19곳 — 동네별 분포·가게 목록·이용 팁
 - [동두천사랑카드 수학학원 가맹점 (동두천)](https://local.quicktool.kr/dongducheon/gift-card/math/): 7곳 — 동네별 분포·가게 목록·이용 팁
 - [동두천사랑카드 미술학원 가맹점 (동두천)](https://local.quicktool.kr/dongducheon/gift-card/art/): 8곳 — 동네별 분포·가게 목록·이용 팁
@@ -821,6 +1001,12 @@
 - [가평군 가평GP페이 안내](https://local.quicktool.kr/gapyeong/): 가맹점 3,380곳, 동네 6곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [가평 가맹점 지도·검색](https://local.quicktool.kr/gapyeong/gift-card/): 3,380곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [가평군청 가평GP페이 안내](https://www.gp.go.kr/portal/selectBbsNttList.do?bbsNo=528&key=2141): 가평군 공식 안내
+- [가평 착한가격업소](https://local.quicktool.kr/gapyeong/good-price/): 28곳 — 대표 메뉴·가격, 지역화폐 가능 표시 20곳
+- [가평 공영주차장·EV](https://local.quicktool.kr/gapyeong/parking/): 공영주차장 49곳(무료 25곳) · 한전 EV 10곳 · 환경공단 충전기 235기
+- [가평 달빛어린이병원 안내](https://local.quicktool.kr/gapyeong/night-clinic/): 자체 병원 없음 — 가까운 곳 의료법인 일심의료재단 포천우리병원(포천시 약 29.8km), 드림365소아청소년과의원(양주시 약 34.7km)
+- [가평 도서관](https://local.quicktool.kr/gapyeong/library/): 4곳(공공 4곳·작은 0곳) — 운영시간·휴관일·좌석
+- [가평 생활쓰레기·대형폐기물](https://local.quicktool.kr/gapyeong/waste/): 배출요일 2건(2026-11-30) · 대형폐기물 211항목 · 의류수거함 201곳
+- [가평 지역 축제](https://local.quicktool.kr/gapyeong/festivals/): 1건(2026년 1건) — 지난 축제는 연례 참고
 - [가평GP페이 내과 가맹점 (가평)](https://local.quicktool.kr/gapyeong/gift-card/internal/): 10곳 — 동네별 분포·가게 목록·이용 팁
 - [가평GP페이 정형외과 가맹점 (가평)](https://local.quicktool.kr/gapyeong/gift-card/ortho/): 3곳 — 동네별 분포·가게 목록·이용 팁
 - [가평GP페이 안과 가맹점 (가평)](https://local.quicktool.kr/gapyeong/gift-card/eye/): 1곳 — 동네별 분포·가게 목록·이용 팁
@@ -850,6 +1036,12 @@
 - [연천군 연천사랑상품권 안내](https://local.quicktool.kr/yeoncheon/): 가맹점 1,964곳, 동네 10곳·업종별 가맹점 수, 혜택·사용 제한·문의처
 - [연천 가맹점 지도·검색](https://local.quicktool.kr/yeoncheon/gift-card/): 1,964곳을 가게 이름·업종·동네로 검색하는 지도와 목록
 - [연천군청 연천사랑상품권 안내](https://www.yeoncheon.go.kr/www/contents.do?key=3517): 연천군 공식 안내
+- [연천 착한가격업소](https://local.quicktool.kr/yeoncheon/good-price/): 22곳 — 대표 메뉴·가격, 지역화폐 가능 표시 17곳
+- [연천 공영주차장·EV](https://local.quicktool.kr/yeoncheon/parking/): 공영주차장 10곳(무료 8곳) · 한전 EV 10곳 · 환경공단 충전기 91기
+- [연천 달빛어린이병원 안내](https://local.quicktool.kr/yeoncheon/night-clinic/): 자체 병원 없음 — 가까운 곳 의료법인 일심의료재단 포천우리병원(포천시 약 23.3km), 드림365소아청소년과의원(양주시 약 23.4km)
+- [연천 도서관](https://local.quicktool.kr/yeoncheon/library/): 2곳(공공 2곳·작은 0곳) — 운영시간·휴관일·좌석
+- [연천 생활쓰레기·대형폐기물](https://local.quicktool.kr/yeoncheon/waste/): 배출요일 1건(2024-07-31) · 대형폐기물 자료 없음항목 · 의류수거함 자료 없음곳
+- [연천 지역 축제](https://local.quicktool.kr/yeoncheon/festivals/): 2건(2026년 1건) — 지난 축제는 연례 참고
 - [연천사랑상품권 내과 가맹점 (연천)](https://local.quicktool.kr/yeoncheon/gift-card/internal/): 3곳 — 동네별 분포·가게 목록·이용 팁
 - [연천사랑상품권 피부과 가맹점 (연천)](https://local.quicktool.kr/yeoncheon/gift-card/derm/): 1곳 — 동네별 분포·가게 목록·이용 팁
 - [연천사랑상품권 정형외과 가맹점 (연천)](https://local.quicktool.kr/yeoncheon/gift-card/ortho/): 1곳 — 동네별 분포·가게 목록·이용 팁

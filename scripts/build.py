@@ -42,6 +42,28 @@ CAT_BY_SLUG = {c["slug"]: c for c in CFG.CATEGORIES}
 ACADEMY_SLUGS = [c["slug"] for c in CFG.CATEGORIES if c.get("academy")]
 OTHER = {"slug": "other", "label": "기타 업종", "phrase": "그 밖의 업종"}
 
+# 동네 생활 공공데이터 6종 (2026-12-24 추가) — key = data/public/<key>/, seg = URL 조각
+PUBLIC = [
+    {"key": "goodprice", "seg": "good-price", "nav": "착한가격업소", "name": "착한가격업소",
+     "blurb": "행안부 공공데이터의 대표 메뉴·가격과 지역화폐 사용 가능 표시"},
+    {"key": "parking", "seg": "parking", "nav": "공영주차장·EV", "name": "공영주차장·전기차 충전소",
+     "blurb": "무료/유료 공영주차장 요금·운영시간과 한전·환경공단 EV 충전소"},
+    {"key": "night-clinic", "seg": "night-clinic", "nav": "달빛어린이병원", "name": "달빛어린이병원",
+     "blurb": "국립중앙의료원 목록 기준 달빛어린이병원과 가까운 인접 시 병원"},
+    {"key": "library", "seg": "library", "nav": "도서관", "name": "도서관",
+     "blurb": "공공도서관·작은도서관 운영시간, 휴관일, 좌석, 도서 수"},
+    {"key": "waste", "seg": "waste", "nav": "쓰레기·대형폐기물", "name": "생활쓰레기·대형폐기물",
+     "blurb": "생활쓰레기 배출요일, 대형폐기물 수수료, 의류수거함 위치"},
+    {"key": "festivals", "seg": "festivals", "nav": "지역 축제", "name": "지역 축제",
+     "blurb": "시·군별 연례 축제 일정과 장소 — 지난 축제는 연례 참고로 구분"},
+]
+PUBLIC_BY_KEY = {p["key"]: p for p in PUBLIC}
+PUBLIC_BY_SEG = {p["seg"]: p for p in PUBLIC}
+PUBLIC_SEGS = {p["seg"] for p in PUBLIC}
+PUBLIC_DATA = {}       # key -> {slug: payload}
+PUBLIC_SUMMARY = {}    # data/public/summary.json
+PUBLIC_SOURCES = {}    # data/public/sources.json
+
 # 사이트맵 lastmod용 소식 날짜 (main에서 채운다)
 NEWS_LASTMOD = {}
 NEWS_DETAIL_LASTMOD = {}
@@ -431,7 +453,7 @@ def head(title, desc, path, base, og="og-local", extra_ld=None, og_title=None, o
 cfg_head_city = [None]
 
 
-def header(base, active=None):
+def header(base, active=None, active_pd=None):
     cols = []
     for r in CFG.REGIONS:
         lis = []
@@ -446,6 +468,18 @@ def header(base, active=None):
         f'<a href="{href}"{" aria-current=\"page\"" if slug == active else ""}>{label}</a>'
         for label, href, slug in links
     )
+    pd_cur = " is-current" if active_pd in PUBLIC_SEGS else ""
+    pd_items = "".join(
+        f'<li><a href="{base}{p["seg"]}/"'
+        + (' aria-current="page"' if active_pd == p["seg"] else "")
+        + f'>{esc(p["nav"])}</a></li>'
+        for p in PUBLIC
+    )
+    pd_nav = (f'<details class="nav-dd{pd_cur}"><summary>생활정보</summary>'
+              f'<div class="nav-dd__panel nav-dd__panel--list">'
+              f'<div class="nav-dd__head"><a href="{base}good-price/">경기 31개 시·군 생활 정보 6종 '
+              f'<span aria-hidden="true">→</span></a></div>'
+              f'<ul class="nav-dd__list">{pd_items}</ul></div></details>')
     return f"""<a class="skip" href="#main">본문 바로가기</a>
 <header class="bar">
   <div class="bar__in">
@@ -462,6 +496,7 @@ def header(base, active=None):
         </div>
       </details>
       {nav}
+      {pd_nav}
     </nav>
     <a class="bar__home" href="{CFG.MAIN_SITE}" rel="noopener">퀵툴즈 도구 <span aria-hidden="true">↗</span></a>
   </div>
@@ -493,6 +528,12 @@ def footer(base):
           <li><a href="{base}seongnam/gift-card/">성남 가맹점 지도</a></li>
           <li><a href="{base}news/">새 소식</a></li>
           <li><a href="{base}calculator/">절약 계산기</a></li>
+          <li><a href="{base}good-price/">착한가격업소</a></li>
+          <li><a href="{base}parking/">공영주차장·EV</a></li>
+          <li><a href="{base}night-clinic/">달빛어린이병원</a></li>
+          <li><a href="{base}library/">도서관</a></li>
+          <li><a href="{base}waste/">생활쓰레기·대형폐기물</a></li>
+          <li><a href="{base}festivals/">지역 축제</a></li>
           <li><a href="{base}privacy/">개인정보 처리방침</a></li>
           <li><a href="{SITE}/sitemap.xml">사이트맵</a></li>
           <li><a href="{SITE}/rss.xml">RSS</a></li>
@@ -534,9 +575,9 @@ def faq_html(faqs):
     return '<div class="faq">' + "".join(out) + "</div>"
 
 
-def page(title, desc, path, base, body, active=None, og="og-local", extra_ld=None, og_title=None, og_type="website"):
+def page(title, desc, path, base, body, active=None, og="og-local", extra_ld=None, og_title=None, og_type="website", active_pd=None):
     return (head(title, desc, path, base, og=og, extra_ld=extra_ld, og_title=og_title, og_type=og_type)
-            + "\n<body>\n" + header(base, active) + "\n" + body + "\n" + footer(base)
+            + "\n<body>\n" + header(base, active, active_pd) + "\n" + body + "\n" + footer(base)
             + f'\n<script src="{base}assets/js/common.js" defer></script>\n</body>\n</html>\n')
 
 
@@ -724,6 +765,12 @@ def build_hub(out, city_pack, news):
 
 {news_teaser}
 
+  <section class="wrap sec" aria-label="동네 생활 정보 6종">
+    <div class="sec__head"><h2 class="h2">동네 생활 정보 6종</h2><a class="sec__more" href="good-price/">착한가격업소부터 →</a></div>
+    <p class="body-p">지역화폐 가맹점과 함께 보면 좋은 경기도 공공데이터를 시·군별로 정리했습니다. 착한가격업소, 공영주차장·전기차 충전소, 달빛어린이병원, 도서관, 생활쓰레기·대형폐기물, 지역 축제입니다.</p>
+    {public_home_cards("./")}
+  </section>
+
   <section class="wrap sec">
     <div class="stat-grid">
       <div class="stat"><b class="mono">{comma(total)}</b><span>가맹점 (31개 시·군)</span></div>
@@ -857,6 +904,11 @@ def build_regions(out, city_pack):
     <p class="region-empty" id="region-empty" hidden>검색과 맞는 시·군이 없습니다. 다른 이름으로 찾아보거나 검색어를 지워 보세요.</p>
   </section>
 {''.join(blocks)}
+
+  <section class="wrap sec" aria-label="동네 생활 정보 6종">
+    <div class="sec__head"><h2 class="h2">동네 생활 정보 6종</h2><p>시·군별 공공데이터로 정리한 착한가격업소·공영주차장·달빛어린이병원·도서관·쓰레기·축제입니다.</p></div>
+    {public_home_cards(base)}
+  </section>
 
   <section class="wrap sec">
     <div class="panel panel--accent">
@@ -1044,6 +1096,10 @@ def build_city(out, slug, p, news=None):
     </div>
   </section>
 {event_teaser}{news_teaser}
+  <section class="wrap sec" aria-label="생활 정보 6종">
+    <div class="sec__head"><h2 class="h2">{esc(c['short'])} 생활 정보 6종</h2><p>착한가격업소·공영주차장·달빛어린이병원·도서관·생활쓰레기·축제를 시·군별 공공데이터로 정리했습니다.</p></div>
+    {public_city_cards(slug, base)}
+  </section>
   <section class="wrap sec">
     <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
     {faq_html(faqs)}
@@ -2320,6 +2376,1672 @@ def build_privacy(out):
     return {"title": title, "desc": desc, "path": path}
 
 
+# ────────────────────────────────────────────────────────────── 생활 공공데이터 6종 (2026-12-24)
+
+
+def pd_load():
+    """data/public/summary.json · sources.json · 섹션별 도시 JSON을 메모리에 올린다."""
+    global PUBLIC_SUMMARY, PUBLIC_SOURCES
+    base = REPO / "data" / "public"
+    PUBLIC_SUMMARY = json.loads((base / "summary.json").read_text(encoding="utf-8"))
+    PUBLIC_SOURCES = json.loads((base / "sources.json").read_text(encoding="utf-8"))
+    PUBLIC_DATA.clear()
+    for p in PUBLIC:
+        PUBLIC_DATA[p["key"]] = {}
+        for c in CFG.CITIES:
+            f = base / p["key"] / f"{c['slug']}.json"
+            PUBLIC_DATA[p["key"]][c["slug"]] = (
+                json.loads(f.read_text(encoding="utf-8")) if f.exists() else None)
+
+
+def pd_won(v):
+    if v is None or v == "":
+        return ""
+    try:
+        return f"{int(round(float(v))):,}원"
+    except (TypeError, ValueError):
+        return str(v)
+
+
+def pd_int(v):
+    if v is None or v == "":
+        return ""
+    try:
+        x = float(v)
+        return f"{int(x):,}" if x == int(x) else str(v)
+    except (TypeError, ValueError):
+        return str(v)
+
+
+def pd_count(v):
+    if v is None:
+        return "0"
+    try:
+        x = float(v)
+        return f"{int(x):,}" if x == int(x) else f"{x:,}"
+    except (TypeError, ValueError):
+        return str(v)
+
+
+def pd_hours(sp, none_txt=""):
+    if not sp:
+        return none_txt
+    if sp[0] == "24시간":
+        return "24시간"
+    return f"{sp[0]}~{sp[1]}"
+
+
+def pd_src(key, basis=None, extra=""):
+    """데이터 기준일 · 출처(기관명·데이터셋명·링크) · 라이선스 한 줄."""
+    s = PUBLIC_SOURCES[key]
+    b = basis or s["basis"]
+    tail = f" · {extra}" if extra else ""
+    return (f'<p class="source-note pd-src">데이터 기준일 {esc(b)} · 출처: {esc(s["provider"])} '
+            f'「{esc(s["dataset"])}」 <a href="{esc(s["url"])}" rel="noopener">원문 보기 '
+            f'<span aria-hidden="true">↗</span></a> · 라이선스: {esc(s["license"])}{tail}</p>')
+
+
+def pd_rel_date(d):
+    """기준일을 YYYY-MM-DD 그대로 — 없으면 '기준일 미상'."""
+    return d or "기준일 미상"
+
+
+def pd_with_leaflet(doc, base):
+    """Leaflet CSS를 head에 끼워 넣는다(지도 있는 페이지 전용)."""
+    return doc.replace(
+        f'<link rel="stylesheet" href="{base}assets/css/local.css">',
+        f'<link rel="stylesheet" href="{base}assets/vendor/leaflet/leaflet.css">\n'
+        f'<link rel="stylesheet" href="{base}assets/vendor/leaflet/MarkerCluster.css">\n'
+        f'<link rel="stylesheet" href="{base}assets/vendor/leaflet/MarkerCluster.Default.css">\n'
+        f'<link rel="stylesheet" href="{base}assets/css/local.css">')
+
+
+def pd_leaflet_scripts(base):
+    return (f'\n<script src="{base}assets/vendor/leaflet/leaflet.js" defer></script>'
+            f'\n<script src="{base}assets/vendor/leaflet/leaflet.markercluster.js" defer></script>'
+            f'\n<script src="{base}assets/js/public-data.js" defer></script>')
+
+
+def pd_map_html(key, slug, base, center, zoom, label):
+    cx = f"{center[0]},{center[1]}"
+    return (f'<div class="map-box pd-map-box">'
+            f'<div class="pd-map" data-pd-map data-kind="{key}" '
+            f'data-src="{base}data/public/{key}/{slug}.json" '
+            f'data-center="{cx}" data-zoom="{zoom}" aria-label="{esc(label)}"></div>'
+            f'<div class="pd-map-msg" hidden></div></div>')
+
+
+def pd_tools(chips, placeholder, count_txt="", nearby=False):
+    """필터 칩 + 검색 + 개수. chips = [(value,label,count)] (value '' = 전체)."""
+    ch = "".join(
+        f'<button type="button" class="chip pd-chip{" is-on" if i == 0 else ""}" '
+        f'data-pd-f="{esc(v)}">{esc(lbl)} <b>{comma(cnt)}</b></button>'
+        for i, (v, lbl, cnt) in enumerate(chips))
+    near_btn = ('<button class="btn btn--ghost pd-near" type="button" data-pd-near '
+                'aria-pressed="false">내 주변 거리순</button>') if nearby else ""
+    return (f'<div class="pd-tools">'
+            f'<div class="chips pd-chips" role="group" aria-label="항목 고르기">{ch}</div>'
+            f'<input class="pd-search" type="search" data-pd-q placeholder="{esc(placeholder)}" '
+            f'autocomplete="off" aria-label="{esc(placeholder)}">'
+            f'{near_btn}'
+            f'<span class="muted pd-count" data-pd-count>{esc(count_txt)}</span>'
+            f'</div>')
+
+
+def pd_other_hub_links(base):
+    return ('<div class="chips chips--wrap pd-hub-links">' + "".join(
+        f'<a href="{base}{p["seg"]}/">{esc(p["nav"])}</a>' for p in PUBLIC) + "</div>")
+
+
+def public_home_cards(base):
+    """홈·지역 허브용 — 생활 정보 6종 허브 카드."""
+    s = PUBLIC_SUMMARY
+    texts = {
+        "goodprice": f'착한가격업소 {comma(s["goodprice"]["total"])}곳',
+        "parking": f'공영주차장 {comma(s["parking"]["total"])}곳 · EV 충전소',
+        "night-clinic": f'달빛어린이병원 {comma(s["night-clinic"]["total"])}곳',
+        "library": f'도서관 {comma(s["library"]["total"])}곳',
+        "waste": f'배출요일 · 대형폐기물 {comma(s["waste"]["total_bulky"])}항목 · 의류수거함 {comma(s["waste"]["total_bins"])}곳',
+        "festivals": f'지역 축제 {comma(s["festivals"]["total"])}건',
+    }
+    cards = []
+    for p in PUBLIC:
+        cards.append(f"""
+      <a class="pd-link-card" href="{base}{p['seg']}/">
+        <span class="kick">{esc(p['nav'])}</span>
+        <b>{esc(texts[p['key']])}</b>
+        <span class="pd-link-card__desc">{esc(p['blurb'])}</span>
+        <span class="pd-link-card__go">31개 시·군 보기 <span aria-hidden="true">→</span></span>
+      </a>""")
+    return ('<div class="pd-link-grid">' + "".join(cards) + "</div>")
+
+
+def public_city_cards(slug, base):
+    """도시 허브용 — 이 도시의 생활 정보 6종 카드."""
+    cards = []
+    cs = PUBLIC_SUMMARY
+    for p in PUBLIC:
+        key = p["key"]
+        c = cs[key]["cities"].get(slug, {})
+        if key == "goodprice":
+            main = f'착한가격업소 {comma(c.get("total", 0))}곳'
+        elif key == "parking":
+            main = f'공영주차장 {comma(c.get("total", 0))}곳 · 한전 EV {comma(c.get("ev_kepco", 0))}곳'
+        elif key == "night-clinic":
+            if c.get("own"):
+                main = f'달빛어린이병원 {comma(c["own"])}곳'
+            else:
+                main = f'달빛어린이병원 없음 · 가까운 곳 {comma(c.get("listed", 0))}곳'
+        elif key == "library":
+            main = f'도서관 {comma(c.get("total", 0))}곳'
+        elif key == "waste":
+            bits = []
+            if c.get("discharge"):
+                bits.append("배출요일")
+            if c.get("bulky"):
+                bits.append(f'대형폐기물 {comma(c["bulky"])}항목')
+            if c.get("bins"):
+                bits.append(f'의류수거함 {comma(c["bins"])}곳')
+            main = " · ".join(bits) if bits else "자료 없음"
+        else:
+            main = f'축제 {comma(c.get("total", 0))}건'
+        cards.append(f"""
+      <a class="pd-link-card" href="{base}{slug}/{p['seg']}/">
+        <span class="kick">{esc(p['nav'])}</span>
+        <b>{esc(main)}</b>
+        <span class="pd-link-card__desc">{esc(p['blurb'])}</span>
+        <span class="pd-link-card__go">{esc(p['nav'])} 보기 <span aria-hidden="true">→</span></span>
+      </a>""")
+    return ('<div class="pd-link-grid">' + "".join(cards) + "</div>")
+
+
+def pd_page_ld(path, name, desc, items, crumbs, faqs, page_type="CollectionPage"):
+    """신규 페이지 공통 JSON-LD: 컬렉션 페이지 + ItemList + Breadcrumb + FAQ."""
+    ld = [{
+        "@context": "https://schema.org", "@type": page_type, "@id": SITE + path + "#webpage",
+        "url": SITE + path, "name": name, "description": desc, "inLanguage": "ko",
+        "dateModified": CFG.BUILD_DATE, "isPartOf": {"@id": WEBSITE_ID},
+        "publisher": org_ref(),
+        "mainEntity": {
+            "@type": "ItemList", "name": name, "numberOfItems": len(items),
+            "itemListOrder": "https://schema.org/ItemListUnordered",
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": nm, "url": url}
+                for i, (nm, url) in enumerate(items)],
+        },
+    }, breadcrumb_ld(crumbs), faq_ld(faqs)]
+    return ld
+
+
+def pd_other_city_links(slug, cur_seg, base, city_cfg):
+    """같은 도시의 다른 생활 정보 6종 링크 칩."""
+    chips = []
+    for p in PUBLIC:
+        if p["seg"] == cur_seg:
+            continue
+        chips.append(f'<a href="{base}{slug}/{p["seg"]}/">{esc(p["nav"])}</a>')
+    chips.append(f'<a href="{base}{slug}/">{esc(city_cfg["short"])} 지역 안내</a>')
+    return '<div class="chips chips--wrap pd-other-links">' + "".join(chips) + "</div>"
+
+
+def _pd_hero(kick, h1, lede, meta, extra=""):
+    m = "".join(f'<li><b class="mono">{v}</b><span>{esc(l)}</span></li>' for v, l in meta)
+    return f"""  <section class="wrap hero hero--sub">
+    <p class="kick">{kick}</p>
+    <h1 class="h1">{h1}</h1>
+    <p class="lede">{lede}</p>
+    <ul class="hero__meta">{m}</ul>
+    {extra}
+  </section>"""
+
+
+def _pd_hub_doc(out, key, title_core, title_alt, desc, hero_html, sections_html, faqs, ld_items, crumbs):
+    p = PUBLIC_BY_KEY[key]
+    seg, path, base = p["seg"], f"/{p['seg']}/", "../"
+    body = f"""<main id="main">
+  {crumb_html([("홈", base), (p["name"], None)])}
+{hero_html}
+
+{sections_html}
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">다른 생활 정보</h2><p>같은 방식으로 정리한 경기도 31개 시·군 생활 정보입니다.</p></div>
+    {pd_other_hub_links(base)}
+  </section>
+
+  <section class="wrap sec" id="faq">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(faqs)}
+    {report_link(p["name"] + " 안내")}
+  </section>
+</main>"""
+    cfg_head_city[0] = None
+    title = title_ok(title_core, title_alt)
+    ld = pd_page_ld(path, p["name"] + " — 경기 31개 시·군", desc, ld_items, crumbs, faqs)
+    doc = page(title, desc, path, base, body, active=seg, og="og-local", extra_ld=ld, active_pd=seg)
+    (out / seg).mkdir(parents=True, exist_ok=True)
+    (out / seg / "index.html").write_text(doc, encoding="utf-8")
+    return {"title": title, "desc": desc, "path": path}
+
+
+# ── 착한가격업소 허브
+
+def _hub_goodprice(out):
+    key = "goodprice"
+    s = PUBLIC_SUMMARY[key]
+    rows = []
+    for c in CFG.CITIES:
+        slug = c["slug"]
+        cs = s["cities"].get(slug, {"total": 0, "with_coord": 0, "lc_matched": 0, "induty": {}})
+        han = cs.get("induty", {}).get("한식", 0)
+        rows.append(
+            f'<tr><th scope="row"><a href="../{slug}/good-price/">{esc(c["name"])}</a></th>'
+            f'<td class="num mono">{comma(cs["total"])}</td><td class="num mono">{comma(han)}</td>'
+            f'<td class="num mono">{comma(cs["lc_matched"])}</td>'
+            f'<td class="num mono">{comma(cs["with_coord"])}</td></tr>')
+    city_table = f"""    <div class="table-wrap"><table class="cat-table pd-table pd-table--num">
+      <thead><tr><th scope="col">시·군</th><th scope="col">착한가격업소</th><th scope="col">한식</th><th scope="col">지역화폐 가능 표시</th><th scope="col">지도 좌표 확인</th></tr></thead>
+      <tbody>{''.join(rows)}</tbody>
+    </table></div>"""
+
+    ind = collections.Counter()
+    for cs in s["cities"].values():
+        ind.update(cs.get("induty", {}))
+    ind_rows = "".join(
+        f'<tr><th scope="row">{esc(k)}</th><td class="num mono">{comma(v)}</td>'
+        f'<td class="num mono">{fmt_share(v, s["total"])}</td></tr>'
+        for k, v in ind.most_common())
+    ind_table = f"""    <div class="table-wrap"><table class="cat-table pd-table pd-table--num">
+      <thead><tr><th scope="col">업종</th><th scope="col">업소 수</th><th scope="col">비율</th></tr></thead>
+      <tbody>{ind_rows}</tbody>
+    </table></div>"""
+
+    faqs = [
+        ("착한가격업소가 무엇인가요?",
+         "행정안전부와 지자체가 가격이 저렴하고 위생·서비스 수준이 양호한 업소를 착한가격업소로 지정해 공개합니다. "
+         "이 사이트는 행정안전부가 공공데이터포털에 공개한 「착한가격업소 현황」(2026-09-30 기준)을 경기도 31개 시·군별로 정리했습니다."),
+        ("메뉴 가격은 실제와 같나요?",
+         "표에 있는 대표 메뉴와 가격은 지자체가 공공데이터에 등록한 값입니다. 가격은 바뀔 수 있으니 방문 전에 매장에 한 번 더 확인하세요. "
+         "전화번호는 공공데이터에 없어 싣지 않았습니다."),
+        ("'지역화폐 가능' 표시는 무엇인가요?",
+         f"같은 시·군의 지역화폐 가맹점 목록과 업소 이름·주소가 정확히 일치하는 곳에만 표시했습니다. "
+         f"경기도 전체 {comma(s['total'])}곳 중 {comma(s['lc_matched'])}곳이 해당합니다. 가맹 상태는 바뀔 수 있으니 결제 전에 지역화폐 가맹점 지도에서 확인하세요."),
+        ("데이터는 얼마나 자주 바뀌나요?",
+         "행정안전부는 분기마다 착한가격업소 현황을 갱신합니다. 이 사이트의 데이터 기준일은 2026-09-30이며, "
+         "지도 좌표는 goodprice.go.kr 착한가격업소 지도에서 2026-12-24에 확인해 이름이 맞는 곳만 붙였습니다."),
+        ("지도에 보이지 않는 업소가 있나요?",
+         f"좌표를 확인한 {comma(s['with_coord'])}곳은 지도에 표시하고, 좌표를 찾지 못한 나머지 "
+         f"{comma(s['total'] - s['with_coord'])}곳은 목록에만 표시합니다. 네이버지도·카카오맵 검색 링크도 함께 제공합니다."),
+    ]
+    hero = _pd_hero(
+        "경기도 31개 시·군 · 착한가격업소",
+        f'경기 착한가격업소<br><em>31개 시·군 {comma(s["total"])}곳</em>',
+        f'행정안전부 「착한가격업소 현황」({esc(s["basis"])} 기준)에 등록된 경기도 31개 시·군 착한가격업소 '
+        f'<strong>{comma(s["total"])}곳</strong>을 대표 메뉴·가격과 함께 정리했습니다. 시·군을 누르면 지도와 업종별 목록으로 갑니다.',
+        [(comma(s["total"]), "착한가격업소 (경기도)"), ("31", "시·군 전체"), (comma(len(ind)), "업종 분류"), (esc(md(s["basis"])), "데이터 기준일")])
+    sections = f"""
+  <section class="wrap sec" aria-label="시·군별 착한가격업소">
+    <div class="sec__head"><h2 class="h2">시·군별로 찾기</h2><p>시·군 이름을 누르면 이 도시의 착한가격업소 지도와 메뉴·가격 목록으로 갑니다.</p></div>
+    {city_table}
+    <p class="source-note">'지역화폐 가능 표시'는 같은 시·군 지역화폐 가맹점 데이터와 업소 이름·주소가 일치한 곳의 수입니다. '지도 좌표 확인'은 goodprice.go.kr 지도에서 위치를 확인한 곳의 수입니다.</p>
+  </section>
+
+  <section class="wrap sec" aria-label="업종별 분포">
+    <div class="sec__head"><h2 class="h2">업종별 분포</h2><p>경기도 31개 시·군 전체를 합한 값입니다.</p></div>
+    {ind_table}
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">착한가격업소 이렇게 봅니다</h2></div>
+    <ol class="steps">
+      <li><b>1</b><div><h3>시·군 고르기</h3><p>위 표에서 시·군을 누르면 그 도시의 착한가격업소 페이지로 갑니다.</p></div></li>
+      <li><b>2</b><div><h3>메뉴·가격 보기</h3><p>업소 카드에서 대표 메뉴와 가격, 주소를 확인하고 업종 칩으로 골라 보세요.</p></div></li>
+      <li><b>3</b><div><h3>방문 전 확인</h3><p>가격은 바뀔 수 있고 지역화폐 사용 여부는 별도입니다. 결제 전에 매장이나 가맹점 지도에서 확인하세요.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="wrap sec">
+    {pd_src("goodprice", extra="지도 좌표: " + PUBLIC_SOURCES["goodprice"]["coord"])}
+  </section>"""
+    ld_items = [(f"{c['name']} 착한가격업소", f"{SITE}/{c['slug']}/good-price/") for c in CFG.CITIES]
+    return _pd_hub_doc(
+        out, key,
+        f"착한가격업소 — 경기 31개 시·군 {comma(s['total'])}곳", "착한가격업소 — 경기 31개 시·군",
+        fit_desc(f"경기도 31개 시·군 착한가격업소 {comma(s['total'])}곳을 시·군별로 찾아보세요. "
+                 f"행정안전부 공공데이터({s['basis']} 기준)의 대표 메뉴·가격과 지역화폐 사용 가능 표시·지도를 정리했습니다."),
+        hero, sections, faqs, ld_items, [("홈", "/"), ("착한가격업소", "/good-price/")])
+
+
+# ── 공영주차장 · EV 허브
+
+def _hub_parking(out):
+    key = "parking"
+    s = PUBLIC_SUMMARY[key]
+    tot_ev = sum(v["ev_kepco"] for v in s["cities"].values())
+    tot_env = sum(v["ev_env_chargers"] for v in s["cities"].values())
+    tot_fast = sum(v["ev_env_fast"] for v in s["cities"].values())
+    rows = []
+    for c in CFG.CITIES:
+        slug = c["slug"]
+        cs = s["cities"].get(slug, {})
+        rows.append(
+            f'<tr><th scope="row"><a href="../{slug}/parking/">{esc(c["name"])}</a></th>'
+            f'<td class="num mono">{comma(cs.get("total", 0))}</td><td class="num mono">{comma(cs.get("free", 0))}</td>'
+            f'<td class="num mono">{comma(cs.get("paid", 0) + cs.get("mixed", 0))}</td>'
+            f'<td class="num mono">{comma(cs.get("ev_kepco", 0))}</td>'
+            f'<td class="num mono">{comma(cs.get("ev_env_chargers", 0))}</td>'
+            f'<td class="mono">{esc(kr_date(cs.get("basis") or "-"))}</td></tr>')
+    city_table = f"""    <div class="table-wrap"><table class="cat-table pd-table pd-table--num">
+      <thead><tr><th scope="col">시·군</th><th scope="col">공영주차장</th><th scope="col">무료</th><th scope="col">유료·혼합</th><th scope="col">한전 EV</th><th scope="col">환경공단 충전기</th><th scope="col">주차장 기준일</th></tr></thead>
+      <tbody>{''.join(rows)}</tbody>
+    </table></div>"""
+
+    faqs = [
+        ("무료 공영주차장이 없는 시·군도 있나요?",
+         "있습니다. 전국주차장정보표준데이터에 무료로 등록된 공영주차장이 0곳인 시·군이 있습니다(예: 구리시). "
+         "그런 시·군 페이지에는 '표준데이터 기준 무료 등록 0곳'이라고 정직하게 표시하고 유료·혼합 주차장 목록을 보여 드립니다. "
+         "현장에서 무료로 개방하는 주차장은 시청 누리집에서 확인하세요."),
+        ("주차 요금과 운영시간은 정확한가요?",
+         "국토교통부·지방자치단체가 공공데이터포털에 등록한 전국주차장정보표준데이터를 정리한 값입니다. "
+         "주차장마다 기준일이 다르고 요금이 바뀔 수 있으니 출차 전에 현장 안내판이나 관리기관에 확인하세요."),
+        ("전기차 충전소는 실시간으로 비어 있는지 알 수 있나요?",
+         "아니요. 이 사이트는 한국전력공사 「충전소의 위치 및 현황 정보」(2025-12-31 기준)와 "
+         "한국환경공단 「전기차 충전소 위치 및 운영정보」 파일(2022-10-27 기준, 200,000행 상한)을 정리한 정적 자료입니다. "
+         "실시간 충전 상태는 환경부 '전기차 충전소 정보' 앱이나 운영기관에서 확인해야 합니다."),
+        ("환경공단 충전기는 왜 지도에 없나요?",
+         "한국환경공단 파일데이터에는 위도·경도가 없어 충전기 수와 급속·완속 비율 요약만 보여 드립니다. "
+         "또 200,000행에서 잘린 파일이라 실제 충전기 수보다 적을 수 있다는 한계가 있습니다."),
+        ("내 주변 거리순 정렬은 어떻게 쓰나요?",
+         "시·군 페이지의 [내 주변 거리순]을 누르면 위치 권한을 허용한 경우 현재 위치에서 가까운 주차장부터 거리와 함께 정렬합니다. "
+         "위치는 브라우저 안 거리 계산에만 쓰고 서버로 보내지 않습니다."),
+    ]
+    hero = _pd_hero(
+        "경기도 31개 시·군 · 공영주차장 · 전기차 충전소",
+        f'경기 공영주차장 <em>{comma(s["total"])}곳</em><br>· 전기차 충전소',
+        f'국토교통부·지자체 「전국주차장정보표준데이터」의 공영주차장 <strong>{comma(s["total"])}곳</strong>'
+        f'(무료 {comma(s["free"])}곳)과 한국전력공사·한국환경공단 전기차 충전소를 시·군별로 정리했습니다. '
+        f'요금·운영시간·구획수와 지도를 함께 봅니다.',
+        [(comma(s["total"]), "공영주차장 (경기도)"), (comma(s["free"]), "무료 주차장"), (comma(tot_ev), "한전 EV 충전소"),
+         (comma(tot_fast), "환경공단 급속 충전기")])
+    sections = f"""
+  <section class="wrap sec" aria-label="시·군별 공영주차장·EV">
+    <div class="sec__head"><h2 class="h2">시·군별로 찾기</h2><p>시·군 이름을 누르면 주차장 지도와 요금·운영시간, 전기차 충전소 목록으로 갑니다.</p></div>
+    {city_table}
+    <p class="source-note">주차장은 전국주차장정보표준데이터의 '공영' 주차장만 셌습니다(민영 {comma(s['excluded_private'])}곳 제외, 같은 주차장의 중복 행은 기준일이 최신인 행만).
+      한전 EV는 한국전력공사가 운영하는 충전소, 환경공단 충전기는 파일데이터 요약값입니다.</p>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">데이터 한계</h2></div>
+    <ul class="bullets">
+      <li>무료 공영주차장 수는 표준데이터에 등록된 요금 정보 기준입니다. 시·군이 등록하지 않은 무료 개방 주차장은 빠질 수 있습니다.</li>
+      <li>표준데이터는 반기 갱신이지만 시·군마다 기준일이 달라, 페이지마다 주차장별 기준일을 함께 표시했습니다.</li>
+      <li>한국환경공단 파일은 2022-10-27 기준·200,000행 상한이라 현재 충전기 수와 다를 수 있고, 좌표가 없어 지도에 표시하지 않습니다.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec">
+    {pd_src("parking")}
+    {pd_src("ev_kepco")}
+    {pd_src("ev_env")}
+  </section>"""
+    ld_items = [(f"{c['name']} 공영주차장·전기차 충전소", f"{SITE}/{c['slug']}/parking/") for c in CFG.CITIES]
+    return _pd_hub_doc(
+        out, key,
+        f"공영주차장·전기차 충전소 — 경기 31개 시·군", "공영주차장·EV — 경기 31개 시·군",
+        fit_desc(f"경기도 31개 시·군 공영주차장 {comma(s['total'])}곳(무료 {comma(s['free'])}곳)의 요금·운영시간·구획수와 "
+                 f"한전·환경공단 전기차 충전소를 지도로 찾아보세요. 전국주차장정보표준데이터 기준."),
+        hero, sections, faqs, ld_items, [("홈", "/"), ("공영주차장·EV", "/parking/")])
+
+
+# ── 달빛어린이병원 허브
+
+def _hub_night_clinic(out):
+    key = "night-clinic"
+    s = PUBLIC_SUMMARY[key]
+    rows = []
+    for c in CFG.CITIES:
+        slug = c["slug"]
+        cs = s["cities"].get(slug, {"own": 0, "near": []})
+        if cs["own"]:
+            near_txt = "—"
+        else:
+            near_txt = ", ".join(f'{esc(n)} ({esc(ct)} 약 {km}km)'
+                                 for n, ct, km in cs.get("near", [])[:2]) or "—"
+        rows.append(
+            f'<tr><th scope="row"><a href="../{slug}/night-clinic/">{esc(c["name"])}</a></th>'
+            f'<td class="num mono">{comma(cs["own"])}</td>'
+            f'<td class="pd-cell-left">{near_txt}</td></tr>')
+    city_table = f"""    <div class="table-wrap"><table class="cat-table pd-table">
+      <thead><tr><th scope="col">시·군</th><th scope="col">달빛어린이병원</th><th scope="col">자체 병원이 없을 때 가까운 곳 (시청 기준 직선거리)</th></tr></thead>
+      <tbody>{''.join(rows)}</tbody>
+    </table></div>"""
+
+    # 시·군별 병원 카드
+    blocks = []
+    for c in CFG.CITIES:
+        slug = c["slug"]
+        d = PUBLIC_DATA[key][slug]
+        if not d or not d["own"]:
+            continue
+        lis = "".join(
+            f'<li><b>{esc(x["n"])}</b> <span class="badge pd-badge">{esc(x["g"])}</span> '
+            f'<span class="muted">{esc(x["tel"] or "")}</span><br><span class="pd-addr">{esc(x["a"])}</span></li>'
+            for x in d["items"] if x["own"])
+        blocks.append(f'<div class="pd-city-block"><h3><a href="../{slug}/night-clinic/">{esc(c["name"])} '
+                      f'<span class="mono muted">{d["own"]}곳</span></a></h3><ul class="pd-mini-list">{lis}</ul></div>')
+    blocks_html = '<div class="pd-city-blocks">' + "".join(blocks) + "</div>"
+
+    faqs = [
+        ("달빛어린이병원이 무엇인가요?",
+         "밤이나 휴일에 소아 진료가 필요한 경우 도움을 받을 수 있도록 보건복지부·지자체가 지정한 어린이병원·의원입니다. "
+         "국립중앙의료원이 경기도 목록을 안내하고 있으며, 이 사이트는 2026-12-24에 확인한 목록을 정리했습니다."),
+        ("달빛어린이병원이 없는 시·군은 어떻게 하나요?",
+         "국립중앙의료원 목록에 경기도 45곳이 있지만 21개 시·군에만 있어, 구리시 등 10개 시·군에는 없습니다. "
+         "해당 시·군 페이지에서는 시청에서 가까운 인접 시 병원을 거리순으로 안내합니다."),
+        ("진료시간은 언제인가요?",
+         "국립중앙의료원 공개 목록에는 병원별 진료시간이 없어 이 사이트에 표시하지 않았습니다. "
+         "방문 전에 병원 대표전화로 진료시간과 휴일 운영 여부를 확인하세요."),
+        ("응급 상황이면 어디로 가야 하나요?",
+         "달빛어린이병원은 응급실이 아닙니다. 숨쉬기 힘들거나 의식이 없는 등 응급 증상이면 바로 119에 연락하세요. "
+         "응급의료포털(e-gen.or.kr)에서 가까운 응급실도 확인할 수 있습니다."),
+    ]
+    hero = _pd_hero(
+        "국립중앙의료원 경기도 목록 · 2026-12-24 확인",
+        f'경기 달빛어린이병원<br><em>{comma(s["total"])}곳 · {s["own_cities"]}개 시·군</em>',
+        f'국립중앙의료원이 안내하는 경기도 달빛어린이병원 <strong>{comma(s["total"])}곳</strong>을 시·군별로 정리했습니다. '
+        f'달빛어린이병원이 없는 시·군은 시청에서 가까운 인접 시 병원을 거리순으로 안내합니다.',
+        [(comma(s["total"]), "달빛어린이병원 (경기도)"), (f'{s["own_cities"]}개', "병원이 있는 시·군"),
+         (f'{31 - s["own_cities"]}개', "가까운 인접 시로 안내"), ("119", "응급 증상 시")])
+    sections = f"""
+  <section class="wrap sec">
+    <div class="pd-note pd-note--warn"><b>응급 증상이면 119</b> — 달빛어린이병원은 심야·휴일 소아 진료를 돕는 곳으로 응급실이 아닙니다.
+      숨쉬기 힘들거나 의식이 없는 등 응급 증상이면 바로 119에 연락하세요.
+      <a href="https://www.e-gen.or.kr/moonlight/main.do" rel="noopener">응급의료포털 달빛어린이병원 안내 ↗</a></div>
+  </section>
+
+  <section class="wrap sec" aria-label="시·군별 달빛어린이병원">
+    <div class="sec__head"><h2 class="h2">시·군별로 찾기</h2><p>시·군 이름을 누르면 병원 위치·대표전화와 가까운 곳 안내를 봅니다.</p></div>
+    {city_table}
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">달빛어린이병원이 있는 시·군 ({s["own_cities"]}개)</h2><p>경기도 목록 45곳을 시·군별로 묶었습니다.</p></div>
+    {blocks_html}
+  </section>
+
+  <section class="wrap sec">
+    {pd_src("night-clinic")}
+  </section>"""
+    ld_items = [(f"{c['name']} 달빛어린이병원", f"{SITE}/{c['slug']}/night-clinic/") for c in CFG.CITIES]
+    return _pd_hub_doc(
+        out, key,
+        f"달빛어린이병원 — 경기도 {s['total']}곳 (시·군별 안내)", "달빛어린이병원 — 경기도 시·군별 안내",
+        fit_desc(f"국립중앙의료원 경기도 달빛어린이병원 {s['total']}곳을 시·군별로 정리했습니다. "
+                 "병원이 없는 시·군은 가까운 인접 시 병원을 거리순으로 안내하고, 응급 증상은 119를 안내합니다."),
+        hero, sections, faqs, ld_items, [("홈", "/"), ("달빛어린이병원", "/night-clinic/")])
+
+
+# ── 도서관 허브
+
+def _hub_library(out):
+    key = "library"
+    s = PUBLIC_SUMMARY[key]
+    rows = []
+    for c in CFG.CITIES:
+        slug = c["slug"]
+        cs = s["cities"].get(slug, {"total": 0, "public": 0, "small": 0, "other": 0, "basis": ""})
+        rows.append(
+            f'<tr><th scope="row"><a href="../{slug}/library/">{esc(c["name"])}</a></th>'
+            f'<td class="num mono">{comma(cs["public"])}</td><td class="num mono">{comma(cs["small"])}</td>'
+            f'<td class="num mono">{comma(cs["total"])}</td>'
+            f'<td class="mono">{esc(kr_date(cs["basis"] or "-"))}</td></tr>')
+    city_table = f"""    <div class="table-wrap"><table class="cat-table pd-table pd-table--num">
+      <thead><tr><th scope="col">시·군</th><th scope="col">공공도서관</th><th scope="col">작은도서관</th><th scope="col">전체</th><th scope="col">기준일</th></tr></thead>
+      <tbody>{''.join(rows)}</tbody>
+    </table></div>"""
+
+    faqs = [
+        ("도서관 정보는 어디서 가져왔나요?",
+         "문화체육관광부·한국도서관협회와 지자체가 공공데이터포털에 등록한 「전국도서관표준데이터」를 정리했습니다. "
+         "시·군마다 데이터 기준일이 달라 각 도서관 카드에 기준일을 표시했습니다."),
+        ("작은도서관이 없거나 적게 나오는 시·군이 있나요?",
+         "있습니다. 표준데이터에는 시·군이 등록한 도서관만 들어 있어, 남양주시·하남시처럼 작은도서관을 등록하지 않은 곳은 공공도서관만 표시됩니다. "
+         "시·군 페이지에 '표준데이터에 작은도서관이 등록되어 있지 않습니다'라고 안내합니다."),
+        ("휴관일과 운영시간은 정확한가요?",
+         "표준데이터에 등록된 값을 그대로 보여 줍니다. 00:00~00:00으로 등록된 요일은 '등록 없음(휴관)'으로 표시했습니다. "
+         "임시 휴관·단축 운영은 도서관 누리집이나 전화로 확인하세요."),
+        ("열람좌석과 장서 수는 무엇을 기준으로 하나요?",
+         "표준데이터의 열람좌석수·자료수(도서) 항목입니다. 기준일이 오래된 도서관은 실제와 차이가 있을 수 있습니다."),
+    ]
+    hero = _pd_hero(
+        "경기도 31개 시·군 · 전국도서관표준데이터",
+        f'경기 도서관 <em>{comma(s["total"])}곳</em><br>· 공공·작은도서관',
+        f'전국도서관표준데이터에 등록된 경기도 31개 시·군 도서관 <strong>{comma(s["total"])}곳</strong>'
+        f'(공공도서관 {comma(s["public"])}곳 · 작은도서관 {comma(s["small"])}곳)의 운영시간·휴관일·열람좌석·도서 수를 정리했습니다.',
+        [(comma(s["total"]), "도서관 (경기도)"), (comma(s["public"]), "공공도서관"), (comma(s["small"]), "작은도서관"), ("31", "시·군 전체")])
+    sections = f"""
+  <section class="wrap sec" aria-label="시·군별 도서관">
+    <div class="sec__head"><h2 class="h2">시·군별로 찾기</h2><p>시·군 이름을 누르면 도서관 지도와 운영시간·휴관일 목록으로 갑니다.</p></div>
+    {city_table}
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">도서관 표 읽는 법</h2></div>
+    <ul class="bullets">
+      <li>도서관 유형은 표준데이터의 구분대로 공공도서관·작은도서관·어린이도서관·전문도서관으로 나눴습니다.</li>
+      <li>운영시간은 평일·토요일·공휴일로 나눠 표시하고, 00:00~00:00으로 등록된 값은 '등록 없음(휴관)'으로 적었습니다.</li>
+      <li>대출 가능 권수·일수와 열람좌석수, 도서 수는 도서관별 기준일(데이터 기준일자)을 함께 표시했습니다.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec">
+    {pd_src("library")}
+  </section>"""
+    ld_items = [(f"{c['name']} 도서관", f"{SITE}/{c['slug']}/library/") for c in CFG.CITIES]
+    return _pd_hub_doc(
+        out, key,
+        f"도서관 — 경기 31개 시·군 {comma(s['total'])}곳", "도서관 — 경기 31개 시·군",
+        fit_desc(f"경기도 31개 시·군 공공도서관·작은도서관 {comma(s['total'])}곳의 운영시간, 휴관일, 열람좌석, 도서 수를 "
+                 "지도와 함께 찾아보세요. 전국도서관표준데이터 기준."),
+        hero, sections, faqs, ld_items, [("홈", "/"), ("도서관", "/library/")])
+
+
+# ── 생활쓰레기·대형폐기물·의류수거함 허브
+
+def _hub_waste(out):
+    key = "waste"
+    s = PUBLIC_SUMMARY[key]
+    rows = []
+    for c in CFG.CITIES:
+        slug = c["slug"]
+        cs = s["cities"].get(slug, {})
+        rows.append(
+            f'<tr><th scope="row"><a href="../{slug}/waste/">{esc(c["name"])}</a></th>'
+            f'<td class="num mono">{comma(cs.get("discharge", 0))}</td>'
+            f'<td class="mono">{esc(kr_date(cs.get("discharge_basis") or "-"))}</td>'
+            f'<td class="num mono">{comma(cs.get("bulky", 0)) if cs.get("bulky") else "—"}</td>'
+            f'<td class="num mono">{comma(cs.get("bins", 0)) if cs.get("bins") else "—"}</td></tr>')
+    city_table = f"""    <div class="table-wrap"><table class="cat-table pd-table pd-table--num">
+      <thead><tr><th scope="col">시·군</th><th scope="col">배출요일 자료</th><th scope="col">배출요일 기준일</th><th scope="col">대형폐기물 항목</th><th scope="col">의류수거함</th></tr></thead>
+      <tbody>{''.join(rows)}</tbody>
+    </table></div>"""
+
+    faqs = [
+        ("생활쓰레기 배출요일은 어디서 가져왔나요?",
+         "행정안전부·지자체가 운영하는 생활쓰레기배출정보(localdata.go.kr, 매일 갱신)에서 경기도 31개 시·군 자료를 정리했습니다. "
+         "시·군마다 기준일이 달라 표에 기준일을 함께 표시했고, 오래된 자료는 '기준일이 오래됨'으로 구분했습니다."),
+        ("대형폐기물 수수료가 없는 시·군도 있나요?",
+         "있습니다. 전국대형폐기물수거수수료정보표준데이터에는 경기도 20개 시·군 자료만 등록되어 있어, "
+         "나머지 11개 시·군(구리시·하남시 등)은 '표준데이터에 등록되지 않음'이라고 안내하고 시청 공식 안내로 연결합니다."),
+        ("의류수거함 위치는 어디까지 나오나요?",
+         "전국의류수거함표준데이터(15139214)에 등록된 7개 시·군(수원·평택·안양·가평·구리·용인·과천)만 지도에 표시합니다. "
+         "나머지 시·군은 표준데이터에 등록된 자료가 없다고 정직하게 안내합니다."),
+        ("배출요일이 권역·도로마다 다른 곳도 있나요?",
+         "네. 남양주시는 7개 권역, 파주시·고양시·시흥시 등은 동별 권역으로 나뉘고, 안성시·의왕시·양평군은 도로·마을 단위 자료가 있습니다. "
+         "시·군 페이지 표에서 해당 구역을 찾아보세요."),
+    ]
+    hero = _pd_hero(
+        "경기도 31개 시·군 · 생활쓰레기·대형폐기물·의류수거함",
+        f'경기 쓰레기 배출요일<br><em>· 대형폐기물 · 의류수거함</em>',
+        f'행정안전부 생활쓰레기배출정보(매일 갱신)의 경기도 31개 시·군 배출요일 {comma(s["total_discharge"])}건, '
+        f'대형폐기물 수수료 {comma(s["total_bulky"])}항목({s["bulky_cities"]}개 시·군), '
+        f'의류수거함 {comma(s["total_bins"])}곳({s["bins_cities"]}개 시·군)을 정리했습니다.',
+        [(comma(s["total_discharge"]), "배출요일 자료 (31개 시·군)"), (comma(s["total_bulky"]), f"대형폐기물 항목 ({s['bulky_cities']}개 시·군)"),
+         (comma(s["total_bins"]), f"의류수거함 ({s['bins_cities']}개 시·군)"), ("3종", "정리한 생활 정보")])
+    sections = f"""
+  <section class="wrap sec" aria-label="시·군별 쓰레기 정보">
+    <div class="sec__head"><h2 class="h2">시·군별로 찾기</h2><p>시·군 이름을 누르면 배출요일표, 대형폐기물 수수료표, 의류수거함 지도로 갑니다.</p></div>
+    {city_table}
+    <p class="source-note">'—'는 해당 표준데이터에 그 시·군 자료가 등록되어 있지 않다는 뜻입니다. 그런 시·군 페이지에는 공백을 숨기지 않고 공식 안내로 연결합니다.</p>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">자료별 한계</h2></div>
+    <ul class="bullets">
+      <li><b>배출요일</b>: 시·군마다 기준일이 다릅니다. 기준일이 수년 전인 시·군(여주·연천·포천 등)은 '기준일이 오래됨'으로 표시했으니 시청 최신 안내를 확인하세요.</li>
+      <li><b>대형폐기물 수수료</b>: 표준데이터에 등록된 20개 시·군만 있습니다. 구리시·하남시는 등록 자료가 없어 시청 안내로 연결합니다.</li>
+      <li><b>의류수거함</b>: 표준데이터에 등록된 7개 시·군만 있습니다. 수거함 위치는 수시로 바뀔 수 있습니다.</li>
+    </ul>
+  </section>
+
+  <section class="wrap sec">
+    {pd_src("waste_discharge")}
+    {pd_src("bulky")}
+    {pd_src("bins")}
+  </section>"""
+    ld_items = [(f"{c['name']} 생활쓰레기·대형폐기물·의류수거함", f"{SITE}/{c['slug']}/waste/") for c in CFG.CITIES]
+    return _pd_hub_doc(
+        out, key,
+        f"쓰레기 배출요일·대형폐기물 수수료·의류수거함 — 경기 31개 시·군", "쓰레기 배출요일·대형폐기물 — 경기 31개 시·군",
+        fit_desc(f"경기도 31개 시·군 생활쓰레기 배출요일, 대형폐기물 수수료표, 의류수거함 위치를 한 곳에서 찾아보세요. "
+                 "행정안전부·환경부 공공데이터 기준일을 함께 표시했습니다."),
+        hero, sections, faqs, ld_items, [("홈", "/"), ("생활쓰레기·대형폐기물", "/waste/")])
+
+
+# ── 지역 축제 허브
+
+def _hub_festivals(out):
+    key = "festivals"
+    s = PUBLIC_SUMMARY[key]
+    today = CFG.BUILD_DATE
+    rows = []
+    for c in CFG.CITIES:
+        slug = c["slug"]
+        cs = s["cities"].get(slug, {"total": 0, "years": {}, "basis": "", "latest": ""})
+        y26 = cs.get("years", {}).get("2026", 0)
+        rows.append(
+            f'<tr><th scope="row"><a href="../{slug}/festivals/">{esc(c["name"])}</a></th>'
+            f'<td class="num mono">{comma(y26)}</td><td class="num mono">{comma(cs["total"])}</td>'
+            f'<td class="mono">{esc(kr_date(cs["latest"] or "-"))}</td>'
+            f'<td class="mono">{esc(kr_date(cs["basis"] or "-"))}</td></tr>')
+    city_table = f"""    <div class="table-wrap"><table class="cat-table pd-table pd-table--num">
+      <thead><tr><th scope="col">시·군</th><th scope="col">2026년 축제</th><th scope="col">전체(지난 축제 포함)</th><th scope="col">가장 최근 축제 시작일</th><th scope="col">데이터 기준일</th></tr></thead>
+      <tbody>{''.join(rows)}</tbody>
+    </table></div>"""
+
+    # 2026년 월별 달력
+    cal = collections.defaultdict(list)
+    for c in CFG.CITIES:
+        d = PUBLIC_DATA[key][c["slug"]]
+        for x in (d or {}).get("items", []):
+            if (x["start"] or "")[:4] == "2026":
+                m = int(x["start"][5:7]) if len(x["start"]) >= 7 else 0
+                cal[m].append((x["start"], x["end"], x["n"], c, x["place"]))
+    month_names = {1: "1월", 2: "2월", 3: "3월", 4: "4월", 5: "5월", 6: "6월", 7: "7월", 8: "8월",
+                   9: "9월", 10: "10월", 11: "11월", 12: "12월"}
+    cal_parts = []
+    for m in range(1, 13):
+        if not cal.get(m):
+            continue
+        cal[m].sort()
+        lis = "".join(
+            f'<li><span class="mono pd-cal-date">{md(sd)}{("~" + md(ed[5:])) if ed and ed != sd else ""}</span>'
+            f'<span class="pd-cal-name">{esc(nm)}</span>'
+            f'<span class="muted"><a href="../{c["slug"]}/festivals/">{esc(c["short"])}</a> · {esc(pl or "")}</span></li>'
+            for sd, ed, nm, c, pl in cal[m])
+        cal_parts.append(f'<div class="pd-cal-month"><h3>{month_names[m]} <span class="mono muted">{len(cal[m])}건</span></h3><ul class="pd-cal-list">{lis}</ul></div>')
+    cal_html = "".join(cal_parts)
+
+    faqs = [
+        ("축제 정보는 어디서 가져왔나요?",
+         "문화체육관광부·한국관광공사·지자체가 공공데이터포털에 등록한 「전국문화축제표준데이터」를 정리했습니다. "
+         "시·군마다 데이터 기준일이 달라 페이지에 함께 표시했습니다."),
+        ("2027년 축제 일정도 있나요?",
+         "표준데이터는 지자체가 등록한 시점의 축제만 담고 있어 다음 해 일정은 아직 거의 없습니다. "
+         "이 사이트는 지난 축제를 '연례 참고'로 구분해 보여 주며, 다음 해 일정과 변경 여부는 시·군 공식 누리집에서 확인해야 합니다."),
+        ("지난 축제는 왜 목록에 있나요?",
+         "전국문화축제표준데이터에 지난 연도 축제가 포함되어 있어, 해마다 비슷한 시기에 열리는 연례 축제를 참고할 수 있도록 연도별로 구분해 남겨 두었습니다."),
+        ("축제 장소와 주최·주관은 어디서 확인하나요?",
+         "각 축제 카드에 개최장소, 주관·주최 기관, 전화번호, 홈페이지가 있는 경우 함께 표시했습니다. "
+         "홈페이지 링크가 없는 축제는 시·군 문화재단이나 시청 누리집 공지를 확인하세요."),
+    ]
+    hero = _pd_hero(
+        "경기도 31개 시·군 · 전국문화축제표준데이터",
+        f'경기 지역 축제<br><em>{comma(s["total"])}건 · 31개 시·군</em>',
+        f'전국문화축제표준데이터에 등록된 경기도 31개 시·군 축제 <strong>{comma(s["total"])}건</strong>을 '
+        f'2026년 월별 달력과 시·군별 목록으로 정리했습니다. 지난 축제는 ‘연례 참고’로 구분했습니다.',
+        [(comma(s["total"]), "축제·행사 (지난 축제 포함)"), (f"{sum(len(v) for v in cal.values())}건", "2026년 축제 달력"),
+         ("31", "시·군 전체"), (esc(md(today)), "오늘 기준")])
+    sections = f"""
+  <section class="wrap sec" aria-label="시·군별 축제">
+    <div class="sec__head"><h2 class="h2">시·군별로 찾기</h2><p>시·군 이름을 누르면 그 도시의 연례 축제 일정과 장소·전화번호를 봅니다.</p></div>
+    {city_table}
+  </section>
+
+  <section class="wrap sec" aria-label="2026년 경기 축제 달력">
+    <div class="sec__head"><h2 class="h2">2026년 경기 축제 달력</h2><p>{esc(kr_date(today))} 기준으로 모두 끝난 축제입니다. 해마다 비슷한 시기에 열리는 축제를 찾을 때 참고하세요.</p></div>
+    <div class="pd-cal">{cal_html}</div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="pd-note"><b>다음 해 일정은 공식 공지에서 확인하세요.</b> 표준데이터는 지자체가 등록한 축제만 담고 있어
+      취소·변경·새 축제가 반영되지 않을 수 있습니다. 축제별 홈페이지나 시·군 문화재단 공지를 함께 확인해 주세요.</div>
+  </section>
+
+  <section class="wrap sec">
+    {pd_src("festivals")}
+  </section>"""
+    ld_items = [(f"{c['name']} 지역 축제", f"{SITE}/{c['slug']}/festivals/") for c in CFG.CITIES]
+    return _pd_hub_doc(
+        out, key,
+        f"경기 지역 축제 달력 — 31개 시·군 {comma(s['total'])}건", "경기 지역 축제 달력 — 31개 시·군",
+        fit_desc(f"경기도 31개 시·군 지역 축제 {comma(s['total'])}건을 2026년 월별 달력과 시·군별로 정리했습니다. "
+                 "전국문화축제표준데이터 기준이며 지난 축제는 연례 참고로 구분했습니다."),
+        hero, sections, faqs, ld_items, [("홈", "/"), ("지역 축제", "/festivals/")])
+
+
+def build_public_hubs(out):
+    ents = []
+    ents.append(_hub_goodprice(out))
+    ents.append(_hub_parking(out))
+    ents.append(_hub_night_clinic(out))
+    ents.append(_hub_library(out))
+    ents.append(_hub_waste(out))
+    ents.append(_hub_festivals(out))
+    return ents
+
+
+# ────────────────────────────────────────────────────── 도시별 페이지
+
+def _pd_finish_city(out, key, slug, title_core, title_alt, desc, body, ld_items, faqs, scripts=True):
+    p = PUBLIC_BY_KEY[key]
+    c = CFG.CITY_BY_SLUG[slug]
+    seg, path, base = p["seg"], f"/{slug}/{p['seg']}/", "../../"
+    cfg_head_city[0] = c["name"]
+    title = title_ok(title_core, title_alt)
+    desc = fit_desc(desc)
+    crumbs = [("홈", "/"), (c["name"], f"/{slug}/"), (p["name"], path)]
+    ld = pd_page_ld(path, f"{c['name']} {p['name']}", desc, ld_items, crumbs, faqs)
+    if scripts:
+        body = body + pd_leaflet_scripts(base)
+    doc = page(title, desc, path, base, body, active=slug, og=f"og-{slug}", extra_ld=ld, active_pd=seg)
+    if scripts:
+        doc = pd_with_leaflet(doc, base)
+    (out / slug / seg).mkdir(parents=True, exist_ok=True)
+    (out / slug / seg / "index.html").write_text(doc, encoding="utf-8")
+    return {"title": title, "desc": desc, "path": path}
+
+
+def _pd_map_links(city_name, name):
+    q = quote(f"{name} {city_name}")
+    return (f'<a class="pd-ext" href="https://map.naver.com/p/search/{q}" rel="noopener" target="_blank">'
+            f'네이버지도에서 보기 <span aria-hidden="true">↗</span></a>'
+            f'<a class="pd-ext" href="https://map.kakao.com/?q={q}" rel="noopener" target="_blank">'
+            f'카카오맵 <span aria-hidden="true">↗</span></a>')
+
+
+def _city_goodprice(out, slug):
+    key = "goodprice"
+    c = CFG.CITY_BY_SLUG[slug]
+    d = PUBLIC_DATA[key][slug]
+    items = d["items"]
+    n = len(items)
+    ind_counts = collections.Counter(x["i"] for x in items).most_common()
+    lc_n = sum(x["lc"] for x in items)
+    coord_n = sum(1 for x in items if x["la"] is not None)
+    chips = [("", "전체", n)] + [(k, k, v) for k, v in ind_counts]
+    tools = pd_tools(chips, "이름·메뉴·주소 검색", f"{comma(n)}곳")
+    cards = []
+    for i, x in enumerate(items):
+        menus = "".join(
+            f'<li><span>{esc(mn)}</span><b class="mono">{pd_won(mp) if isinstance(mp, (int, float)) else esc(mp)}</b></li>'
+            for mn, mp in (x["m"] or []))
+        menu_html = (f'<ul class="pd-menus">{menus}</ul>' if menus
+                     else '<p class="pd-meta muted">대표 메뉴 정보가 등록되지 않았습니다.</p>')
+        lc_badge = '<span class="badge pd-badge pd-badge--lc">지역화폐 가능</span>' if x["lc"] else ""
+        t = f'{x["n"]} {x["i"]} {x["a"]} ' + " ".join(f"{mn} {mp}" for mn, mp in (x["m"] or []))
+        cards.append(f"""<li class="pd-card" id="place-{i + 1}" data-pd-item data-g="{esc(x["i"])}" data-t="{esc(t)}" data-la="{x["la"] or ""}" data-ln="{x["ln"] or ""}">
+  <div class="pd-card__head"><h3>{esc(x["n"])}</h3><div class="pd-badges"><span class="badge pd-badge">{esc(x["i"])}</span>{lc_badge}</div></div>
+  <p class="pd-addr">{esc(x["a"])}</p>
+  {menu_html}
+  <p class="pd-card__foot">{_pd_map_links(c["name"], x["n"])}</p>
+</li>""")
+    body = f"""<main id="main">
+  {crumb_html([("홈", "../../"), (c["short"], "../"), ("착한가격업소", None)])}
+  <section class="wrap hero hero--sub">
+    <p class="kick">{esc(c["name"])} · 착한가격업소</p>
+    <h1 class="h1">{esc(c["short"])} 착한가격업소 <em>{comma(n)}곳</em></h1>
+    <p class="lede">행정안전부 「착한가격업소 현황」({esc(d["basis"])} 기준)에 등록된 {esc(c["name"])} 착한가격업소
+      <strong>{comma(n)}곳</strong>입니다. 대표 메뉴와 가격을 보고 업종으로 골라 보세요.</p>
+    <ul class="hero__meta">
+      <li><b class="mono">{comma(n)}</b><span>착한가격업소</span></li>
+      <li><b class="mono">{comma(len(ind_counts))}</b><span>업종</span></li>
+      <li><b class="mono">{comma(lc_n)}</b><span>지역화폐 가능 표시</span></li>
+      <li><b class="mono">{esc(kr_date(d["basis"]))}</b><span>데이터 기준일</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap sec pd-scope" data-pd-scope aria-label="착한가격업소 목록">
+    {tools}
+    <p class="quick-note">목록은 자바스크립트 없이도 보입니다. 지도와 필터는 스크립트를 켜면 동작합니다. 메뉴·가격은 지자체가 등록한 값이니 방문 전에 확인하세요.</p>
+    {pd_map_html(key, slug, "../../", c["center"], c["zoom"], c["name"] + " 착한가격업소 지도")}
+    <ul class="pd-list">{''.join(cards)}</ul>
+    <div class="more-wrap"><button class="btn btn--ghost" type="button" data-pd-more hidden>더 보기</button></div>
+    <p class="source-note">지도: OpenStreetMap · 좌표를 확인한 {comma(coord_n)}곳은 지도에, {comma(n - coord_n)}곳은 목록에만 표시합니다.
+      '지역화폐 가능'은 {esc(c["currency"])} 가맹점 데이터와 업소 이름·주소가 정확히 일치한 {comma(lc_n)}곳에만 붙였습니다.</p>
+    {pd_src("goodprice", basis=d["basis"], extra="지도 좌표: goodprice.go.kr 착한가격업소 지도 2026-12-24 조회")}
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">{esc(c["short"])}의 다른 생활 정보</h2></div>
+    {pd_other_city_links(slug, "good-price", "../../", c)}
+  </section>
+
+  <section class="wrap sec" id="faq">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(_city_goodprice_faqs(c, items, ind_counts, d["basis"], lc_n, coord_n))}
+    {report_link(c["name"] + " 착한가격업소")}
+  </section>
+</main>"""
+    ld_items = [(f'{x["n"]} ({x["i"]})', f'{SITE}/{slug}/good-price/#place-{i + 1}') for i, x in enumerate(items[:20])]
+    return _pd_finish_city(
+        out, key, slug,
+        f"{c['short']} 착한가격업소 {n}곳 — 메뉴·가격·지도", f"{c['short']} 착한가격업소 {n}곳 — 메뉴·가격",
+        f"{c['name']} 착한가격업소 {n}곳의 대표 메뉴와 가격을 업종별로 찾아보세요. "
+        f"행정안전부 공공데이터({d['basis']} 기준)와 지역화폐 사용 가능 표시·지도를 함께 제공합니다.",
+        body, ld_items, _city_goodprice_faqs(c, items, ind_counts, d["basis"], lc_n, coord_n))
+
+
+def _city_goodprice_faqs(c, items, ind_counts, basis, lc_n, coord_n):
+    top = ", ".join(f"{k} {v}곳" for k, v in ind_counts[:3])
+    n = len(items)
+    nocoord = n - coord_n
+    return [
+        (f"{c['short']} 착한가격업소는 몇 곳인가요?",
+         f"행정안전부 「착한가격업소 현황」({basis} 기준)에 {c['name']} 착한가격업소는 {comma(n)}곳이 등록되어 있습니다. "
+         f"업종별로는 {top} 순입니다."),
+        ("대표 메뉴 가격이 실제와 다른데요?",
+         "메뉴와 가격은 지자체가 공공데이터에 등록한 값이라 실제 매장 가격과 다를 수 있습니다. "
+         "가격 인상이나 메뉴 변경은 바로 반영되지 않으니 방문 전에 매장에 확인하시고, 다르면 이메일로 알려 주세요."),
+        (f"'{c['currency']}' 가능 표시는 무엇인가요?",
+         f"같은 시·군의 지역화폐({c['currency']}) 가맹점 목록과 업소 이름·주소가 정확히 일치하는 곳에만 표시했습니다. "
+         f"{c['name']} {comma(n)}곳 중 {comma(lc_n)}곳이 해당합니다. 이름이 다르거나 표기가 달라 매칭되지 않은 가게도 실제로는 가맹점일 수 있으니 "
+         f"결제 전에 가맹점 지도에서 확인하세요."),
+        ("지도에 보이지 않는 가게가 있나요?",
+         f"네. 좌표를 확인한 {comma(coord_n)}곳은 지도에 표시하고, 좌표를 찾지 못한 {comma(nocoord)}곳은 목록에만 표시합니다. "
+         "목록의 '네이버지도에서 보기' 링크로 위치를 확인할 수 있습니다." if nocoord else
+         "이 도시의 착한가격업소는 모두 좌표를 확인해 지도에 표시했습니다. 지도에서 가게 이름을 눌러 메뉴와 주소를 확인하세요."),
+    ]
+
+
+def _city_parking(out, slug):
+    key = "parking"
+    c = CFG.CITY_BY_SLUG[slug]
+    d = PUBLIC_DATA[key][slug]
+    items = d["parking"]["items"]
+    n = len(items)
+    free = sum(1 for x in items if x["fee"] == "무료")
+    paid = sum(1 for x in items if x["fee"] == "유료")
+    mixed = sum(1 for x in items if x["fee"] == "혼합")
+    coord_n = sum(1 for x in items if x["la"] is not None)
+    basis = d["parking"]["basis"]
+    chips = [("", "전체", n)]
+    if free:
+        chips.append(("무료", "무료", free))
+    if paid:
+        chips.append(("유료", "유료", paid))
+    if mixed:
+        chips.append(("혼합", "혼합", mixed))
+    tools = pd_tools(chips, "주차장 이름·주소 검색", f"{comma(n)}곳", nearby=True)
+
+    if free == 0:
+        callout = (f'<div class="pd-note pd-note--warn"><b>표준데이터 기준 무료 공영주차장 0곳</b> — '
+                   f'{esc(c["name"])}는 전국주차장정보표준데이터({esc(kr_date(basis))} 기준)에 무료로 등록된 공영주차장이 없습니다. '
+                   f'유료 공영 {comma(paid)}곳' + (f'·혼합 {comma(mixed)}곳' if mixed else '') +
+                   f'이 등록되어 있으니 아래 목록에서 확인하세요. 현장에서 무료로 개방하는 주차장은 시청 누리집에서 확인해야 합니다.</div>')
+    else:
+        callout = (f'<div class="pd-note"><b>무료 공영주차장 {comma(free)}곳</b> — '
+                   f'전체 공영주차장 {comma(n)}곳 중 무료 {comma(free)}곳 · 유료 {comma(paid)}곳' +
+                   (f' · 혼합 {comma(mixed)}곳' if mixed else '') + f'입니다. 위 필터에서 [무료]를 눌러 모아 볼 수 있습니다.</div>')
+
+    cards = []
+    for i, x in enumerate(items):
+        hrs = []
+        if x["wd"]:
+            hrs.append("평일 " + pd_hours(x["wd"]))
+        if x["sat"]:
+            hrs.append("토 " + pd_hours(x["sat"]))
+        if x["hol"]:
+            hrs.append("공휴일 " + pd_hours(x["hol"]))
+        hrs_txt = " · ".join(hrs) if hrs else "운영시간 정보 없음"
+        fee_parts = []
+        if x["fee"] != "무료":
+            if x["bt"] and x["bc"] is not None:
+                fee_parts.append(f"기본 {pd_int(x['bt'])}분 {pd_won(x['bc'])}")
+            if x["at"] and x["ac"]:
+                fee_parts.append(f"추가 {pd_int(x['at'])}분 {pd_won(x['ac'])}")
+            if x["daytk"]:
+                fee_parts.append(f"1일 {pd_won(x['daytk'])}")
+            if x["month"]:
+                fee_parts.append(f"월정기 {pd_won(x['month'])}")
+        if x["fee"] == "무료":
+            fee_txt = "무료"
+        elif fee_parts:
+            fee_txt = ("혼합(일부 무료) — " if x["fee"] == "혼합" else "") + " · ".join(fee_parts)
+        else:
+            fee_txt = ("혼합(일부 무료)" if x["fee"] == "혼합" else "유료") + " — 요금 정보가 등록되지 않았습니다(현장 확인)"
+        fee_cls = {"무료": "pd-fee-free", "유료": "pd-fee-paid", "혼합": "pd-fee-mixed"}.get(x["fee"], "")
+        note_html = (f'<details class="pd-more"><summary>감면·특기사항</summary><p>{esc(x["note"])}</p></details>'
+                     if x["note"] else "")
+        org_txt = esc(x["org"] or "") + (f' · <span class="mono">{esc(x["tel"])}</span>' if x["tel"] else "")
+        t = f'{x["n"]} {x["ty"]} {x["fee"]} {x["a"]} {x["org"]} {x["note"]}'
+        cards.append(f"""<li class="pd-card" id="parking-{i + 1}" data-pd-item data-g="{esc(x["fee"])}" data-t="{esc(t)}" data-la="{x["la"] or ""}" data-ln="{x["ln"] or ""}">
+  <div class="pd-card__head"><h3>{esc(x["n"])}</h3><div class="pd-badges"><span class="badge pd-badge {fee_cls}">{esc(x["fee"])}</span><span class="badge pd-badge">{esc(x["ty"])}</span><span class="pd-dist mono" hidden></span></div></div>
+  <p class="pd-addr">{esc(x["a"])}</p>
+  <dl class="pd-dl">
+    <div><dt>요금</dt><dd>{esc(fee_txt)}</dd></div>
+    <div><dt>운영</dt><dd>{esc(x["day"] or "")}{(' · ' + esc(hrs_txt)) if hrs_txt else ''}</dd></div>
+    <div><dt>구획</dt><dd>{pd_count(x["sp"]) if x["sp"] else "정보 없음"}{("면") if x["sp"] else ""}</dd></div>
+    <div><dt>관리</dt><dd>{org_txt}</dd></div>
+    <div><dt>결제</dt><dd>{esc(x["pay"] or "정보 없음")}</dd></div>
+  </dl>
+  {note_html}
+  <p class="pd-card__foot">{_pd_map_links(c["name"], x["n"])}<span class="muted pd-basis">기준일 {esc(x["basis"] or "-")}</span></p>
+</li>""")
+
+    # EV
+    kp = d["ev"]["kepco"]["items"]
+    env = d["ev"]["env"]
+    kp_coord = sum(1 for x in kp if x["la"] is not None)
+    kp_cards = "".join(f"""<li class="pd-card pd-card--sm" id="ev-{i + 1}">
+  <div class="pd-card__head"><h3>{esc(x["n"])}</h3><span class="badge pd-badge">한전</span></div>
+  <p class="pd-addr">{esc(x["a"])}{(" " + esc(x["d"])) if x["d"] else ""}</p>
+  <dl class="pd-dl">
+    <div><dt>이용시간</dt><dd>{esc(x["h"] or "정보 없음")}</dd></div>
+    <div><dt>문의</dt><dd>{esc(x["tel"] or "—")}</dd></div>
+    <div><dt>등록</dt><dd class="mono">{esc(x["reg"] or "—")}</dd></div>
+  </dl>
+</li>""" for i, x in enumerate(kp))
+    kp_center = c["center"]
+    if kp and kp[0]["la"] is not None:
+        pass
+    ev_map = pd_map_html("parking", slug, "../../", kp_center, c["zoom"], c["name"] + " 한전 전기차 충전소 지도")
+    ev_map = ev_map.replace('data-kind="parking"', 'data-kind="ev" data-path="ev.kepco.items"')
+    ev_section = f"""
+  <section class="wrap sec" id="ev" aria-label="전기차 충전소">
+    <div class="sec__head"><h2 class="h2">{esc(c["short"])} 전기차 충전소</h2><p>한국전력공사가 운영하는 충전소 {comma(len(kp))}곳과 한국환경공단 등록 충전기 현황입니다.</p></div>
+    <div class="pd-note"><b>한국환경공단 등록 충전기 {comma(env['chargers'])}기</b> — 급속 {comma(env['fast'])}기 · 완속 {comma(env['slow'])}기
+      (충전소 {comma(env['stations'])}곳). 파일 기준일 2022-10-27이며 200,000행 상한으로 잘린 파일이라 실제보다 적을 수 있습니다.
+      위경도가 없어 지도에는 표시하지 않습니다.</div>
+    {('<p class="pd-subhead"><b>한전 충전소 위치</b> — 좌표가 있는 ' + comma(kp_coord) + '곳을 지도에 표시합니다.</p>' + ev_map) if kp else ''}
+    <ul class="pd-list pd-list--compact">{kp_cards}</ul>
+    {pd_src("ev_kepco", basis=d["ev"]["kepco"]["basis"])}
+    {pd_src("ev_env", basis=env["basis"], extra="20만행 상한·좌표 없음")}
+  </section>"""
+
+    faq_items = _city_parking_faqs(c, items, free, paid, mixed, basis, kp, env)
+    body = f"""<main id="main">
+  {crumb_html([("홈", "../../"), (c["short"], "../"), ("공영주차장·EV", None)])}
+  <section class="wrap hero hero--sub">
+    <p class="kick">{esc(c["name"])} · 공영주차장 · 전기차 충전소</p>
+    <h1 class="h1">{esc(c["short"])} 공영주차장<br><em>· 전기차 충전소</em></h1>
+    <p class="lede">전국주차장정보표준데이터({esc(kr_date(basis))} 기준)의 {esc(c["name"])} 공영주차장 <strong>{comma(n)}곳</strong>과
+      한전 전기차 충전소 {comma(len(kp))}곳, 환경공단 등록 충전기 {comma(env["chargers"])}기를 정리했습니다.</p>
+    <ul class="hero__meta">
+      <li><b class="mono">{comma(n)}</b><span>공영주차장</span></li>
+      <li><b class="mono">{comma(free)}</b><span>무료</span></li>
+      <li><b class="mono">{comma(len(kp))}</b><span>한전 EV 충전소</span></li>
+      <li><b class="mono">{comma(env["fast"])}</b><span>환경공단 급속 충전기</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap sec pd-scope" data-pd-scope aria-label="공영주차장 목록">
+    <div class="sec__head"><h2 class="h2">{esc(c["short"])} 공영주차장 {comma(n)}곳</h2></div>
+    {callout}
+    {tools}
+    {pd_map_html(key, slug, "../../", c["center"], c["zoom"], c["name"] + " 공영주차장 지도").replace('data-kind="parking"', 'data-kind="parking" data-path="parking.items"')}
+    <ul class="pd-list">{''.join(cards)}</ul>
+    <div class="more-wrap"><button class="btn btn--ghost" type="button" data-pd-more hidden>더 보기</button></div>
+    {pd_src("parking", basis=basis, extra="공영 주차장만 수록")}
+  </section>
+{ev_section}
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">{esc(c["short"])}의 다른 생활 정보</h2></div>
+    {pd_other_city_links(slug, "parking", "../../", c)}
+  </section>
+
+  <section class="wrap sec" id="faq">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(faq_items)}
+    {report_link(c["name"] + " 공영주차장")}
+  </section>
+</main>"""
+    ld_items = [(f'{x["n"]} ({x["fee"]}·{x["ty"]})', f'{SITE}/{slug}/parking/#parking-{i + 1}') for i, x in enumerate(items[:20])]
+    return _pd_finish_city(
+        out, key, slug,
+        (f"{c['short']} 공영주차장 {n}곳·EV 충전소 — 무료 {free}곳" if free else f"{c['short']} 공영주차장 {n}곳·EV 충전소"),
+        (f"{c['short']} 공영주차장·EV 충전소" if free else f"{c['short']} 공영주차장·EV"),
+        f"{c['name']} 공영주차장 {n}곳(무료 {free}곳)의 요금·운영시간·구획수와 한전 전기차 충전소 {len(kp)}곳을 지도로 찾아보세요. "
+        f"전국주차장정보표준데이터({basis} 기준).",
+        body, ld_items, faq_items)
+
+
+def _city_parking_faqs(c, items, free, paid, mixed, basis, kp, env):
+    if free:
+        faq1 = (f"{c['short']} 무료 공영주차장은 어디 있나요?",
+                f"전국주차장정보표준데이터({basis} 기준)에 {c['name']} 무료 공영주차장은 {comma(free)}곳이 등록되어 있습니다. "
+                f"위 목록에서 요금 [무료] 필터를 누르면 무료 주차장만 모아 볼 수 있습니다. "
+                f"무료 {comma(free)}곳 · 유료 {comma(paid)}곳" + (f" · 혼합 {comma(mixed)}곳" if mixed else "") + "입니다.")
+    else:
+        faq1 = (f"{c['short']} 무료 공영주차장은 없나요?",
+                f"전국주차장정보표준데이터({basis} 기준)에는 {c['name']}의 무료 공영주차장이 0곳으로 등록되어 있습니다. "
+                f"유료 공영 {comma(paid)}곳" + (f"·혼합 {comma(mixed)}곳" if mixed else "") + "이 등록되어 있으니 위 목록에서 요금과 운영시간을 확인하세요. "
+                "표준데이터에 등록되지 않은 무료 개방 주차장은 시청 누리집에서 확인해야 합니다.")
+    return [
+        faq1,
+        ("주차 요금과 운영시간은 정확한가요?",
+         "주차장별 데이터 기준일이 다르며, 공공데이터에 등록된 요금·운영시간을 그대로 보여 줍니다. "
+         "요금 정보가 비어 있는 유료 주차장은 현장 안내판이나 관리기관에 확인하세요."),
+        ("전기차 충전소가 지금 비어 있는지 알 수 있나요?",
+         f"아니요. 한전 충전소 {len(kp)}곳은 2025-12-31 기준 위치·이용시간 자료이고, 환경공단 충전기 {comma(env['chargers'])}기는 2022-10-27 파일 요약입니다. "
+         "실시간 충전 가능 여부는 환경부 '전기차 충전소 정보' 앱이나 운영기관에서 확인하세요."),
+        ("내 주변 거리순 정렬은 어떻게 쓰나요?",
+         "[내 주변 거리순]을 누르고 위치 권한을 허용하면 현재 위치에서 가까운 주차장부터 거리와 함께 정렬합니다. "
+         "위치는 브라우저 안 거리 계산에만 쓰고 서버로 보내지 않습니다. 위치를 허용하지 않으면 안내 문구만 표시되고 목록은 그대로 남습니다."),
+    ]
+
+
+def _city_night_clinic(out, slug):
+    key = "night-clinic"
+    c = CFG.CITY_BY_SLUG[slug]
+    d = PUBLIC_DATA[key][slug]
+    items = d["items"]
+    own = d["own"]
+    n = len(items)
+    near_n = n - own
+    if own:
+        center, zoom = c["center"], c["zoom"]
+    else:
+        center = [items[0]["la"], items[0]["ln"]]
+        zoom = 11
+    cards = []
+    for i, x in enumerate(items):
+        tel_digits = re.sub(r"\D", "", x["tel"] or "")
+        tel_html = f'<a class="mono" href="tel:{tel_digits}">{esc(x["tel"])}</a>' if x["tel"] else '<span class="muted">전화번호 정보 없음</span>'
+        badge = ('<span class="badge pd-badge pd-badge--lc">이 도시</span>' if x["own"]
+                 else f'<span class="badge pd-badge">{esc(x["city"])} · 약 {x["km"]}km</span>')
+        cards.append(f"""<li class="pd-card" id="clinic-{i + 1}" data-pd-item>
+  <div class="pd-card__head"><h3>{esc(x["n"])}</h3><div class="pd-badges"><span class="badge pd-badge">{esc(x["g"])}</span>{badge}</div></div>
+  <p class="pd-addr">{esc(x["a"])}</p>
+  <dl class="pd-dl">
+    <div><dt>대표전화</dt><dd>{tel_html}</dd></div>
+    <div><dt>기관구분</dt><dd>{esc(x["g"])}</dd></div>
+    <div><dt>위치</dt><dd>{esc(x["city"])}{(' · ' + esc(c["short"]) + '청 기준 약 ' + str(x["km"]) + 'km') if not x["own"] and x["km"] is not None else ''}</dd></div>
+  </dl>
+  <p class="pd-card__foot">{_pd_map_links(c["name"], x["n"])}</p>
+</li>""")
+    if own:
+        head_note = (f'<div class="pd-note"><b>{esc(c["name"])}에는 달빛어린이병원이 {comma(own)}곳 있습니다.</b> '
+                     f'국립중앙의료원이 안내하는 경기도 달빛어린이병원 목록(2026-12-24 확인) 기준입니다. '
+                     f'방문 전에 대표전화로 진료시간과 휴일 운영 여부를 확인하세요.</div>')
+        faq1 = (f"{c['short']}에 달빛어린이병원이 있나요?",
+                f"네. 국립중앙의료원 경기도 목록(2026-12-24 확인)에 {c['name']} 달빛어린이병원은 {own}곳({', '.join(x['n'] for x in items if x['own'])})이 있습니다. "
+                "진료시간은 병원마다 다르니 방문 전에 대표전화로 확인하세요.")
+        title_core = f"{c['short']} 달빛어린이병원 {own}곳 — 위치·전화"
+        title_alt = f"{c['short']} 달빛어린이병원 {own}곳"
+        desc_main = f"{c['name']} 달빛어린이병원 {own}곳의 위치·대표전화를 확인하세요. 국립중앙의료원 경기도 목록(2026-12-24 확인) 기준이며 응급 증상은 119 안내."
+    else:
+        near_txt = ", ".join(f'{x["n"]}({x["city"]} 약 {x["km"]}km)' for x in items[:2])
+        head_note = (f'<div class="pd-note pd-note--warn"><b>국립중앙의료원 목록에 {esc(c["name"])} 달빛어린이병원은 없습니다.</b> '
+                     f'경기도 45곳 목록(2026-12-24 확인)을 확인한 결과 {esc(c["name"])}에는 없어, '
+                     f'{esc(c["short"])}청이 있는 곳을 기준으로 가까운 인접 시 병원 {comma(near_n)}곳을 거리순으로 안내합니다: {esc(near_txt)}. '
+                     f'거리는 직선거리이므로 실제 이동 시간은 지도 앱에서 확인하세요.</div>')
+        faq1 = (f"{c['short']}에 달빛어린이병원이 없나요?",
+                f"네. 국립중앙의료원이 안내하는 경기도 달빛어린이병원 45곳(2026-12-24 확인)에 {c['name']}는 없습니다. "
+                f"위 목록에는 {c['short']}청 기준으로 가까운 인접 시 병원 {n}곳을 거리순으로 안내했습니다: {near_txt}.")
+        title_core = f"{c['short']} 달빛어린이병원 없음 — 가까운 곳 {n}곳"
+        title_alt = f"{c['short']} 달빛어린이병원 — 가까운 곳 {n}곳"
+        desc_main = f"국립중앙의료원 경기도 달빛어린이병원 목록에 {c['name']}는 없습니다. {c['short']}청 기준 가까운 인접 시 병원 {n}곳을 거리·전화와 함께 안내합니다."
+    faqs = [
+        faq1,
+        ("달빛어린이병원에 언제 가면 되나요?",
+         "달빛어린이병원은 밤이나 휴일에 아이가 아플 때 소아 진료를 도울 수 있도록 지정된 병원입니다. "
+         "국립중앙의료원 공개 목록에는 병원별 진료시간이 없어 이 페이지에 표시하지 않았습니다. 방문 전에 대표전화로 확인하세요."),
+        ("응급 상황이면 어디로 가야 하나요?",
+         "달빛어린이병원은 응급실이 아닙니다. 숨쉬기 힘들거나 의식이 없는 등 응급 증상이면 바로 119에 연락하세요. "
+         "응급의료포털(e-gen.or.kr)에서 가까운 응급실도 확인할 수 있습니다."),
+        ("이 목록은 최신인가요?",
+         "국립중앙의료원 누리집의 경기도 달빛어린이병원 목록을 2026-12-24에 확인한 값입니다. 지정이 바뀌면 목록이 달라질 수 있으니 "
+         "응급의료포털 달빛어린이병원 안내에서도 확인하세요."),
+    ]
+    body = f"""<main id="main">
+  {crumb_html([("홈", "../../"), (c["short"], "../"), ("달빛어린이병원", None)])}
+  <section class="wrap hero hero--sub">
+    <p class="kick">{esc(c["name"])} · 달빛어린이병원 · 응급 안내</p>
+    <h1 class="h1">{esc(c["short"])} 달빛어린이병원{' <em>' + str(own) + '곳</em>' if own else '<br><em>가까운 곳 ' + str(n) + '곳</em>'}</h1>
+    <p class="lede">국립중앙의료원이 안내하는 경기도 달빛어린이병원 목록({esc(kr_date(CFG.BUILD_DATE))} 확인)을 바탕으로 정리했습니다.</p>
+    <ul class="hero__meta">
+      <li><b class="mono">{comma(own)}</b><span>{esc(c["short"])} 자체 병원</span></li>
+      <li><b class="mono">{comma(near_n)}</b><span>가까운 인접 시 병원</span></li>
+      <li><b class="mono">119</b><span>응급 증상 시</span></li>
+      <li><b class="mono">{esc(kr_date(CFG.BUILD_DATE))}</b><span>목록 확인일</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap sec">
+    {head_note}
+    <div class="pd-note pd-note--warn"><b>응급 증상이면 119</b> — 달빛어린이병원은 응급실이 아닙니다.
+      숨쉬기 힘들거나 의식이 없는 등 응급 증상이면 바로 119에 연락하세요.
+      <a href="https://www.e-gen.or.kr/moonlight/main.do" rel="noopener">응급의료포털 달빛어린이병원 안내 <span aria-hidden="true">↗</span></a></div>
+  </section>
+
+  <section class="wrap sec" aria-label="달빛어린이병원 목록">
+    <div class="sec__head"><h2 class="h2">{'달빛어린이병원 ' + str(own) + '곳' if own else '가까운 달빛어린이병원 ' + str(n) + '곳'}</h2></div>
+    {pd_map_html(key, slug, "../../", center, zoom, c["name"] + " 달빛어린이병원 지도").replace('data-kind="night-clinic"', 'data-kind="night-clinic" data-path="items"')}
+    <ul class="pd-list">{''.join(cards)}</ul>
+    {pd_src("night-clinic", basis=CFG.BUILD_DATE, extra="국립중앙의료원 누리집 목록 기준")}
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">{esc(c["short"])}의 다른 생활 정보</h2></div>
+    {pd_other_city_links(slug, "night-clinic", "../../", c)}
+  </section>
+
+  <section class="wrap sec" id="faq">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(faqs)}
+    {report_link(c["name"] + " 달빛어린이병원")}
+  </section>
+</main>"""
+    ld_items = [(f'{x["n"]} ({x["g"]}, {x["city"]})', f'{SITE}/{slug}/night-clinic/#clinic-{i + 1}') for i, x in enumerate(items[:20])]
+    return _pd_finish_city(out, key, slug, title_core, title_alt, desc_main, body, ld_items, faqs)
+
+
+def _city_library(out, slug):
+    key = "library"
+    c = CFG.CITY_BY_SLUG[slug]
+    d = PUBLIC_DATA[key][slug]
+    items = d["items"]
+    n = len(items)
+    ty_counts = collections.Counter(x["ty"] for x in items).most_common()
+    pub = sum(1 for x in items if x["ty"] == "공공도서관")
+    small = sum(1 for x in items if x["ty"] == "작은도서관")
+    basis = d["basis"]
+    chips = [("", "전체", n)] + [(k, k, v) for k, v in ty_counts]
+    tools = pd_tools(chips, "도서관 이름·주소 검색", f"{comma(n)}곳")
+    cards = []
+    for i, x in enumerate(items):
+        wd = pd_hours(x["wd"], "정보 없음")
+        sat = pd_hours(x["sat"], "휴관으로 등록")
+        hol = pd_hours(x["hol"], "휴관으로 등록")
+        seats = (f'{pd_count(x["seats"])}석' if x["seats"] else "정보 없음")
+        books = (f'{pd_count(x["books"])}권' if x["books"] else "정보 없음")
+        lon = (f'대출 {pd_count(x["lon"])}권 · {pd_count(x["londays"])}일' if x["lon"] else "")
+        foot = ""
+        if x["tel"]:
+            foot += f'<a class="mono" href="tel:{re.sub(r"[^0-9]", "", x["tel"])}">{esc(x["tel"])}</a>'
+        if x["home"]:
+            foot += f'<a class="pd-ext" href="{esc(x["home"])}" rel="noopener" target="_blank">도서관 홈페이지 <span aria-hidden="true">↗</span></a>'
+        foot += _pd_map_links(c["name"], x["n"])
+        t = f'{x["n"]} {x["ty"]} {x["a"]} {x["closed"]} {x["org"]}'
+        cards.append(f"""<li class="pd-card" id="lib-{i + 1}" data-pd-item data-g="{esc(x["ty"])}" data-t="{esc(t)}" data-la="{x["la"] or ""}" data-ln="{x["ln"] or ""}">
+  <div class="pd-card__head"><h3>{esc(x["n"])}</h3><div class="pd-badges"><span class="badge pd-badge">{esc(x["ty"])}</span></div></div>
+  <p class="pd-addr">{esc(x["a"])}</p>
+  <dl class="pd-dl">
+    <div><dt>평일</dt><dd class="mono">{esc(wd)}</dd></div>
+    <div><dt>토요일</dt><dd class="mono">{esc(sat)}</dd></div>
+    <div><dt>공휴일</dt><dd class="mono">{esc(hol)}</dd></div>
+    <div><dt>휴관일</dt><dd>{esc(x["closed"] or "정보 없음")}</dd></div>
+    <div><dt>좌석·장서</dt><dd>열람좌석 {esc(seats)} · 도서 {esc(books)}{(' · ' + esc(lon)) if lon else ''}</dd></div>
+    <div><dt>기준일</dt><dd class="mono">{esc(x["basis"] or "-")}</dd></div>
+  </dl>
+  <p class="pd-card__foot">{foot}</p>
+</li>""")
+    small_note = ""
+    if small == 0:
+        small_note = ('<div class="pd-note pd-note--warn"><b>표준데이터에 이 도시의 작은도서관은 등록되어 있지 않습니다.</b> '
+                      '전국도서관표준데이터(15013109)에는 시·군이 등록한 도서관만 들어 있어, 위 목록에도 공공도서관 등 등록된 도서관만 표시합니다. '
+                      '동네 작은도서관은 시·군 도서관 누리집에서 확인하세요.</div>')
+    faqs = [
+        (f"{c['short']}에는 도서관이 몇 곳 있나요?",
+         f"전국도서관표준데이터({basis or '기준일 미상'} 기준)에 {c['name']} 도서관은 {comma(n)}곳이 등록되어 있습니다. "
+         + " · ".join(f"{k} {comma(v)}곳" for k, v in ty_counts) + "입니다."),
+        ("운영시간과 휴관일은 정확한가요?",
+         "표준데이터에 등록된 평일·토요일·공휴일 운영시간과 휴관일을 그대로 보여 줍니다. "
+         "00:00~00:00으로 등록된 요일은 '휴관으로 등록'으로 표시했습니다. 임시 휴관은 도서관 누리집이나 전화로 확인하세요."),
+        ("도서관마다 기준일이 다른가요?",
+         "네. 도서관별 데이터 기준일자를 카드에 표시했습니다. 기준일이 오래된 도서관은 운영시간·좌석·장서 수가 실제와 다를 수 있습니다."),
+        ("열람좌석과 대출 권수는 어떻게 보나요?",
+         "카드의 '좌석·장서' 줄에서 열람좌석수, 자료수(도서), 대출 가능 권수·일수를 확인할 수 있습니다. 값이 비어 있으면 표준데이터에 등록되지 않은 것입니다."),
+    ]
+    body = f"""<main id="main">
+  {crumb_html([("홈", "../../"), (c["short"], "../"), ("도서관", None)])}
+  <section class="wrap hero hero--sub">
+    <p class="kick">{esc(c["name"])} · 도서관</p>
+    <h1 class="h1">{esc(c["short"])} 도서관 <em>{comma(n)}곳</em></h1>
+    <p class="lede">전국도서관표준데이터({esc(basis or "기준일 미상")} 기준)에 등록된 {esc(c["name"])} 도서관
+      <strong>{comma(n)}곳</strong>의 운영시간·휴관일·열람좌석·도서 수를 정리했습니다.</p>
+    <ul class="hero__meta">
+      <li><b class="mono">{comma(n)}</b><span>도서관</span></li>
+      <li><b class="mono">{comma(pub)}</b><span>공공도서관</span></li>
+      <li><b class="mono">{comma(small)}</b><span>작은도서관</span></li>
+      <li><b class="mono">{esc(kr_date(basis or "-"))}</b><span>데이터 기준일</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap sec pd-scope" data-pd-scope aria-label="도서관 목록">
+    {small_note}
+    {tools}
+    {pd_map_html(key, slug, "../../", c["center"], c["zoom"], c["name"] + " 도서관 지도").replace('data-kind="library"', 'data-kind="library" data-path="items"')}
+    <ul class="pd-list">{''.join(cards)}</ul>
+    <div class="more-wrap"><button class="btn btn--ghost" type="button" data-pd-more hidden>더 보기</button></div>
+    {pd_src("library", basis=basis)}
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">{esc(c["short"])}의 다른 생활 정보</h2></div>
+    {pd_other_city_links(slug, "library", "../../", c)}
+  </section>
+
+  <section class="wrap sec" id="faq">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(faqs)}
+    {report_link(c["name"] + " 도서관")}
+  </section>
+</main>"""
+    ld_items = [(f'{x["n"]} ({x["ty"]})', f'{SITE}/{slug}/library/#lib-{i + 1}') for i, x in enumerate(items[:20])]
+    return _pd_finish_city(
+        out, key, slug,
+        f"{c['short']} 도서관 {n}곳 — 운영시간·휴관일·좌석", f"{c['short']} 도서관 {n}곳 — 운영시간·휴관일",
+        f"{c['name']} 도서관 {n}곳(공공 {pub}곳·작은 {small}곳)의 운영시간, 휴관일, 열람좌석, 도서 수를 지도와 함께 찾아보세요. "
+        f"전국도서관표준데이터({basis or '기준일 미상'} 기준).",
+        body, ld_items, faqs)
+
+
+def _pd_dong_of(addr):
+    for part in (addr or "").replace("(", " ").replace(")", " ").split():
+        if re.fullmatch(r"[가-힣0-9]{1,6}(?:동|읍|면)", part):
+            return part
+    return "기타"
+
+
+def _pd_waste_discharge_rows(raw):
+    rows = []
+    if len(raw) <= 20:
+        for x in raw:
+            region = esc(x["g"])
+            if x["t"] and x["t"] != x["g"]:
+                region += f' <span class="muted">— {esc(x["t"])}</span>'
+            rows.append(dict(x, region_html=region))
+    else:
+        groups = collections.OrderedDict()
+        for x in raw:
+            k = (x["pt"], x["ld"], x["fd"], x["rd"], x["lt"], x["ft"], x["rt"], x["no"],
+                 x["dept"], x["tel"], x["basis"])
+            groups.setdefault(k, [])
+            nm = x["t"] or x["g"]
+            if nm and nm not in groups[k]:
+                groups[k].append(nm)
+        for k, names in groups.items():
+            pt, ld, fd, rd, lt, ft, rt, no, dept, tel, basis = k
+            rows.append({
+                "pt": pt, "ld": ld, "fd": fd, "rd": rd, "lt": lt, "ft": ft, "rt": rt, "no": no,
+                "dept": dept, "tel": tel, "basis": basis,
+                "region_html": esc(", ".join(names)) + f' <span class="muted">({len(names)}곳)</span>',
+                "_search": " ".join(names),
+            })
+    return rows
+
+
+def _city_waste(out, slug):
+    key = "waste"
+    c = CFG.CITY_BY_SLUG[slug]
+    d = PUBLIC_DATA[key][slug]
+    dis_raw = d["discharge"]["items"]
+    dis_rows = _pd_waste_discharge_rows(dis_raw)
+    dis_basis = d["discharge"]["basis"]
+    dis_dates = d["discharge"]["dates"]
+    bulky = d["bulky"]["items"]
+    bulky_basis = d["bulky"]["basis"]
+    bins = d["bins"]["items"]
+    bins_basis = d["bins"]["basis"]
+    link_label, link_url = (c["links"][0] if c.get("links") else ("시청 누리집", "https://www.gg.go.kr/"))
+    dis_old = dis_basis and dis_basis < "2025-01-01"
+
+    # ── 1. 배출요일 표
+    dtrs = []
+    for i, x in enumerate(dis_rows):
+        old = x["basis"] < "2025-01-01"
+        old_b = ' <span class="badge pd-badge pd-old">기준일 오래됨</span>' if old else ""
+        ld_cell = (esc(x["ld"] or "—") + (f'<br><span class="mono">{esc(x["lt"])}</span>' if x["lt"] else ""))
+        fd_cell = (esc(x["fd"] or "—") + (f'<br><span class="mono">{esc(x["ft"])}</span>' if x["ft"] else ""))
+        rd_cell = (esc(x["rd"] or "—") + (f'<br><span class="mono">{esc(x["rt"])}</span>' if x["rt"] else ""))
+        ser = " ".join(str(v) for v in (x.get("_search", ""), x["g"] if "g" in x else "", x["pt"], x["ld"], x["fd"], x["rd"], x["no"], x["dept"]))
+        dtrs.append(f"""<tr data-pd-row data-g="{esc(x["ld"])}" data-t="{esc(ser)}">
+  <th scope="row">{x["region_html"]}<br><span class="muted">{esc(x["pt"] or "")}</span></th>
+  <td>{ld_cell}</td><td>{fd_cell}</td><td>{rd_cell}</td>
+  <td>{esc(x["no"] or "—")}</td>
+  <td>{esc(x["dept"] or "")}{('<br><span class="mono">' + esc(x["tel"]) + '</span>') if x["tel"] else ""}</td>
+  <td class="mono">{esc(x["basis"] or "-")}{old_b}</td>
+</tr>""")
+    dis_table = f"""<div class="pd-tscope" data-pd-tscope>
+      <div class="pd-tools pd-tools--table">
+        <input class="pd-search" type="search" data-pd-tq placeholder="{esc(c['short'])} 배출 구역·도로 이름으로 찾기" autocomplete="off" aria-label="배출 구역 검색">
+        <span class="muted pd-count" data-pd-tcount></span>
+      </div>
+      <div class="table-wrap"><table class="pd-table pd-table--waste">
+        <thead><tr><th scope="col">구역·대상 지역</th><th scope="col">생활쓰레기</th><th scope="col">음식물</th><th scope="col">재활용</th><th scope="col">미수거일</th><th scope="col">문의</th><th scope="col">기준일</th></tr></thead>
+        <tbody>{''.join(dtrs)}</tbody>
+      </table></div>
+      <div class="more-wrap"><button class="btn btn--ghost" type="button" data-pd-tmore hidden>더 보기</button></div>
+    </div>"""
+    if dis_basis and len(dis_dates) > 1:
+        dates_txt = ", ".join(f"{k} {v}건" for k, v in sorted(dis_dates.items(), reverse=True))
+        dis_note = f'<p class="source-note">구역마다 데이터 기준일이 다릅니다: {esc(dates_txt)}.</p>'
+    else:
+        dis_note = ""
+
+    # ── 2. 대형폐기물
+    if bulky:
+        cats = collections.Counter(x["c"] for x in bulky).most_common()
+        tchips = "".join(
+            f'<button type="button" class="chip pd-chip{" is-on" if i == 0 else ""}" data-pd-tf="{esc(v)}">{esc(lbl)} <b>{comma(cnt)}</b></button>'
+            for i, (v, lbl, cnt) in enumerate([("", "전체", len(bulky))] + [(k, k, v) for k, v in cats]))
+        btrs = []
+        for i, x in enumerate(bulky):
+            fee_txt = "무료" if x["fee"] == 0 else pd_won(x["fee"])
+            ser = f'{x["n"]} {x["c"]} {x["s"]} {fee_txt}'
+            btrs.append(f"""<tr data-pd-row data-g="{esc(x["c"])}" data-t="{esc(ser)}">
+  <th scope="row">{esc(x["n"])}</th><td>{esc(x["c"])}</td><td>{esc(x["s"] or "—")}</td>
+  <td class="num mono">{esc(fee_txt)}</td></tr>""")
+        bulky_html = f"""<div class="pd-tscope" data-pd-tscope>
+      <div class="chips pd-chips" role="group" aria-label="대형폐기물 구분">{tchips}</div>
+      <div class="pd-tools pd-tools--table">
+        <input class="pd-search" type="search" data-pd-tq placeholder="품명으로 찾기 (예: 장롱, 냉장고, 매트리스)" autocomplete="off" aria-label="대형폐기물 품명 검색">
+        <span class="muted pd-count" data-pd-tcount></span>
+      </div>
+      <div class="table-wrap"><table class="pd-table">
+        <thead><tr><th scope="col">품명</th><th scope="col">구분</th><th scope="col">규격</th><th scope="col">수수료</th></tr></thead>
+        <tbody>{''.join(btrs)}</tbody>
+      </table></div>
+      <div class="more-wrap"><button class="btn btn--ghost" type="button" data-pd-tmore hidden>더 보기</button></div>
+    </div>"""
+        bulky_src = pd_src("bulky", basis=bulky_basis)
+    else:
+        bulky_html = f"""<div class="pd-empty">
+      <h3>표준데이터에 대형폐기물 수수료가 등록되어 있지 않습니다</h3>
+      <p class="body-p">{esc(c["name"])}는 전국대형폐기물수거수수료정보표준데이터(15114146)에 등록된 자료가 없습니다(2026-12-24 확인).
+        실제 신고·배출 전에 시청 누리집의 대형폐기물 수수료 안내에서 품목별 금액을 확인하세요.</p>
+      <p class="pd-empty__links"><a class="btn btn--ghost" href="{esc(link_url)}" rel="noopener" target="_blank">{esc(c["short"])}청 공식 안내 <span aria-hidden="true">↗</span></a></p>
+    </div>"""
+        bulky_src = pd_src("bulky", basis="자료 없음(공백 안내)", extra="15114146에 해당 시·군 미등록")
+
+    # ── 3. 의류수거함
+    if bins:
+        bins_map = pd_map_html(key, slug, "../../", c["center"], c["zoom"], c["name"] + " 의류수거함 지도").replace(
+            'data-kind="waste"', 'data-kind="bins" data-path="bins.items"')
+        if len(bins) <= 250:
+            bcards = []
+            for i, x in enumerate(bins):
+                t = f'{x["n"]} {x["a"]} {x["lot"]} {x["dtl"]} {x["org"]}'
+                dtl = f' <span class="muted">({esc(x["dtl"])})</span>' if x["dtl"] else ""
+                meta = esc(x["org"] or "") + ((' · 기준일 ' + esc(x["basis"])) if x["basis"] else "")
+                bcards.append(f"""<li class="pd-card pd-card--sm" id="bin-{i + 1}" data-pd-item data-t="{esc(t)}" data-la="{x["la"] or ""}" data-ln="{x["ln"] or ""}">
+  <div class="pd-card__head"><h3>{esc(x["n"] or "의류수거함")}</h3></div>
+  <p class="pd-addr">{esc(x["a"])}{dtl}</p>
+  <p class="pd-meta muted">{meta}</p>
+</li>""")
+            bins_extra = f'<ul class="pd-list pd-list--compact">{"" .join(bcards)}</ul>'
+        else:
+            dongs = collections.Counter(_pd_dong_of(x["lot"] or x["a"]) for x in bins).most_common()
+            drows = "".join(f'<tr><th scope="row">{esc(k)}</th><td class="num mono">{comma(v)}</td></tr>' for k, v in dongs)
+            bins_extra = (f'<div class="table-wrap"><table class="cat-table pd-table pd-table--num pd-table--narrow">'
+                          f'<thead><tr><th scope="col">동·읍·면 (주소 기준)</th><th scope="col">의류수거함</th></tr></thead>'
+                          f'<tbody>{drows}</tbody></table></div>'
+                          f'<p class="source-note">{esc(c["short"])} 의류수거함은 {comma(len(bins))}곳으로 많아 개별 목록 대신 동별 개수와 지도만 표시합니다. 지도를 확대해 위치를 확인하세요.</p>')
+        bins_html = f"""{bins_map}{bins_extra}"""
+        bins_src = pd_src("bins", basis=bins_basis)
+    else:
+        bins_html = f"""<div class="pd-empty">
+      <h3>표준데이터에 의류수거함 자료가 등록되어 있지 않습니다</h3>
+      <p class="body-p">전국의류수거함표준데이터(15139214)에는 {esc(c["name"])} 자료가 없습니다(2026-12-24 확인).
+        경기도에서는 수원·평택·안양·가평·구리·용인·과천 7개 시·군만 등록되어 있습니다.
+        동네 의류수거함 위치는 시청 분리배출 안내나 동 행정복지센터에서 확인하세요.</p>
+      <p class="pd-empty__links"><a class="btn btn--ghost" href="{esc(link_url)}" rel="noopener" target="_blank">{esc(c["short"])}청 공식 안내 <span aria-hidden="true">↗</span></a></p>
+    </div>"""
+        bins_src = pd_src("bins", basis="자료 없음(공백 안내)", extra="15139214에 해당 시·군 미등록")
+
+    faqs = _city_waste_faqs(c, dis_raw, dis_rows, dis_basis, bulky, bins, link_url, bulky_basis, bins_basis)
+    body = f"""<main id="main">
+  {crumb_html([("홈", "../../"), (c["short"], "../"), ("생활쓰레기·대형폐기물", None)])}
+  <section class="wrap hero hero--sub">
+    <p class="kick">{esc(c["name"])} · 생활쓰레기 · 대형폐기물 · 의류수거함</p>
+    <h1 class="h1">{esc(c["short"])} 생활쓰레기<br><em>· 대형폐기물 · 의류수거함</em></h1>
+    <p class="lede">{esc(c["name"])}의 생활쓰레기 배출요일({esc(kr_date(dis_basis or "-"))} 기준),
+      대형폐기물 수수료({'%s개 항목' % comma(len(bulky)) if bulky else '자료 없음'}), 의류수거함({'%s곳' % comma(len(bins)) if bins else '자료 없음'})을 한 페이지에 정리했습니다.</p>
+    <ul class="hero__meta">
+      <li><b class="mono">{comma(len(dis_rows))}</b><span>배출요일 구역·묶음</span></li>
+      <li><b class="mono">{comma(len(bulky)) if bulky else "—"}</b><span>대형폐기물 항목</span></li>
+      <li><b class="mono">{comma(len(bins)) if bins else "—"}</b><span>의류수거함</span></li>
+      <li><b class="mono">{esc(kr_date(dis_basis or "-"))}</b><span>배출요일 기준일</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" id="discharge">
+    <div class="sec__head"><h2 class="h2">{esc(c["short"])} 생활쓰레기 배출요일</h2><p>구역·도로별 배출요일과 시간, 미수거일입니다. 검색창에 동네나 도로 이름을 넣어 찾아보세요.</p></div>
+    {('<div class="pd-note pd-note--warn"><b>기준일이 오래된 자료입니다.</b> 이 도시 배출요일 자료의 기준일은 ' + esc(dis_basis) + '입니다. 그 뒤 배출요일·시간이 바뀌었을 수 있으니 시청 최신 안내를 함께 확인하세요.</div>') if dis_old else ''}
+    {dis_table}
+    {dis_note}
+    {pd_src("waste_discharge", basis=dis_basis)}
+  </section>
+
+  <section class="wrap sec" id="bulky">
+    <div class="sec__head"><h2 class="h2">{esc(c["short"])} 대형폐기물 수수료</h2><p>{'품명이나 규격으로 찾아 수수료를 확인하세요.' if bulky else '표준데이터에 등록된 자료가 없어 시청 안내로 연결합니다.'}</p></div>
+    {bulky_html}
+    {bulky_src}
+  </section>
+
+  <section class="wrap sec" id="bins">
+    <div class="sec__head"><h2 class="h2">{esc(c["short"])} 의류수거함</h2><p>{'지도와 목록에서 동네 의류수거함을 찾아보세요.' if bins else '전국의류수거함표준데이터에 이 도시 자료가 등록되어 있지 않습니다.'}</p></div>
+    {bins_html}
+    {bins_src}
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">{esc(c["short"])}의 다른 생활 정보</h2></div>
+    {pd_other_city_links(slug, "waste", "../../", c)}
+  </section>
+
+  <section class="wrap sec" id="faq">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(faqs)}
+    {report_link(c["name"] + " 생활쓰레기·대형폐기물")}
+  </section>
+</main>"""
+    ld_items = [(f'{c["short"]} 생활쓰레기 배출요일', f'{SITE}/{slug}/waste/#discharge'),
+                (f'{c["short"]} 대형폐기물 수수료', f'{SITE}/{slug}/waste/#bulky'),
+                (f'{c["short"]} 의류수거함', f'{SITE}/{slug}/waste/#bins')]
+    return _pd_finish_city(
+        out, key, slug,
+        f"{c['short']} 쓰레기 배출요일·대형폐기물 수수료·의류수거함", f"{c['short']} 쓰레기 배출요일·대형폐기물",
+        f"{c['name']} 생활쓰레기 배출요일({dis_basis or '기준일 미상'} 기준), 대형폐기물 수수료 {len(bulky) if bulky else 0}개 항목, "
+        f"의류수거함 {len(bins) if bins else 0}곳을 한 페이지에 정리했습니다. 행안부·환경부 공공데이터 기준일을 함께 표시합니다.",
+        body, ld_items, faqs)
+
+
+def _city_waste_faqs(c, dis_raw, dis_rows, dis_basis, bulky, bins, link_url, bulky_basis="", bins_basis=""):
+    lds = collections.Counter(x["ld"] for x in dis_raw).most_common()
+    if len(lds) == 1:
+        x0 = dis_raw[0]
+        faq1 = (f"{c['short']} 생활쓰레기는 언제 버리나요?",
+                f"생활쓰레기배출정보({dis_basis} 기준)에 따르면 {c['name']}는 {x0['ld']}요일 "
+                f"{x0['lt']} 시간대에 '{x0['pt']}' 방식으로 배출하고, 미수거일은 '{x0['no'] or '없음'}'입니다. "
+                f"음식물쓰레기 {x0['fd']} {x0['ft']} · 재활용 {x0['rd']} {x0['rt']}입니다.")
+    else:
+        top = lds[0][0] if lds else ""
+        faq1 = (f"{c['short']} 생활쓰레기는 언제 버리나요?",
+                f"{c['name']}는 구역·도로마다 배출요일이 달라 위 표를 보고 찾아야 합니다({len(dis_raw)}건, 기준일 {dis_basis}). "
+                f"가장 많은 배출요일은 '{top}'이며, 검색창에 동네나 도로 이름을 넣으면 해당 구역만 볼 수 있습니다.")
+    if bulky:
+        cats = collections.Counter(x["c"] for x in bulky).most_common()
+        faq2 = (f"{c['short']} 대형폐기물 수수료는 얼마인가요?",
+                f"전국대형폐기물수거수수료정보표준데이터({bulky_basis or '기준일 미상'} 기준)에 {c['name']} 대형폐기물 항목은 "
+                f"{comma(len(bulky))}개가 등록되어 있습니다. " + ", ".join(f"{k} {v}항목" for k, v in cats) + "입니다. "
+                "위 표 검색창에서 품명을 찾아 규격별 수수료를 확인하세요.")
+    else:
+        faq2 = (f"{c['short']} 대형폐기물 수수료는 얼마인가요?",
+                f"전국대형폐기물수거수수료정보표준데이터(15114146)에는 {c['name']} 자료가 등록되어 있지 않습니다. "
+                "이 페이지는 수수료를 추정하지 않고, 시청 공식 안내로 연결합니다. 신고·배출 전에 시청 누리집에서 품목별 수수료를 확인하세요.")
+    if bins:
+        faq3 = (f"{c['short']} 의류수거함은 어디 있나요?",
+                f"전국의류수거함표준데이터({bins_basis or '기준일 미상'} 기준)에 {c['name']} 의류수거함은 {comma(len(bins))}곳이 등록되어 있습니다. "
+                "위 지도와 목록에서 위치를 확인하세요. 수거함 위치는 수시로 바뀔 수 있습니다.")
+    else:
+        faq3 = (f"{c['short']} 의류수거함은 어디 있나요?",
+                f"전국의류수거함표준데이터(15139214)에는 {c['name']} 자료가 등록되어 있지 않습니다. "
+                "이 페이지는 빈 목록을 채우지 않고 시청 분리배출 안내로 연결합니다.")
+    old_any = any(x["basis"] < "2025-01-01" for x in dis_rows) or (bulky_basis and bulky_basis < "2025-01-01")
+    faq4 = ("기준일이 오래된 자료도 있나요?",
+            "네. 지자체가 등록한 기준일이 빠져 있거나 수년 전인 자료가 있습니다. 기준일이 2025년 이전인 행에는 '기준일 오래됨' 표시를 붙였으니 "
+            "실제 배출 전에 시청 최신 안내를 확인하세요." if old_any else
+            "이 도시 자료는 모두 2025년 이후 기준입니다. 다만 공공데이터 갱신에는 시간이 걸리므로 배출 전에 시청 안내를 한 번 더 확인하세요.")
+    return [faq1, faq2, faq3, faq4]
+
+
+def _pd_date_range(s, e):
+    if not s:
+        return "일정 미상"
+    if not e or e == s:
+        return f"{kr_date(s)}"
+    if s[:4] == e[:4]:
+        return f"{kr_date(s)} ~ {md(e)}"
+    return f"{kr_date(s)} ~ {kr_date(e)}"
+
+
+def _city_festivals(out, slug):
+    key = "festivals"
+    c = CFG.CITY_BY_SLUG[slug]
+    d = PUBLIC_DATA[key][slug]
+    items = d["items"]
+    n = len(items)
+    today = CFG.BUILD_DATE
+    upcoming = sorted([x for x in items if (x["end"] or x["start"]) >= today], key=lambda x: (x["start"], x["end"], x["n"]))
+    rest = [x for x in items if x not in upcoming]
+    rest.sort(key=lambda x: (x["start"], x["end"], x["n"]), reverse=True)
+    years = collections.Counter((x["start"] or "")[:4] for x in items)
+    y26 = years.get("2026", 0)
+    latest = max((x["start"] for x in items), default="")
+
+    def card(x, idx):
+        home = (f'<a class="pd-ext" href="{esc(x["home"])}" rel="noopener" target="_blank">축제 홈페이지 '
+                f'<span aria-hidden="true">↗</span></a>' if x["home"] else "")
+        tel = (f'<a class="mono" href="tel:{re.sub(r"[^0-9]", "", x["tel"])}">{esc(x["tel"])}</a>' if x["tel"] else "—")
+        content = f'<p class="pd-fest-content">{esc(x["c"])}</p>' if x["c"] else ""
+        host = x["host"] or "—"
+        place = x["place"] or "—"
+        return f"""<li class="pd-card" id="fest-{idx}" data-pd-item>
+  <div class="pd-card__head"><h3>{esc(x["n"])}</h3><div class="pd-badges"><span class="badge pd-badge">{esc((x["start"] or "")[:4] or "연도 미상")}</span></div></div>
+  <p class="pd-meta"><b class="mono">{esc(_pd_date_range(x["start"], x["end"]))}</b> · {esc(place)}</p>
+  {content}
+  <dl class="pd-dl">
+    <div><dt>주관·주최</dt><dd>{esc(host)}</dd></div>
+    <div><dt>문의</dt><dd>{tel}</dd></div>
+    <div><dt>주소</dt><dd>{esc(x["a"] or "—")}</dd></div>
+  </dl>
+  <p class="pd-card__foot">{home}{_pd_map_links(c["name"], x["n"])}<span class="muted pd-basis">기준일 {esc(x["basis"] or "-")}</span></p>
+</li>"""
+
+    idx = 0
+    upcoming_cards = []
+    for x in upcoming:
+        idx += 1
+        upcoming_cards.append(card(x, idx))
+    past_blocks = []
+    by_year = collections.OrderedDict()
+    for x in rest:
+        y = (x["start"] or "")[:4] or "연도 미상"
+        by_year.setdefault(y, []).append(x)
+    for y in sorted(by_year, reverse=True):
+        ys = by_year[y]
+        cards = []
+        for x in ys:
+            idx += 1
+            cards.append(card(x, idx))
+        past_blocks.append(f"""<div class="pd-year-block">
+      <h3 class="pd-year-title">{esc(y)}년 <span class="mono muted">{len(ys)}건</span>{' <span class="badge pd-badge pd-old">지난 축제</span>' if y <= "2025" else ''}</h3>
+      <ul class="pd-list">{''.join(cards)}</ul>
+    </div>""")
+    up_section = ""
+    if upcoming_cards:
+        up_section = f"""
+  <section class="wrap sec" id="upcoming">
+    <div class="sec__head"><h2 class="h2">예정·진행 중인 축제</h2><p>{esc(kr_date(today))} 기준으로 아직 끝나지 않은 축제입니다.</p></div>
+    <ul class="pd-list">{''.join(upcoming_cards)}</ul>
+  </section>"""
+    else:
+        up_section = f"""
+  <section class="wrap sec" id="upcoming">
+    <div class="pd-note"><b>{esc(kr_date(today))} 기준으로 예정된 축제가 없습니다.</b> 아래 목록은 지난 축제(연례 참고)입니다.
+      해마다 비슷한 시기에 열리는 축제를 찾을 때 참고하고, 다음 해 일정은 시·군 공식 공지에서 확인하세요.</div>
+  </section>"""
+    links = []
+    if c.get("culture_links"):
+        links += [(lbl, url) for lbl, url in c["culture_links"]]
+    links.append((f'{c["short"]}청 공식 안내', c["links"][0][1] if c.get("links") else "https://www.gg.go.kr/"))
+    link_html = "".join(
+        f'<li><a href="{esc(u)}" rel="noopener" target="_blank">{esc(lbl)} <span aria-hidden="true">↗</span></a></li>'
+        for lbl, u in links)
+
+    faqs = [
+        (f"{c['short']}에는 축제가 몇 개 있나요?",
+         f"전국문화축제표준데이터({d['basis'] or '기준일 미상'} 기준)에 {c['name']} 축제·행사는 {comma(n)}건이 등록되어 있습니다. "
+         f"이 중 2026년 축제가 {comma(y26)}건이며, 가장 최근 축제는 {kr_date(latest or '-')}에 시작했습니다."),
+        ("지금 열리는 축제는 어디서 보나요?",
+         f"{kr_date(today)} 기준으로 아직 끝나지 않은 축제는 페이지 위 '예정·진행 중인 축제'에 따로 모았습니다. "
+         "기간과 장소는 표준데이터 기준이므로 실제 개최 여부는 축제 홈페이지나 주최 기관 공지에서 확인하세요."),
+        ("지난 축제가 왜 목록에 있나요?",
+         "전국문화축제표준데이터에는 이전 연도 축제가 포함되어 있어, 해마다 비슷한 시기에 열리는 연례 축제를 참고할 수 있도록 연도별로 구분해 남겨 두었습니다."),
+        ("다음 해 축제 일정은 어디서 확인하나요?",
+         "표준데이터는 지자체가 등록한 시점의 축제만 담고 있어 다음 해 일정은 아직 등록되지 않은 경우가 많습니다. "
+         "아래 공식 안내에서 다음 해 축제 공지를 확인하세요."),
+    ]
+    body = f"""<main id="main">
+  {crumb_html([("홈", "../../"), (c["short"], "../"), ("지역 축제", None)])}
+  <section class="wrap hero hero--sub">
+    <p class="kick">{esc(c["name"])} · 지역 축제 · 연례 달력</p>
+    <h1 class="h1">{esc(c["short"])} 지역 축제 <em>{comma(n)}건</em></h1>
+    <p class="lede">전국문화축제표준데이터({esc(d["basis"] or "기준일 미상")} 기준)에 등록된 {esc(c["name"])} 축제·행사
+      <strong>{comma(n)}건</strong>입니다. {esc(kr_date(today))} 기준 예정 축제와 지난 축제(연례 참고)를 구분했습니다.</p>
+    <ul class="hero__meta">
+      <li><b class="mono">{comma(n)}</b><span>축제·행사 (지난 축제 포함)</span></li>
+      <li><b class="mono">{comma(y26)}</b><span>2026년 축제</span></li>
+      <li><b class="mono">{esc(kr_date(latest or "-"))}</b><span>가장 최근 시작일</span></li>
+      <li><b class="mono">{esc(kr_date(d["basis"] or "-"))}</b><span>데이터 기준일</span></li>
+    </ul>
+  </section>
+{up_section}
+
+  <section class="wrap sec" id="past">
+    <div class="sec__head"><h2 class="h2">{esc(c["short"])} 지난 축제 <span class="muted mono">연례 참고</span></h2><p>연도별로 모은 지난 축제입니다. 해마다 반복되는 축제의 시기와 장소를 참고하세요.</p></div>
+    {''.join(past_blocks) if past_blocks else '<p class="body-p">등록된 지난 축제가 없습니다.</p>'}
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">다음 해 일정·공식 안내</h2></div>
+    <ul class="linklist">{link_html}</ul>
+    {pd_src("festivals", basis=d["basis"])}
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">{esc(c["short"])}의 다른 생활 정보</h2></div>
+    {pd_other_city_links(slug, "festivals", "../../", c)}
+  </section>
+
+  <section class="wrap sec" id="faq">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(faqs)}
+    {report_link(c["name"] + " 지역 축제")}
+  </section>
+</main>"""
+    ld_items = [(x["n"], f'{SITE}/{slug}/festivals/#fest-{i + 1}')
+                for i, x in enumerate((upcoming + rest)[:20])]
+    return _pd_finish_city(
+        out, key, slug,
+        f"{c['short']} 축제·행사 {n}건 — 연례 축제 달력", f"{c['short']} 축제 — 연례 축제 달력",
+        f"{c['name']} 지역 축제·행사 {n}건(2026년 {y26}건)을 예정 축제와 지난 축제로 구분해 정리했습니다. "
+        f"전국문화축제표준데이터({d['basis'] or '기준일 미상'} 기준)의 일정·장소·주최·문의처를 함께 봅니다.",
+        body, ld_items, faqs, scripts=False)
+
+
+def build_public_cities(out):
+    ents = []
+    fn = {
+        "goodprice": _city_goodprice,
+        "parking": _city_parking,
+        "night-clinic": _city_night_clinic,
+        "library": _city_library,
+        "waste": _city_waste,
+        "festivals": _city_festivals,
+    }
+    for cfg in CFG.CITIES:
+        slug = cfg["slug"]
+        for p in PUBLIC:
+            ents.append(fn[p["key"]](out, slug))
+    return ents
+
+
 # ────────────────────────────────────────────────────────────── SEO 파일
 
 
@@ -2493,6 +4215,13 @@ def build_llms(out, city_pack, cat_pages_by_city, events_pages, news=None):
     lines.append(f"- [퀵툴즈 로컬 새 소식]({SITE}/news/): 구리·남양주·하남의 지역화폐·교통·행정 최신 소식 {len(news_items)}건({news_date} 기준), 소식마다 개별 상세 페이지와 출처 링크·확인일")
     lines.append(f"- [지역화폐 인센티브 절약 계산기]({SITE}/calculator/): 경기 31개 시·군의 2026년 12월 기준 인센티브율·월 한도로 월·연 절약액과 체감 할인율 계산")
     lines.append(f"- [개인정보 처리방침]({SITE}/privacy/): 단골 즐겨찾기는 브라우저에만 저장, 위치는 거리 계산에만 쓰고 서버로 보내지 않음, 공공데이터 출처·오류 제보 이메일 안내")
+    _ps = PUBLIC_SUMMARY
+    lines.append(f"- [착한가격업소]({SITE}/good-price/): 경기 31개 시·군 착한가격업소 {comma(_ps['goodprice']['total'])}곳 — 대표 메뉴·가격, 지역화폐 사용 가능 표시, 지도 (행정안전부 3045247 · {_ps['goodprice']['basis']} 기준)")
+    lines.append(f"- [공영주차장·전기차 충전소]({SITE}/parking/): 경기 31개 시·군 공영주차장 {comma(_ps['parking']['total'])}곳(무료 {comma(_ps['parking']['free'])}곳)과 한전·환경공단 EV 충전소 (전국주차장정보표준데이터 15012896 · 15039545 · 15119741)")
+    lines.append(f"- [달빛어린이병원]({SITE}/night-clinic/): 국립중앙의료원 경기도 목록 {comma(_ps['night-clinic']['total'])}곳({_ps['night-clinic']['own_cities']}개 시·군)과 병원이 없는 시·군의 가까운 인접 시 병원 안내 (2026-12-24 확인)")
+    lines.append(f"- [도서관]({SITE}/library/): 경기 31개 시·군 도서관 {comma(_ps['library']['total'])}곳(공공 {comma(_ps['library']['public'])}곳·작은 {comma(_ps['library']['small'])}곳) 운영시간·휴관일·좌석·장서 (전국도서관표준데이터 15013109)")
+    lines.append(f"- [생활쓰레기·대형폐기물·의류수거함]({SITE}/waste/): 31개 시·군 생활쓰레기 배출요일 {comma(_ps['waste']['total_discharge'])}건, 대형폐기물 수수료 {comma(_ps['waste']['total_bulky'])}항목({_ps['waste']['bulky_cities']}개 시·군), 의류수거함 {comma(_ps['waste']['total_bins'])}곳({_ps['waste']['bins_cities']}개 시·군)")
+    lines.append(f"- [지역 축제]({SITE}/festivals/): 경기 31개 시·군 축제·행사 {comma(_ps['festivals']['total'])}건 — 2026년 월별 달력, 지난 축제는 연례 참고로 구분 (전국문화축제표준데이터 15013104)")
     lines.append(f"- [전체 요약 (llms-full.txt)]({SITE}/llms-full.txt): 31개 시·군 인센티브 요약·최신 소식 요약·주요 허브 링크를 한 문서에 모은 전체 버전")
     lines.append(f"- [경기지역화폐 인센티브 현황]({CFG.GMONE_INCENTIVE}): 경기도시장상권진흥원 운영 경기지역화폐 포털의 2026년 12월 시·군별 인센티브율·지급 한도")
     lines.append(f"- [경기데이터드림 지역화폐 가맹점 현황]({esc(CFG.DATA_SOURCE['page_url'])}): 데이터 출처, 데이터 기준일 {date_txt}, {esc(CFG.DATA_SOURCE['license'])}")
@@ -2528,6 +4257,22 @@ def build_llms(out, city_pack, cat_pages_by_city, events_pages, news=None):
         if cfg.get("links"):
             lk_label, lk_url = cfg["links"][0]
             lines.append(f"- [{lk_label}]({lk_url}): {cfg['name']} 공식 안내")
+        _c = PUBLIC_SUMMARY
+        lines.append(f"- [{cfg['short']} 착한가격업소]({SITE}/{slug}/good-price/): {comma(_c['goodprice']['cities'][slug]['total'])}곳 — 대표 메뉴·가격, 지역화폐 가능 표시 {comma(_c['goodprice']['cities'][slug]['lc_matched'])}곳")
+        _pk = _c['parking']['cities'][slug]
+        lines.append(f"- [{cfg['short']} 공영주차장·EV]({SITE}/{slug}/parking/): 공영주차장 {comma(_pk['total'])}곳(무료 {comma(_pk['free'])}곳) · 한전 EV {comma(_pk['ev_kepco'])}곳 · 환경공단 충전기 {comma(_pk['ev_env_chargers'])}기")
+        _nc = _c['night-clinic']['cities'][slug]
+        if _nc['own']:
+            lines.append(f"- [{cfg['short']} 달빛어린이병원]({SITE}/{slug}/night-clinic/): {_nc['own']}곳")
+        else:
+            _nn = ", ".join(f"{n}({ct} 약 {km}km)" for n, ct, km in _nc.get('near', [])[:2])
+            lines.append(f"- [{cfg['short']} 달빛어린이병원 안내]({SITE}/{slug}/night-clinic/): 자체 병원 없음 — 가까운 곳 {_nn}")
+        _lb = _c['library']['cities'][slug]
+        lines.append(f"- [{cfg['short']} 도서관]({SITE}/{slug}/library/): {comma(_lb['total'])}곳(공공 {comma(_lb['public'])}곳·작은 {comma(_lb['small'])}곳) — 운영시간·휴관일·좌석")
+        _ws = _c['waste']['cities'][slug]
+        lines.append(f"- [{cfg['short']} 생활쓰레기·대형폐기물]({SITE}/{slug}/waste/): 배출요일 {comma(_ws['discharge'])}건({_ws['discharge_basis'] or '기준일 미상'}) · 대형폐기물 {comma(_ws['bulky']) if _ws['bulky'] else '자료 없음'}항목 · 의류수거함 {comma(_ws['bins']) if _ws['bins'] else '자료 없음'}곳")
+        _fs = _c['festivals']['cities'][slug]
+        lines.append(f"- [{cfg['short']} 지역 축제]({SITE}/{slug}/festivals/): {comma(_fs['total'])}건(2026년 {_fs['years'].get('2026', 0)}건) — 지난 축제는 연례 참고")
         for cp in cat_pages_by_city[slug]:
             lines.append(f"- [{cp['name']}]({SITE}{cp['path']}): {comma(cp['n'])}곳 — 동네별 분포·가게 목록·이용 팁")
         lines.append("")
@@ -2578,6 +4323,49 @@ def build_llms_full(out, city_pack, news):
     L.append(f"- 공식 출처: [경기데이터드림 지역화폐 가맹점 현황]({CFG.DATA_SOURCE['page_url']}) · "
              f"[경기지역화폐 인센티브 현황]({CFG.GMONE_INCENTIVE}) · [경기지역화폐 가맹점 찾기]({CFG.GMONE_CITY_MAP})")
     L.append("")
+    _ps = PUBLIC_SUMMARY
+    _srcs = PUBLIC_SOURCES
+    L.append(f"## 생활 공공데이터 6종 (사이트 빌드 {CFG.BUILD_DATE})")
+    L.append("")
+    L.append("경기도 31개 시·군을 시·군 단위로 나눠 정리한 생활 공공데이터입니다. 시·군마다 데이터 기준일·커버리지가 다르므로 각 페이지의 기준일과 '자료 없음' 안내를 함께 읽어야 합니다.")
+    L.append("")
+    L.append(f"- [착한가격업소]({SITE}/good-price/): 경기 31개 시·군 {comma(_ps['goodprice']['total'])}곳"
+             f"(구리 {comma(_ps['goodprice']['cities']['guri']['total'])} · 남양주 {comma(_ps['goodprice']['cities']['namyangju']['total'])} · 하남 {comma(_ps['goodprice']['cities']['hanam']['total'])}) · "
+             f"대표 메뉴·가격, 지도 좌표 확인 {comma(_ps['goodprice']['with_coord'])}곳, 지역화폐 가맹점 매칭 표시 {comma(_ps['goodprice']['lc_matched'])}곳 · "
+             f"출처: {_srcs['goodprice']['provider']} 「{_srcs['goodprice']['dataset']}」({_srcs['goodprice']['url']}) · 기준일 {_ps['goodprice']['basis']} · 라이선스: {_srcs['goodprice']['license']}")
+    L.append(f"- [공영주차장·전기차 충전소]({SITE}/parking/): 공영주차장 {comma(_ps['parking']['total'])}곳"
+             f"(무료 {comma(_ps['parking']['free'])}곳, 구리 무료 0곳·유료 {_ps['parking']['cities']['guri']['paid']}곳, 남양주 {_ps['parking']['cities']['namyangju']['total']}곳, 하남 {_ps['parking']['cities']['hanam']['total']}곳), 민영 {_ps['parking']['excluded_private']}곳 제외 · "
+             f"한전 EV 충전소 {comma(sum(v['ev_kepco'] for v in _ps['parking']['cities'].values()))}곳(2025-12-31 기준) · 환경공단 충전기 {comma(sum(v['ev_env_chargers'] for v in _ps['parking']['cities'].values()))}기(2022-10-27 파일, 20만행 상한·좌표 없음)")
+    L.append(f"- [달빛어린이병원]({SITE}/night-clinic/): 국립중앙의료원 경기도 목록 {comma(_ps['night-clinic']['total'])}곳, {_ps['night-clinic']['own_cities']}개 시·군"
+             f"(남양주 2 · 하남 2 · 구리 0). 병원이 없는 10개 시·군은 시청 기준 가까운 인접 시 병원을 거리순 안내 · 확인일 {_ps['night-clinic']['checked']} · 응급 증상은 119")
+    L.append(f"- [도서관]({SITE}/library/): 31개 시·군 {comma(_ps['library']['total'])}곳(공공 {comma(_ps['library']['public'])}곳 · 작은 {comma(_ps['library']['small'])}곳) · "
+             f"출처: {_srcs['library']['provider']} 「{_srcs['library']['dataset']}」({_srcs['library']['url']}) · 시·군별 기준일 상이 · 라이선스: {_srcs['library']['license']}")
+    L.append(f"- [생활쓰레기·대형폐기물·의류수거함]({SITE}/waste/): 31개 시·군 배출요일 {comma(_ps['waste']['total_discharge'])}건"
+             f"(구리 2026-12-02 · 남양주 7권역 2026-04-07 · 하남 2025-12-19), 대형폐기물 수수료 {comma(_ps['waste']['total_bulky'])}항목({_ps['waste']['bulky_cities']}개 시·군, 구리·하남 0), "
+             f"의류수거함 {comma(_ps['waste']['total_bins'])}곳({_ps['waste']['bins_cities']}개 시·군, 구리 200곳 · 남양주·하남 0곳)")
+    L.append(f"- [지역 축제]({SITE}/festivals/): 31개 시·군 {comma(_ps['festivals']['total'])}건(구리 20 · 남양주 2 · 하남 2) · 2026년 월별 달력 · 지난 축제는 연례 참고로 구분 · "
+             f"출처: {_srcs['festivals']['provider']} 「{_srcs['festivals']['dataset']}」({_srcs['festivals']['url']}) · 라이선스: {_srcs['festivals']['license']}")
+    L.append("")
+    L.append("### 생활 공공데이터 시·군별 요약")
+    L.append("")
+    L.append("| 시·군 | 착한가격업소 | 공영주차장(무료) | 한전 EV | 달빛어린이병원 | 도서관 | 배출요일 기준일 | 대형폐기물 | 의류수거함 | 축제 |")
+    L.append("|---|---:|---:|---:|---:|---:|---|---:|---:|---:|")
+    for cfg in CFG.CITIES:
+        slug = cfg["slug"]
+        g = _ps["goodprice"]["cities"][slug]
+        pk = _ps["parking"]["cities"][slug]
+        nc = _ps["night-clinic"]["cities"][slug]
+        lb = _ps["library"]["cities"][slug]
+        ws = _ps["waste"]["cities"][slug]
+        fs = _ps["festivals"]["cities"][slug]
+        L.append(f"| {cfg['name']} | {comma(g['total'])} | {comma(pk['total'])} ({comma(pk['free'])}) | {comma(pk['ev_kepco'])} | "
+                 f"{nc['own'] if nc['own'] else '0 (' + str(nc['listed']) + '곳 안내)'} | {comma(lb['total'])} | {ws['discharge_basis'] or '-'} | "
+                 f"{comma(ws['bulky']) if ws['bulky'] else '자료 없음'} | {comma(ws['bins']) if ws['bins'] else '자료 없음'} | {comma(fs['total'])} |")
+    L.append("")
+    L.append("생활 데이터의 정직한 공백: 구리시는 표준데이터 기준 무료 공영주차장 0곳·달빛어린이병원 0곳·대형폐기물 수수료 0항목이고, "
+             "남양주시·하남시는 의류수거함 표준데이터가 0곳입니다. 해당 페이지는 빈 목록 대신 가까운 인접 시 병원이나 시청 공식 안내로 연결합니다. "
+             "기준일이 2025년 이전인 자료에는 '기준일 오래됨' 표시를 붙였습니다.")
+    L.append("")
     L.append(f"## 31개 시·군 인센티브 요약 ({CFG.INCENTIVE_CHECKED[:4]}년 {int(CFG.INCENTIVE_CHECKED[5:7])}월 기준)")
     L.append("")
     L.append(f"출처: [경기지역화폐 인센티브 현황]({CFG.GMONE_INCENTIVE}) (경기도시장상권진흥원 운영 경기지역화폐 포털) · "
@@ -2623,6 +4411,9 @@ def build_llms_full(out, city_pack, news):
                  f"[절약 계산기]({SITE}/calculator/)")
         if cfg.get("links"):
             L.append(f"- 공식 안내: [{cfg['links'][0][0]}]({cfg['links'][0][1]})")
+        L.append(f"- 생활 정보 6종: [착한가격업소]({SITE}/{slug}/good-price/) · [공영주차장·EV]({SITE}/{slug}/parking/) · "
+                 f"[달빛어린이병원]({SITE}/{slug}/night-clinic/) · [도서관]({SITE}/{slug}/library/) · "
+                 f"[생활쓰레기·대형폐기물]({SITE}/{slug}/waste/) · [지역 축제]({SITE}/{slug}/festivals/)")
         L.append("")
     L.append(f"## 최신 소식 요약 ({news_date} 기준, {len(news_items)}건)")
     L.append("")
@@ -2669,6 +4460,11 @@ def build_source_json(out, city_pack):
                 "no_coord": p["no_coord"],
             } for slug, p in city_pack.items()
         },
+        "public_data": {
+            "build_date": CFG.BUILD_DATE,
+            "summary": PUBLIC_SUMMARY,
+            "sources": PUBLIC_SOURCES,
+        },
     }
     (out / "data").mkdir(parents=True, exist_ok=True)
     (out / "data" / "source.json").write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -2689,6 +4485,7 @@ def main():
     if not csv_path.exists():
         raise SystemExit(f"CSV 파일을 찾을 수 없습니다: {csv_path}")
     news = load_news(args.news)
+    pd_load()
     news_src = Path(args.news).resolve()
     (out / "data").mkdir(parents=True, exist_ok=True)
     if news_src != (out / "data" / "news.json").resolve():
@@ -2751,6 +4548,10 @@ def main():
     # 소식 상세 페이지 (개별 OG 태그)
     for x in news["items"]:
         entries.append(build_news_detail(out, x, city_pack, news))
+
+    # 생활 공공데이터 6종 — 허브 6개 + 시·군 186개
+    entries.extend(build_public_hubs(out))
+    entries.extend(build_public_cities(out))
 
     build_404(out)
     build_sitemap(out, entries)

@@ -1347,5 +1347,2216 @@
       "other": 904,
       "no_coord": 55
     }
+  },
+  "public_data": {
+    "build_date": "2026-12-24",
+    "summary": {
+      "goodprice": {
+        "basis": "2026-09-30",
+        "cities": {
+          "guri": {
+            "total": 49,
+            "with_coord": 49,
+            "lc_matched": 36,
+            "induty": {
+              "기타비요식업": 4,
+              "기타요식업": 4,
+              "미용업": 4,
+              "베이커리": 1,
+              "세탁업": 1,
+              "이용업": 1,
+              "일식": 1,
+              "중식": 5,
+              "한식": 28
+            }
+          },
+          "namyangju": {
+            "total": 72,
+            "with_coord": 67,
+            "lc_matched": 55,
+            "induty": {
+              "기타비요식업": 1,
+              "기타요식업": 3,
+              "미용업": 11,
+              "베이커리": 1,
+              "세탁업": 3,
+              "양식": 1,
+              "중식": 4,
+              "한식": 48
+            }
+          },
+          "hanam": {
+            "total": 22,
+            "with_coord": 19,
+            "lc_matched": 14,
+            "induty": {
+              "기타비요식업": 2,
+              "기타요식업": 1,
+              "베이커리": 1,
+              "이용업": 3,
+              "중식": 1,
+              "한식": 14
+            }
+          },
+          "suwon": {
+            "total": 182,
+            "with_coord": 180,
+            "lc_matched": 140,
+            "induty": {
+              "기타비요식업": 17,
+              "기타요식업": 23,
+              "목욕업": 11,
+              "미용업": 24,
+              "베이커리": 6,
+              "세탁업": 6,
+              "양식": 4,
+              "이용업": 2,
+              "일식": 7,
+              "중식": 7,
+              "한식": 75
+            }
+          },
+          "yongin": {
+            "total": 117,
+            "with_coord": 112,
+            "lc_matched": 90,
+            "induty": {
+              "기타비요식업": 3,
+              "기타요식업": 13,
+              "미용업": 16,
+              "베이커리": 2,
+              "세탁업": 3,
+              "양식": 6,
+              "이용업": 1,
+              "일식": 1,
+              "중식": 10,
+              "한식": 62
+            }
+          },
+          "seongnam": {
+            "total": 66,
+            "with_coord": 64,
+            "lc_matched": 34,
+            "induty": {
+              "기타비요식업": 7,
+              "기타요식업": 4,
+              "목욕업": 1,
+              "미용업": 16,
+              "베이커리": 1,
+              "세탁업": 2,
+              "양식": 2,
+              "이용업": 4,
+              "일식": 3,
+              "중식": 3,
+              "한식": 23
+            }
+          },
+          "bucheon": {
+            "total": 63,
+            "with_coord": 59,
+            "lc_matched": 45,
+            "induty": {
+              "기타비요식업": 1,
+              "기타요식업": 4,
+              "미용업": 8,
+              "베이커리": 1,
+              "양식": 1,
+              "이용업": 2,
+              "일식": 3,
+              "중식": 9,
+              "한식": 34
+            }
+          },
+          "ansan": {
+            "total": 115,
+            "with_coord": 105,
+            "lc_matched": 93,
+            "induty": {
+              "기타비요식업": 12,
+              "기타요식업": 10,
+              "미용업": 12,
+              "베이커리": 3,
+              "세탁업": 1,
+              "양식": 2,
+              "이용업": 1,
+              "일식": 3,
+              "중식": 4,
+              "한식": 67
+            }
+          },
+          "hwaseong": {
+            "total": 122,
+            "with_coord": 120,
+            "lc_matched": 104,
+            "induty": {
+              "기타비요식업": 6,
+              "기타요식업": 11,
+              "미용업": 42,
+              "베이커리": 1,
+              "이용업": 14,
+              "일식": 1,
+              "중식": 12,
+              "한식": 35
+            }
+          },
+          "anyang": {
+            "total": 76,
+            "with_coord": 74,
+            "lc_matched": 53,
+            "induty": {
+              "기타비요식업": 3,
+              "기타요식업": 3,
+              "미용업": 6,
+              "베이커리": 3,
+              "세탁업": 3,
+              "이용업": 4,
+              "중식": 5,
+              "한식": 49
+            }
+          },
+          "pyeongtaek": {
+            "total": 76,
+            "with_coord": 73,
+            "lc_matched": 62,
+            "induty": {
+              "기타비요식업": 3,
+              "기타요식업": 7,
+              "미용업": 11,
+              "이용업": 3,
+              "일식": 1,
+              "중식": 4,
+              "한식": 47
+            }
+          },
+          "siheung": {
+            "total": 68,
+            "with_coord": 67,
+            "lc_matched": 43,
+            "induty": {
+              "기타비요식업": 3,
+              "기타요식업": 4,
+              "목욕업": 1,
+              "미용업": 8,
+              "베이커리": 6,
+              "양식": 2,
+              "이용업": 2,
+              "일식": 1,
+              "중식": 3,
+              "한식": 38
+            }
+          },
+          "gimpo": {
+            "total": 83,
+            "with_coord": 74,
+            "lc_matched": 62,
+            "induty": {
+              "기타비요식업": 5,
+              "기타요식업": 12,
+              "미용업": 13,
+              "베이커리": 1,
+              "세탁업": 1,
+              "이용업": 1,
+              "중식": 6,
+              "한식": 44
+            }
+          },
+          "gwangmyeong": {
+            "total": 53,
+            "with_coord": 53,
+            "lc_matched": 42,
+            "induty": {
+              "기타비요식업": 1,
+              "기타요식업": 1,
+              "미용업": 12,
+              "베이커리": 2,
+              "세탁업": 4,
+              "양식": 1,
+              "중식": 5,
+              "한식": 27
+            }
+          },
+          "gwangju": {
+            "total": 42,
+            "with_coord": 38,
+            "lc_matched": 32,
+            "induty": {
+              "기타요식업": 2,
+              "미용업": 3,
+              "베이커리": 1,
+              "중식": 5,
+              "한식": 31
+            }
+          },
+          "gunpo": {
+            "total": 39,
+            "with_coord": 38,
+            "lc_matched": 28,
+            "induty": {
+              "기타비요식업": 1,
+              "기타요식업": 2,
+              "미용업": 6,
+              "베이커리": 2,
+              "일식": 1,
+              "중식": 2,
+              "한식": 25
+            }
+          },
+          "icheon": {
+            "total": 41,
+            "with_coord": 37,
+            "lc_matched": 33,
+            "induty": {
+              "기타비요식업": 1,
+              "기타요식업": 10,
+              "미용업": 4,
+              "베이커리": 1,
+              "세탁업": 2,
+              "이용업": 1,
+              "중식": 2,
+              "한식": 20
+            }
+          },
+          "osan": {
+            "total": 35,
+            "with_coord": 34,
+            "lc_matched": 26,
+            "induty": {
+              "기타비요식업": 1,
+              "기타요식업": 1,
+              "미용업": 10,
+              "베이커리": 1,
+              "이용업": 2,
+              "중식": 2,
+              "한식": 18
+            }
+          },
+          "anseong": {
+            "total": 37,
+            "with_coord": 37,
+            "lc_matched": 26,
+            "induty": {
+              "기타비요식업": 8,
+              "기타요식업": 3,
+              "미용업": 4,
+              "양식": 1,
+              "한식": 21
+            }
+          },
+          "uiwang": {
+            "total": 16,
+            "with_coord": 16,
+            "lc_matched": 12,
+            "induty": {
+              "기타요식업": 1,
+              "미용업": 3,
+              "베이커리": 1,
+              "이용업": 1,
+              "한식": 10
+            }
+          },
+          "yeoju": {
+            "total": 21,
+            "with_coord": 20,
+            "lc_matched": 15,
+            "induty": {
+              "기타요식업": 2,
+              "미용업": 3,
+              "숙박업": 1,
+              "양식": 1,
+              "중식": 1,
+              "한식": 13
+            }
+          },
+          "yangpyeong": {
+            "total": 68,
+            "with_coord": 64,
+            "lc_matched": 54,
+            "induty": {
+              "기타요식업": 4,
+              "미용업": 3,
+              "세탁업": 1,
+              "중식": 3,
+              "한식": 57
+            }
+          },
+          "gwacheon": {
+            "total": 23,
+            "with_coord": 23,
+            "lc_matched": 12,
+            "induty": {
+              "기타비요식업": 1,
+              "기타요식업": 1,
+              "미용업": 5,
+              "이용업": 1,
+              "일식": 1,
+              "한식": 14
+            }
+          },
+          "goyang": {
+            "total": 96,
+            "with_coord": 95,
+            "lc_matched": 86,
+            "induty": {
+              "기타비요식업": 17,
+              "기타요식업": 3,
+              "목욕업": 1,
+              "미용업": 12,
+              "베이커리": 4,
+              "세탁업": 1,
+              "숙박업": 1,
+              "양식": 3,
+              "이용업": 3,
+              "일식": 4,
+              "중식": 5,
+              "한식": 42
+            }
+          },
+          "uijeongbu": {
+            "total": 85,
+            "with_coord": 81,
+            "lc_matched": 64,
+            "induty": {
+              "기타비요식업": 2,
+              "기타요식업": 5,
+              "목욕업": 3,
+              "미용업": 7,
+              "베이커리": 1,
+              "세탁업": 7,
+              "양식": 2,
+              "이용업": 10,
+              "일식": 3,
+              "중식": 4,
+              "한식": 41
+            }
+          },
+          "paju": {
+            "total": 82,
+            "with_coord": 81,
+            "lc_matched": 61,
+            "induty": {
+              "기타비요식업": 4,
+              "기타요식업": 9,
+              "목욕업": 1,
+              "미용업": 20,
+              "세탁업": 1,
+              "숙박업": 1,
+              "이용업": 2,
+              "중식": 2,
+              "한식": 42
+            }
+          },
+          "yangju": {
+            "total": 40,
+            "with_coord": 37,
+            "lc_matched": 31,
+            "induty": {
+              "기타비요식업": 2,
+              "미용업": 4,
+              "베이커리": 1,
+              "세탁업": 1,
+              "양식": 1,
+              "이용업": 1,
+              "중식": 1,
+              "한식": 29
+            }
+          },
+          "pocheon": {
+            "total": 43,
+            "with_coord": 42,
+            "lc_matched": 36,
+            "induty": {
+              "미용업": 10,
+              "베이커리": 2,
+              "중식": 2,
+              "한식": 29
+            }
+          },
+          "dongducheon": {
+            "total": 24,
+            "with_coord": 24,
+            "lc_matched": 21,
+            "induty": {
+              "중식": 1,
+              "한식": 23
+            }
+          },
+          "gapyeong": {
+            "total": 28,
+            "with_coord": 28,
+            "lc_matched": 20,
+            "induty": {
+              "기타비요식업": 1,
+              "기타요식업": 1,
+              "미용업": 1,
+              "양식": 2,
+              "중식": 1,
+              "한식": 22
+            }
+          },
+          "yeoncheon": {
+            "total": 22,
+            "with_coord": 22,
+            "lc_matched": 17,
+            "induty": {
+              "기타요식업": 4,
+              "베이커리": 1,
+              "한식": 17
+            }
+          }
+        },
+        "total": 1906,
+        "with_coord": 1833,
+        "lc_matched": 1447
+      },
+      "parking": {
+        "basis_by_city": {
+          "guri": "2026-10-13",
+          "namyangju": "2026-09-15",
+          "hanam": "2026-04-16",
+          "suwon": "2026-04-16",
+          "yongin": "2026-04-24",
+          "seongnam": "2026-10-12",
+          "bucheon": "2026-04-16",
+          "ansan": "2026-11-16",
+          "hwaseong": "2026-10-20",
+          "anyang": "2026-11-18",
+          "pyeongtaek": "2026-04-17",
+          "siheung": "2026-04-14",
+          "gimpo": "2026-04-17",
+          "gwangmyeong": "2026-04-17",
+          "gwangju": "2026-04-17",
+          "gunpo": "2026-04-16",
+          "icheon": "2026-09-22",
+          "osan": "2026-10-13",
+          "anseong": "2026-10-15",
+          "uiwang": "2026-04-23",
+          "yeoju": "2026-10-13",
+          "yangpyeong": "2026-04-17",
+          "gwacheon": "2026-10-19",
+          "goyang": "2026-04-15",
+          "uijeongbu": "2026-07-15",
+          "paju": "2026-10-15",
+          "yangju": "2026-11-04",
+          "pocheon": "2026-04-20",
+          "dongducheon": "2026-10-23",
+          "gapyeong": "2026-04-17",
+          "yeoncheon": "2026-04-17"
+        },
+        "cities": {
+          "guri": {
+            "total": 15,
+            "free": 0,
+            "paid": 15,
+            "mixed": 0,
+            "with_coord": 15,
+            "basis": "2026-10-13",
+            "ev_kepco": 12,
+            "ev_kepco_coord": 12,
+            "ev_env_chargers": 652,
+            "ev_env_fast": 36,
+            "ev_env_slow": 616,
+            "ev_env_stations": 155
+          },
+          "namyangju": {
+            "total": 84,
+            "free": 36,
+            "paid": 48,
+            "mixed": 0,
+            "with_coord": 84,
+            "basis": "2026-09-15",
+            "ev_kepco": 56,
+            "ev_kepco_coord": 56,
+            "ev_env_chargers": 2965,
+            "ev_env_fast": 160,
+            "ev_env_slow": 2805,
+            "ev_env_stations": 656
+          },
+          "hanam": {
+            "total": 34,
+            "free": 5,
+            "paid": 14,
+            "mixed": 15,
+            "with_coord": 34,
+            "basis": "2026-04-16",
+            "ev_kepco": 32,
+            "ev_kepco_coord": 32,
+            "ev_env_chargers": 1415,
+            "ev_env_fast": 94,
+            "ev_env_slow": 1321,
+            "ev_env_stations": 264
+          },
+          "suwon": {
+            "total": 52,
+            "free": 0,
+            "paid": 52,
+            "mixed": 0,
+            "with_coord": 52,
+            "basis": "2026-04-16",
+            "ev_kepco": 52,
+            "ev_kepco_coord": 52,
+            "ev_env_chargers": 4112,
+            "ev_env_fast": 359,
+            "ev_env_slow": 3753,
+            "ev_env_stations": 942
+          },
+          "yongin": {
+            "total": 207,
+            "free": 164,
+            "paid": 43,
+            "mixed": 0,
+            "with_coord": 206,
+            "basis": "2026-04-24",
+            "ev_kepco": 85,
+            "ev_kepco_coord": 85,
+            "ev_env_chargers": 5354,
+            "ev_env_fast": 261,
+            "ev_env_slow": 5093,
+            "ev_env_stations": 1253
+          },
+          "seongnam": {
+            "total": 164,
+            "free": 0,
+            "paid": 98,
+            "mixed": 66,
+            "with_coord": 164,
+            "basis": "2026-10-12",
+            "ev_kepco": 37,
+            "ev_kepco_coord": 37,
+            "ev_env_chargers": 3866,
+            "ev_env_fast": 259,
+            "ev_env_slow": 3607,
+            "ev_env_stations": 860
+          },
+          "bucheon": {
+            "total": 109,
+            "free": 1,
+            "paid": 108,
+            "mixed": 0,
+            "with_coord": 109,
+            "basis": "2026-04-16",
+            "ev_kepco": 17,
+            "ev_kepco_coord": 17,
+            "ev_env_chargers": 1760,
+            "ev_env_fast": 136,
+            "ev_env_slow": 1624,
+            "ev_env_stations": 452
+          },
+          "ansan": {
+            "total": 797,
+            "free": 745,
+            "paid": 52,
+            "mixed": 0,
+            "with_coord": 797,
+            "basis": "2026-11-16",
+            "ev_kepco": 18,
+            "ev_kepco_coord": 18,
+            "ev_env_chargers": 1580,
+            "ev_env_fast": 182,
+            "ev_env_slow": 1398,
+            "ev_env_stations": 426
+          },
+          "hwaseong": {
+            "total": 127,
+            "free": 45,
+            "paid": 56,
+            "mixed": 26,
+            "with_coord": 127,
+            "basis": "2026-10-20",
+            "ev_kepco": 54,
+            "ev_kepco_coord": 54,
+            "ev_env_chargers": 4182,
+            "ev_env_fast": 289,
+            "ev_env_slow": 3893,
+            "ev_env_stations": 966
+          },
+          "anyang": {
+            "total": 117,
+            "free": 39,
+            "paid": 78,
+            "mixed": 0,
+            "with_coord": 117,
+            "basis": "2026-11-18",
+            "ev_kepco": 17,
+            "ev_kepco_coord": 17,
+            "ev_env_chargers": 1444,
+            "ev_env_fast": 104,
+            "ev_env_slow": 1340,
+            "ev_env_stations": 375
+          },
+          "pyeongtaek": {
+            "total": 161,
+            "free": 109,
+            "paid": 52,
+            "mixed": 0,
+            "with_coord": 161,
+            "basis": "2026-04-17",
+            "ev_kepco": 23,
+            "ev_kepco_coord": 23,
+            "ev_env_chargers": 2975,
+            "ev_env_fast": 117,
+            "ev_env_slow": 2858,
+            "ev_env_stations": 533
+          },
+          "siheung": {
+            "total": 199,
+            "free": 106,
+            "paid": 93,
+            "mixed": 0,
+            "with_coord": 199,
+            "basis": "2026-04-14",
+            "ev_kepco": 21,
+            "ev_kepco_coord": 21,
+            "ev_env_chargers": 1906,
+            "ev_env_fast": 137,
+            "ev_env_slow": 1769,
+            "ev_env_stations": 463
+          },
+          "gimpo": {
+            "total": 45,
+            "free": 2,
+            "paid": 43,
+            "mixed": 0,
+            "with_coord": 45,
+            "basis": "2026-04-17",
+            "ev_kepco": 54,
+            "ev_kepco_coord": 54,
+            "ev_env_chargers": 2519,
+            "ev_env_fast": 179,
+            "ev_env_slow": 2340,
+            "ev_env_stations": 495
+          },
+          "gwangmyeong": {
+            "total": 28,
+            "free": 2,
+            "paid": 26,
+            "mixed": 0,
+            "with_coord": 28,
+            "basis": "2026-04-17",
+            "ev_kepco": 9,
+            "ev_kepco_coord": 9,
+            "ev_env_chargers": 720,
+            "ev_env_fast": 48,
+            "ev_env_slow": 672,
+            "ev_env_stations": 152
+          },
+          "gwangju": {
+            "total": 55,
+            "free": 43,
+            "paid": 12,
+            "mixed": 0,
+            "with_coord": 55,
+            "basis": "2026-04-17",
+            "ev_kepco": 23,
+            "ev_kepco_coord": 23,
+            "ev_env_chargers": 1005,
+            "ev_env_fast": 84,
+            "ev_env_slow": 921,
+            "ev_env_stations": 318
+          },
+          "gunpo": {
+            "total": 80,
+            "free": 36,
+            "paid": 15,
+            "mixed": 29,
+            "with_coord": 80,
+            "basis": "2026-04-16",
+            "ev_kepco": 5,
+            "ev_kepco_coord": 5,
+            "ev_env_chargers": 594,
+            "ev_env_fast": 59,
+            "ev_env_slow": 535,
+            "ev_env_stations": 160
+          },
+          "icheon": {
+            "total": 80,
+            "free": 37,
+            "paid": 0,
+            "mixed": 43,
+            "with_coord": 79,
+            "basis": "2026-09-22",
+            "ev_kepco": 9,
+            "ev_kepco_coord": 9,
+            "ev_env_chargers": 786,
+            "ev_env_fast": 90,
+            "ev_env_slow": 696,
+            "ev_env_stations": 230
+          },
+          "osan": {
+            "total": 44,
+            "free": 25,
+            "paid": 19,
+            "mixed": 0,
+            "with_coord": 44,
+            "basis": "2026-10-13",
+            "ev_kepco": 16,
+            "ev_kepco_coord": 16,
+            "ev_env_chargers": 824,
+            "ev_env_fast": 50,
+            "ev_env_slow": 774,
+            "ev_env_stations": 187
+          },
+          "anseong": {
+            "total": 45,
+            "free": 37,
+            "paid": 8,
+            "mixed": 0,
+            "with_coord": 45,
+            "basis": "2026-10-15",
+            "ev_kepco": 7,
+            "ev_kepco_coord": 7,
+            "ev_env_chargers": 691,
+            "ev_env_fast": 104,
+            "ev_env_slow": 587,
+            "ev_env_stations": 212
+          },
+          "uiwang": {
+            "total": 55,
+            "free": 33,
+            "paid": 22,
+            "mixed": 0,
+            "with_coord": 55,
+            "basis": "2026-04-23",
+            "ev_kepco": 7,
+            "ev_kepco_coord": 7,
+            "ev_env_chargers": 559,
+            "ev_env_fast": 56,
+            "ev_env_slow": 503,
+            "ev_env_stations": 155
+          },
+          "yeoju": {
+            "total": 38,
+            "free": 16,
+            "paid": 22,
+            "mixed": 0,
+            "with_coord": 38,
+            "basis": "2026-10-13",
+            "ev_kepco": 18,
+            "ev_kepco_coord": 18,
+            "ev_env_chargers": 404,
+            "ev_env_fast": 56,
+            "ev_env_slow": 348,
+            "ev_env_stations": 120
+          },
+          "yangpyeong": {
+            "total": 51,
+            "free": 46,
+            "paid": 0,
+            "mixed": 5,
+            "with_coord": 51,
+            "basis": "2026-04-17",
+            "ev_kepco": 11,
+            "ev_kepco_coord": 11,
+            "ev_env_chargers": 243,
+            "ev_env_fast": 57,
+            "ev_env_slow": 186,
+            "ev_env_stations": 122
+          },
+          "gwacheon": {
+            "total": 98,
+            "free": 55,
+            "paid": 43,
+            "mixed": 0,
+            "with_coord": 98,
+            "basis": "2026-10-19",
+            "ev_kepco": 9,
+            "ev_kepco_coord": 9,
+            "ev_env_chargers": 221,
+            "ev_env_fast": 47,
+            "ev_env_slow": 174,
+            "ev_env_stations": 63
+          },
+          "goyang": {
+            "total": 88,
+            "free": 23,
+            "paid": 58,
+            "mixed": 7,
+            "with_coord": 88,
+            "basis": "2026-04-15",
+            "ev_kepco": 58,
+            "ev_kepco_coord": 58,
+            "ev_env_chargers": 3710,
+            "ev_env_fast": 252,
+            "ev_env_slow": 3458,
+            "ev_env_stations": 878
+          },
+          "uijeongbu": {
+            "total": 72,
+            "free": 27,
+            "paid": 45,
+            "mixed": 0,
+            "with_coord": 72,
+            "basis": "2026-07-15",
+            "ev_kepco": 35,
+            "ev_kepco_coord": 35,
+            "ev_env_chargers": 1633,
+            "ev_env_fast": 94,
+            "ev_env_slow": 1539,
+            "ev_env_stations": 379
+          },
+          "paju": {
+            "total": 155,
+            "free": 111,
+            "paid": 44,
+            "mixed": 0,
+            "with_coord": 155,
+            "basis": "2026-10-15",
+            "ev_kepco": 27,
+            "ev_kepco_coord": 27,
+            "ev_env_chargers": 1680,
+            "ev_env_fast": 126,
+            "ev_env_slow": 1554,
+            "ev_env_stations": 480
+          },
+          "yangju": {
+            "total": 37,
+            "free": 30,
+            "paid": 6,
+            "mixed": 1,
+            "with_coord": 37,
+            "basis": "2026-11-04",
+            "ev_kepco": 22,
+            "ev_kepco_coord": 22,
+            "ev_env_chargers": 1192,
+            "ev_env_fast": 83,
+            "ev_env_slow": 1109,
+            "ev_env_stations": 266
+          },
+          "pocheon": {
+            "total": 82,
+            "free": 68,
+            "paid": 14,
+            "mixed": 0,
+            "with_coord": 82,
+            "basis": "2026-04-20",
+            "ev_kepco": 7,
+            "ev_kepco_coord": 7,
+            "ev_env_chargers": 358,
+            "ev_env_fast": 64,
+            "ev_env_slow": 294,
+            "ev_env_stations": 146
+          },
+          "dongducheon": {
+            "total": 64,
+            "free": 52,
+            "paid": 12,
+            "mixed": 0,
+            "with_coord": 64,
+            "basis": "2026-10-23",
+            "ev_kepco": 11,
+            "ev_kepco_coord": 11,
+            "ev_env_chargers": 340,
+            "ev_env_fast": 25,
+            "ev_env_slow": 315,
+            "ev_env_stations": 103
+          },
+          "gapyeong": {
+            "total": 49,
+            "free": 25,
+            "paid": 1,
+            "mixed": 23,
+            "with_coord": 49,
+            "basis": "2026-04-17",
+            "ev_kepco": 10,
+            "ev_kepco_coord": 10,
+            "ev_env_chargers": 235,
+            "ev_env_fast": 37,
+            "ev_env_slow": 198,
+            "ev_env_stations": 126
+          },
+          "yeoncheon": {
+            "total": 10,
+            "free": 8,
+            "paid": 2,
+            "mixed": 0,
+            "with_coord": 10,
+            "basis": "2026-04-17",
+            "ev_kepco": 10,
+            "ev_kepco_coord": 10,
+            "ev_env_chargers": 91,
+            "ev_env_fast": 39,
+            "ev_env_slow": 52,
+            "ev_env_stations": 47
+          }
+        },
+        "total": 3242,
+        "free": 1926,
+        "excluded_private": 40
+      },
+      "night-clinic": {
+        "checked": "2026-12-24",
+        "total": 45,
+        "own_cities": 21,
+        "cities": {
+          "guri": {
+            "own": 0,
+            "listed": 4,
+            "near": [
+              [
+                "아이맘어린이병원",
+                "남양주시",
+                3.8
+              ],
+              [
+                "다산청아람어린이병원",
+                "남양주시",
+                4.2
+              ]
+            ]
+          },
+          "namyangju": {
+            "own": 2,
+            "listed": 2,
+            "near": []
+          },
+          "hanam": {
+            "own": 2,
+            "listed": 2,
+            "near": []
+          },
+          "suwon": {
+            "own": 5,
+            "listed": 5,
+            "near": []
+          },
+          "yongin": {
+            "own": 2,
+            "listed": 2,
+            "near": []
+          },
+          "seongnam": {
+            "own": 2,
+            "listed": 2,
+            "near": []
+          },
+          "bucheon": {
+            "own": 2,
+            "listed": 2,
+            "near": []
+          },
+          "ansan": {
+            "own": 2,
+            "listed": 2,
+            "near": []
+          },
+          "hwaseong": {
+            "own": 3,
+            "listed": 3,
+            "near": []
+          },
+          "anyang": {
+            "own": 1,
+            "listed": 1,
+            "near": []
+          },
+          "pyeongtaek": {
+            "own": 3,
+            "listed": 3,
+            "near": []
+          },
+          "siheung": {
+            "own": 0,
+            "listed": 4,
+            "near": [
+              [
+                "고잔연세소아청소년과의원",
+                "안산시",
+                8.3
+              ],
+              [
+                "의료법인플러스의료재단단원병원",
+                "안산시",
+                9.0
+              ]
+            ]
+          },
+          "gimpo": {
+            "own": 3,
+            "listed": 3,
+            "near": []
+          },
+          "gwangmyeong": {
+            "own": 2,
+            "listed": 2,
+            "near": []
+          },
+          "gwangju": {
+            "own": 1,
+            "listed": 1,
+            "near": []
+          },
+          "gunpo": {
+            "own": 0,
+            "listed": 4,
+            "near": [
+              [
+                "아이생각성모병원",
+                "안양시",
+                4.2
+              ],
+              [
+                "365키즈병원",
+                "의왕시",
+                5.0
+              ]
+            ]
+          },
+          "icheon": {
+            "own": 0,
+            "listed": 4,
+            "near": [
+              [
+                "미켈란젤로병원",
+                "광주시",
+                22.0
+              ],
+              [
+                "강남병원",
+                "용인시",
+                29.8
+              ]
+            ]
+          },
+          "osan": {
+            "own": 2,
+            "listed": 2,
+            "near": []
+          },
+          "anseong": {
+            "own": 1,
+            "listed": 1,
+            "near": []
+          },
+          "uiwang": {
+            "own": 1,
+            "listed": 1,
+            "near": []
+          },
+          "yeoju": {
+            "own": 0,
+            "listed": 4,
+            "near": [
+              [
+                "미켈란젤로병원",
+                "광주시",
+                35.5
+              ],
+              [
+                "경기도의료원안성병원",
+                "안성시",
+                45.4
+              ]
+            ]
+          },
+          "yangpyeong": {
+            "own": 0,
+            "listed": 4,
+            "near": [
+              [
+                "미켈란젤로병원",
+                "광주시",
+                22.6
+              ],
+              [
+                "새솔어린이병원",
+                "하남시",
+                30.0
+              ]
+            ]
+          },
+          "gwacheon": {
+            "own": 0,
+            "listed": 4,
+            "near": [
+              [
+                "365키즈병원",
+                "의왕시",
+                4.3
+              ],
+              [
+                "아이생각성모병원",
+                "안양시",
+                5.8
+              ]
+            ]
+          },
+          "goyang": {
+            "own": 3,
+            "listed": 3,
+            "near": []
+          },
+          "uijeongbu": {
+            "own": 3,
+            "listed": 3,
+            "near": []
+          },
+          "paju": {
+            "own": 3,
+            "listed": 3,
+            "near": []
+          },
+          "yangju": {
+            "own": 1,
+            "listed": 1,
+            "near": []
+          },
+          "pocheon": {
+            "own": 1,
+            "listed": 1,
+            "near": []
+          },
+          "dongducheon": {
+            "own": 0,
+            "listed": 4,
+            "near": [
+              [
+                "드림365소아청소년과의원",
+                "양주시",
+                9.6
+              ],
+              [
+                "의료법인 일심의료재단 포천우리병원",
+                "포천시",
+                11.5
+              ]
+            ]
+          },
+          "gapyeong": {
+            "own": 0,
+            "listed": 4,
+            "near": [
+              [
+                "의료법인 일심의료재단 포천우리병원",
+                "포천시",
+                29.8
+              ],
+              [
+                "드림365소아청소년과의원",
+                "양주시",
+                34.7
+              ]
+            ]
+          },
+          "yeoncheon": {
+            "own": 0,
+            "listed": 4,
+            "near": [
+              [
+                "의료법인 일심의료재단 포천우리병원",
+                "포천시",
+                23.3
+              ],
+              [
+                "드림365소아청소년과의원",
+                "양주시",
+                23.4
+              ]
+            ]
+          }
+        }
+      },
+      "library": {
+        "cities": {
+          "guri": {
+            "total": 8,
+            "public": 4,
+            "small": 4,
+            "other": 0,
+            "with_coord": 8,
+            "basis": "2026-02-28",
+            "dates": {
+              "2026-02-28": 8
+            }
+          },
+          "namyangju": {
+            "total": 13,
+            "public": 13,
+            "small": 0,
+            "other": 0,
+            "with_coord": 13,
+            "basis": "2026-03-11",
+            "dates": {
+              "2026-03-11": 13
+            }
+          },
+          "hanam": {
+            "total": 9,
+            "public": 9,
+            "small": 0,
+            "other": 0,
+            "with_coord": 9,
+            "basis": "2026-01-01",
+            "dates": {
+              "2026-01-01": 9
+            }
+          },
+          "suwon": {
+            "total": 25,
+            "public": 21,
+            "small": 0,
+            "other": 4,
+            "with_coord": 25,
+            "basis": "2026-09-01",
+            "dates": {
+              "2025-11-01": 1,
+              "2026-09-01": 1,
+              "2026-01-01": 23
+            }
+          },
+          "yongin": {
+            "total": 27,
+            "public": 21,
+            "small": 6,
+            "other": 0,
+            "with_coord": 27,
+            "basis": "2026-09-17",
+            "dates": {
+              "2026-09-17": 27
+            }
+          },
+          "seongnam": {
+            "total": 40,
+            "public": 19,
+            "small": 21,
+            "other": 0,
+            "with_coord": 40,
+            "basis": "2026-08-21",
+            "dates": {
+              "2026-08-03": 1,
+              "2026-08-21": 39
+            }
+          },
+          "bucheon": {
+            "total": 35,
+            "public": 16,
+            "small": 19,
+            "other": 0,
+            "with_coord": 35,
+            "basis": "2026-06-26",
+            "dates": {
+              "2026-06-26": 35
+            }
+          },
+          "ansan": {
+            "total": 27,
+            "public": 17,
+            "small": 10,
+            "other": 0,
+            "with_coord": 27,
+            "basis": "2026-06-19",
+            "dates": {
+              "2026-06-19": 27
+            }
+          },
+          "hwaseong": {
+            "total": 32,
+            "public": 18,
+            "small": 11,
+            "other": 3,
+            "with_coord": 32,
+            "basis": "2026-02-01",
+            "dates": {
+              "2025-12-01": 1,
+              "2026-02-01": 31
+            }
+          },
+          "anyang": {
+            "total": 11,
+            "public": 11,
+            "small": 0,
+            "other": 0,
+            "with_coord": 11,
+            "basis": "2026-01-02",
+            "dates": {
+              "2026-01-02": 11
+            }
+          },
+          "pyeongtaek": {
+            "total": 14,
+            "public": 10,
+            "small": 4,
+            "other": 0,
+            "with_coord": 14,
+            "basis": "2026-09-29",
+            "dates": {
+              "2026-09-29": 14
+            }
+          },
+          "siheung": {
+            "total": 29,
+            "public": 13,
+            "small": 16,
+            "other": 0,
+            "with_coord": 29,
+            "basis": "2026-08-25",
+            "dates": {
+              "2026-08-25": 29
+            }
+          },
+          "gimpo": {
+            "total": 7,
+            "public": 7,
+            "small": 0,
+            "other": 0,
+            "with_coord": 7,
+            "basis": "2026-03-12",
+            "dates": {
+              "2026-03-12": 7
+            }
+          },
+          "gwangmyeong": {
+            "total": 6,
+            "public": 6,
+            "small": 0,
+            "other": 0,
+            "with_coord": 6,
+            "basis": "2026-04-13",
+            "dates": {
+              "2026-04-13": 6
+            }
+          },
+          "gwangju": {
+            "total": 16,
+            "public": 10,
+            "small": 6,
+            "other": 0,
+            "with_coord": 16,
+            "basis": "2025-12-19",
+            "dates": {
+              "2025-12-19": 16
+            }
+          },
+          "gunpo": {
+            "total": 42,
+            "public": 6,
+            "small": 35,
+            "other": 1,
+            "with_coord": 42,
+            "basis": "2025-11-25",
+            "dates": {
+              "2025-11-25": 42
+            }
+          },
+          "icheon": {
+            "total": 5,
+            "public": 5,
+            "small": 0,
+            "other": 0,
+            "with_coord": 5,
+            "basis": "2026-05-26",
+            "dates": {
+              "2026-05-26": 5
+            }
+          },
+          "osan": {
+            "total": 7,
+            "public": 7,
+            "small": 0,
+            "other": 0,
+            "with_coord": 7,
+            "basis": "2026-06-04",
+            "dates": {
+              "2026-06-04": 7
+            }
+          },
+          "anseong": {
+            "total": 17,
+            "public": 6,
+            "small": 11,
+            "other": 0,
+            "with_coord": 17,
+            "basis": "2026-03-12",
+            "dates": {
+              "2026-03-12": 17
+            }
+          },
+          "uiwang": {
+            "total": 13,
+            "public": 6,
+            "small": 7,
+            "other": 0,
+            "with_coord": 13,
+            "basis": "2025-12-19",
+            "dates": {
+              "2025-12-19": 13
+            }
+          },
+          "yeoju": {
+            "total": 9,
+            "public": 7,
+            "small": 2,
+            "other": 0,
+            "with_coord": 9,
+            "basis": "2025-12-22",
+            "dates": {
+              "2025-12-22": 9
+            }
+          },
+          "yangpyeong": {
+            "total": 12,
+            "public": 5,
+            "small": 7,
+            "other": 0,
+            "with_coord": 12,
+            "basis": "2025-12-15",
+            "dates": {
+              "2025-12-15": 12
+            }
+          },
+          "gwacheon": {
+            "total": 4,
+            "public": 4,
+            "small": 0,
+            "other": 0,
+            "with_coord": 4,
+            "basis": "2026-11-02",
+            "dates": {
+              "2024-05-31": 1,
+              "2026-09-15": 1,
+              "2026-11-02": 2
+            }
+          },
+          "goyang": {
+            "total": 25,
+            "public": 15,
+            "small": 7,
+            "other": 3,
+            "with_coord": 25,
+            "basis": "2026-06-05",
+            "dates": {
+              "2026-06-05": 25
+            }
+          },
+          "uijeongbu": {
+            "total": 19,
+            "public": 7,
+            "small": 12,
+            "other": 0,
+            "with_coord": 19,
+            "basis": "2026-09-29",
+            "dates": {
+              "2026-09-29": 18,
+              "2025-12-22": 1
+            }
+          },
+          "paju": {
+            "total": 21,
+            "public": 18,
+            "small": 3,
+            "other": 0,
+            "with_coord": 21,
+            "basis": "2026-03-18",
+            "dates": {
+              "2026-03-18": 21
+            }
+          },
+          "yangju": {
+            "total": 10,
+            "public": 10,
+            "small": 0,
+            "other": 0,
+            "with_coord": 10,
+            "basis": "2026-06-30",
+            "dates": {
+              "2026-06-30": 10
+            }
+          },
+          "pocheon": {
+            "total": 7,
+            "public": 7,
+            "small": 0,
+            "other": 0,
+            "with_coord": 7,
+            "basis": "2023-12-04",
+            "dates": {
+              "2023-12-04": 7
+            }
+          },
+          "dongducheon": {
+            "total": 5,
+            "public": 3,
+            "small": 2,
+            "other": 0,
+            "with_coord": 5,
+            "basis": "2026-11-04",
+            "dates": {
+              "2026-11-04": 5
+            }
+          },
+          "gapyeong": {
+            "total": 4,
+            "public": 4,
+            "small": 0,
+            "other": 0,
+            "with_coord": 4,
+            "basis": "2026-05-20",
+            "dates": {
+              "2026-05-20": 4
+            }
+          },
+          "yeoncheon": {
+            "total": 2,
+            "public": 2,
+            "small": 0,
+            "other": 0,
+            "with_coord": 2,
+            "basis": "2025-12-23",
+            "dates": {
+              "2025-12-23": 2
+            }
+          }
+        },
+        "total": 501,
+        "public": 307,
+        "small": 183
+      },
+      "waste": {
+        "cities": {
+          "guri": {
+            "discharge": 1,
+            "discharge_basis": "2026-12-02",
+            "bulky": 0,
+            "bulky_basis": "",
+            "bins": 200,
+            "bins_basis": "2026-04-07"
+          },
+          "namyangju": {
+            "discharge": 14,
+            "discharge_basis": "2026-04-07",
+            "bulky": 231,
+            "bulky_basis": "2026-03-25",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "hanam": {
+            "discharge": 1,
+            "discharge_basis": "2025-12-19",
+            "bulky": 0,
+            "bulky_basis": "",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "suwon": {
+            "discharge": 1,
+            "discharge_basis": "2026-11-15",
+            "bulky": 203,
+            "bulky_basis": "2026-09-11",
+            "bins": 1578,
+            "bins_basis": "2026-08-01"
+          },
+          "yongin": {
+            "discharge": 1,
+            "discharge_basis": "2026-05-12",
+            "bulky": 227,
+            "bulky_basis": "2025-12-09",
+            "bins": 138,
+            "bins_basis": "2026-01-02"
+          },
+          "seongnam": {
+            "discharge": 2,
+            "discharge_basis": "2026-12-10",
+            "bulky": 0,
+            "bulky_basis": "",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "bucheon": {
+            "discharge": 6,
+            "discharge_basis": "2026-12-07",
+            "bulky": 0,
+            "bulky_basis": "",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "ansan": {
+            "discharge": 1,
+            "discharge_basis": "2026-11-23",
+            "bulky": 248,
+            "bulky_basis": "2026-03-20",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "hwaseong": {
+            "discharge": 1,
+            "discharge_basis": "2025-01-01",
+            "bulky": 283,
+            "bulky_basis": "2026-05-28",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "anyang": {
+            "discharge": 1,
+            "discharge_basis": "2026-05-22",
+            "bulky": 145,
+            "bulky_basis": "2026-05-31",
+            "bins": 814,
+            "bins_basis": "2026-11-20"
+          },
+          "pyeongtaek": {
+            "discharge": 7,
+            "discharge_basis": "2026-12-03",
+            "bulky": 283,
+            "bulky_basis": "2026-08-28",
+            "bins": 986,
+            "bins_basis": "2026-02-27"
+          },
+          "siheung": {
+            "discharge": 11,
+            "discharge_basis": "2026-05-18",
+            "bulky": 146,
+            "bulky_basis": "2025-12-22",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "gimpo": {
+            "discharge": 16,
+            "discharge_basis": "2026-12-08",
+            "bulky": 0,
+            "bulky_basis": "",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "gwangmyeong": {
+            "discharge": 1,
+            "discharge_basis": "2026-12-09",
+            "bulky": 220,
+            "bulky_basis": "2025-12-08",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "gwangju": {
+            "discharge": 16,
+            "discharge_basis": "2026-05-22",
+            "bulky": 0,
+            "bulky_basis": "",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "gunpo": {
+            "discharge": 1,
+            "discharge_basis": "2026-12-14",
+            "bulky": 0,
+            "bulky_basis": "",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "icheon": {
+            "discharge": 1,
+            "discharge_basis": "2026-12-01",
+            "bulky": 192,
+            "bulky_basis": "2026-06-26",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "osan": {
+            "discharge": 1,
+            "discharge_basis": "2026-11-27",
+            "bulky": 220,
+            "bulky_basis": "2026-08-25",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "anseong": {
+            "discharge": 515,
+            "discharge_basis": "2026-11-30",
+            "bulky": 199,
+            "bulky_basis": "2026-08-11",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "uiwang": {
+            "discharge": 348,
+            "discharge_basis": "2024-06-30",
+            "bulky": 0,
+            "bulky_basis": "",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "yeoju": {
+            "discharge": 1,
+            "discharge_basis": "2022-08-31",
+            "bulky": 168,
+            "bulky_basis": "2026-03-19",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "yangpyeong": {
+            "discharge": 230,
+            "discharge_basis": "2026-12-10",
+            "bulky": 192,
+            "bulky_basis": "2026-07-29",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "gwacheon": {
+            "discharge": 1,
+            "discharge_basis": "2026-12-11",
+            "bulky": 138,
+            "bulky_basis": "2026-08-01",
+            "bins": 99,
+            "bins_basis": "2025-12-30"
+          },
+          "goyang": {
+            "discharge": 12,
+            "discharge_basis": "2025-01-01",
+            "bulky": 181,
+            "bulky_basis": "2026-03-20",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "uijeongbu": {
+            "discharge": 1,
+            "discharge_basis": "2026-12-04",
+            "bulky": 0,
+            "bulky_basis": "",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "paju": {
+            "discharge": 13,
+            "discharge_basis": "2026-05-19",
+            "bulky": 161,
+            "bulky_basis": "2026-06-11",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "yangju": {
+            "discharge": 7,
+            "discharge_basis": "2026-05-12",
+            "bulky": 156,
+            "bulky_basis": "2026-08-18",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "pocheon": {
+            "discharge": 4,
+            "discharge_basis": "2022-10-31",
+            "bulky": 0,
+            "bulky_basis": "",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "dongducheon": {
+            "discharge": 1,
+            "discharge_basis": "2026-12-01",
+            "bulky": 130,
+            "bulky_basis": "2026-06-30",
+            "bins": 0,
+            "bins_basis": ""
+          },
+          "gapyeong": {
+            "discharge": 2,
+            "discharge_basis": "2026-11-30",
+            "bulky": 211,
+            "bulky_basis": "2026-05-26",
+            "bins": 201,
+            "bins_basis": "2026-01-15"
+          },
+          "yeoncheon": {
+            "discharge": 1,
+            "discharge_basis": "2024-07-31",
+            "bulky": 0,
+            "bulky_basis": "",
+            "bins": 0,
+            "bins_basis": ""
+          }
+        },
+        "total_discharge": 1219,
+        "total_bulky": 3934,
+        "total_bins": 4016,
+        "bulky_cities": 20,
+        "bins_cities": 7
+      },
+      "festivals": {
+        "cities": {
+          "guri": {
+            "total": 20,
+            "years": {
+              "2015": 2,
+              "2016": 2,
+              "2017": 2,
+              "2018": 2,
+              "2019": 2,
+              "2023": 2,
+              "2024": 2,
+              "2025": 3,
+              "2026": 3
+            },
+            "basis": "2026-10-02",
+            "latest": "2026-10-09"
+          },
+          "namyangju": {
+            "total": 2,
+            "years": {
+              "2026": 2
+            },
+            "basis": "2026-07-07",
+            "latest": "2026-10-24"
+          },
+          "hanam": {
+            "total": 2,
+            "years": {
+              "2026": 2
+            },
+            "basis": "2026-08-31",
+            "latest": "2026-09-19"
+          },
+          "suwon": {
+            "total": 4,
+            "years": {
+              "2026": 4
+            },
+            "basis": "2026-11-24",
+            "latest": "2026-10-04"
+          },
+          "yongin": {
+            "total": 3,
+            "years": {
+              "2026": 3
+            },
+            "basis": "2026-08-26",
+            "latest": "2026-10-10"
+          },
+          "seongnam": {
+            "total": 54,
+            "years": {
+              "2026": 54
+            },
+            "basis": "2026-11-18",
+            "latest": "2026-11-07"
+          },
+          "bucheon": {
+            "total": 4,
+            "years": {
+              "2026": 4
+            },
+            "basis": "2026-09-16",
+            "latest": "2026-10-10"
+          },
+          "ansan": {
+            "total": 37,
+            "years": {
+              "2013": 1,
+              "2014": 1,
+              "2015": 3,
+              "2016": 3,
+              "2017": 2,
+              "2018": 3,
+              "2019": 3,
+              "2021": 3,
+              "2022": 3,
+              "2023": 3,
+              "2024": 4,
+              "2025": 5,
+              "2026": 3
+            },
+            "basis": "2026-08-11",
+            "latest": "2026-08-15"
+          },
+          "hwaseong": {
+            "total": 9,
+            "years": {
+              "2026": 9
+            },
+            "basis": "2026-10-19",
+            "latest": "2026-10-31"
+          },
+          "anyang": {
+            "total": 33,
+            "years": {
+              "2014": 2,
+              "2015": 2,
+              "2016": 4,
+              "2017": 4,
+              "2018": 4,
+              "2019": 4,
+              "2021": 1,
+              "2022": 1,
+              "2023": 3,
+              "2024": 3,
+              "2025": 3,
+              "2026": 2
+            },
+            "basis": "2026-11-26",
+            "latest": "2026-09-18"
+          },
+          "pyeongtaek": {
+            "total": 6,
+            "years": {
+              "2026": 6
+            },
+            "basis": "2026-08-11",
+            "latest": "2026-10-24"
+          },
+          "siheung": {
+            "total": 6,
+            "years": {
+              "2026": 6
+            },
+            "basis": "2026-09-16",
+            "latest": "2026-10-31"
+          },
+          "gimpo": {
+            "total": 5,
+            "years": {
+              "2026": 5
+            },
+            "basis": "2026-10-28",
+            "latest": "2026-11-07"
+          },
+          "gwangmyeong": {
+            "total": 5,
+            "years": {
+              "2026": 5
+            },
+            "basis": "2026-10-07",
+            "latest": "2026-10-16"
+          },
+          "gwangju": {
+            "total": 2,
+            "years": {
+              "2026": 2
+            },
+            "basis": "2026-07-29",
+            "latest": "2026-09-18"
+          },
+          "gunpo": {
+            "total": 2,
+            "years": {
+              "2026": 2
+            },
+            "basis": "2026-09-22",
+            "latest": "2026-10-16"
+          },
+          "icheon": {
+            "total": 3,
+            "years": {
+              "2026": 3
+            },
+            "basis": "2026-10-26",
+            "latest": "2026-04-24"
+          },
+          "osan": {
+            "total": 3,
+            "years": {
+              "2026": 3
+            },
+            "basis": "2026-10-01",
+            "latest": "2026-10-24"
+          },
+          "anseong": {
+            "total": 2,
+            "years": {
+              "2026": 2
+            },
+            "basis": "2026-10-14",
+            "latest": "2026-10-02"
+          },
+          "uiwang": {
+            "total": 3,
+            "years": {
+              "2025": 2,
+              "2026": 1
+            },
+            "basis": "2025-11-06",
+            "latest": "2026-01-09"
+          },
+          "yeoju": {
+            "total": 7,
+            "years": {
+              "2026": 7
+            },
+            "basis": "2026-10-14",
+            "latest": "2026-10-23"
+          },
+          "yangpyeong": {
+            "total": 7,
+            "years": {
+              "2026": 7
+            },
+            "basis": "2026-10-02",
+            "latest": "2026-10-31"
+          },
+          "gwacheon": {
+            "total": 1,
+            "years": {
+              "2026": 1
+            },
+            "basis": "2026-11-18",
+            "latest": "2026-09-18"
+          },
+          "goyang": {
+            "total": 2,
+            "years": {
+              "2026": 2
+            },
+            "basis": "2026-09-16",
+            "latest": "2026-09-18"
+          },
+          "uijeongbu": {
+            "total": 2,
+            "years": {
+              "2026": 2
+            },
+            "basis": "2026-08-31",
+            "latest": "2026-09-01"
+          },
+          "paju": {
+            "total": 8,
+            "years": {
+              "2026": 8
+            },
+            "basis": "2026-08-13",
+            "latest": "2026-11-27"
+          },
+          "yangju": {
+            "total": 2,
+            "years": {
+              "2026": 2
+            },
+            "basis": "2026-11-03",
+            "latest": "2026-09-26"
+          },
+          "pocheon": {
+            "total": 3,
+            "years": {
+              "2025": 2,
+              "2026": 1
+            },
+            "basis": "2026-07-31",
+            "latest": "2026-10-16"
+          },
+          "dongducheon": {
+            "total": 3,
+            "years": {
+              "2026": 3
+            },
+            "basis": "2026-11-19",
+            "latest": "2026-11-08"
+          },
+          "gapyeong": {
+            "total": 1,
+            "years": {
+              "2026": 1
+            },
+            "basis": "2026-10-19",
+            "latest": "2026-10-09"
+          },
+          "yeoncheon": {
+            "total": 2,
+            "years": {
+              "2025": 1,
+              "2026": 1
+            },
+            "basis": "2026-09-16",
+            "latest": "2026-05-02"
+          }
+        },
+        "total": 243
+      },
+      "build_date": "2026-12-24"
+    },
+    "sources": {
+      "goodprice": {
+        "title": "착한가격업소",
+        "provider": "행정안전부",
+        "dataset": "착한가격업소 현황 (파일데이터, data.go.kr 3045247)",
+        "url": "https://www.data.go.kr/data/3045247/fileData.do",
+        "basis": "2026-09-30",
+        "page_updated": "2026-10-16",
+        "license": "이용허락 제한 없음",
+        "coord": "goodprice.go.kr 착한가격업소 지도(selectMapData.json) · 2026-12-24 조회",
+        "note": "대표 메뉴와 가격은 지자체가 등록한 값이며 실제와 다를 수 있습니다. 전화번호는 원본에 없어 싣지 않았습니다."
+      },
+      "parking": {
+        "title": "공영주차장",
+        "provider": "국토교통부·지방자치단체",
+        "dataset": "전국주차장정보표준데이터 (data.go.kr 15012896)",
+        "url": "https://www.data.go.kr/data/15012896/standard.do",
+        "basis": "시·군별 상이 (항목별 표시)",
+        "page_updated": "2026-04-20",
+        "license": "공공누리 제1유형(출처표시)",
+        "note": "공영 주차장만 실었습니다. 같은 주차장이 여러 번 등록된 경우 데이터 기준일이 가장 최신인 행만 남겼습니다."
+      },
+      "ev_kepco": {
+        "title": "전기차 충전소(한전)",
+        "provider": "한국전력공사",
+        "dataset": "충전소의 위치 및 현황 정보 (파일데이터, data.go.kr 15039545)",
+        "url": "https://www.data.go.kr/data/15039545/fileData.do",
+        "basis": "2025-12-31",
+        "page_updated": "2026-06-29",
+        "license": "이용허락 제한 없음",
+        "note": "한국전력공사가 운영하는 충전소만 들어 있습니다. 실시간 충전 가능 여부는 제공하지 않습니다."
+      },
+      "ev_env": {
+        "title": "전기차 충전기 현황(환경공단)",
+        "provider": "한국환경공단",
+        "dataset": "전기차 충전소 위치 및 운영정보 (파일데이터, data.go.kr 15119741)",
+        "url": "https://www.data.go.kr/data/15119741/fileData.do",
+        "basis": "2022-10-27",
+        "page_updated": "2026-08-21",
+        "license": "이용허락 제한 없음",
+        "note": "파일은 200,000행에서 잘려 있어 전국 실제 충전기 수보다 적습니다. 좌표가 없어 충전기 수 요약만 제공합니다."
+      },
+      "night-clinic": {
+        "title": "달빛어린이병원",
+        "provider": "국립중앙의료원",
+        "dataset": "달빛어린이병원 목록 (nmc.or.kr, 경기도)",
+        "url": "https://www.nmc.or.kr/nmc/babyList?region=%EA%B2%BD%EA%B8%B0%EB%8F%84",
+        "basis": "2026-12-24 확인",
+        "page_updated": "2026-12-24",
+        "license": "공개 누리집 안내 정보(출처 표시)",
+        "note": "달빛어린이병원은 응급실이 아닙니다. 숨쉬기 힘들거나 의식이 없는 등 응급 증상이면 119에 연락하세요. 병원별 진료시간은 국립중앙의료원 목록에 없어 전화로 확인해야 합니다."
+      },
+      "library": {
+        "title": "도서관",
+        "provider": "문화체육관광부·한국도서관협회·지방자치단체",
+        "dataset": "전국도서관표준데이터 (data.go.kr 15013109)",
+        "url": "https://www.data.go.kr/data/15013109/standard.do",
+        "basis": "시·군별 상이 (항목별 표시)",
+        "page_updated": "2026-05-11",
+        "license": "공공누리 제1유형(출처표시)",
+        "note": "각 시·군이 표준데이터에 등록한 도서관만 있습니다. 작은도서관 일부는 시·군이 등록하지 않아 빠져 있을 수 있습니다."
+      },
+      "waste_discharge": {
+        "title": "생활쓰레기 배출요일",
+        "provider": "행정안전부·지방자치단체",
+        "dataset": "생활쓰레기배출정보 (localdata.go.kr, data.go.kr 15075534)",
+        "url": "https://file.localdata.go.kr/",
+        "basis": "시·군별 상이 (항목별 표시)",
+        "page_updated": "매일 갱신",
+        "license": "이용허락 제한 없음",
+        "note": "지자체가 등록한 기준일이 오래된 곳이 있습니다. 기준일을 함께 표시했으니 최신 안내는 시청 누리집에서 확인하세요."
+      },
+      "bulky": {
+        "title": "대형폐기물 수수료",
+        "provider": "환경부·지방자치단체",
+        "dataset": "전국대형폐기물수거수수료정보표준데이터 (data.go.kr 15114146)",
+        "url": "https://www.data.go.kr/data/15114146/standard.do",
+        "basis": "시·군별 상이 (항목별 표시)",
+        "page_updated": "2026-12-14",
+        "license": "공공누리 제1유형(출처표시)",
+        "note": "기준일이 오래된 시·군이 있습니다. 실제 신고 전에 시청 안내와 수수료를 다시 확인하세요."
+      },
+      "bins": {
+        "title": "의류수거함",
+        "provider": "환경부·지방자치단체",
+        "dataset": "전국의류수거함표준데이터 (data.go.kr 15139214)",
+        "url": "https://www.data.go.kr/data/15139214/standard.do",
+        "basis": "시·군별 상이 (항목별 표시)",
+        "page_updated": "2026-12-21",
+        "license": "공공누리 제1유형(출처표시)",
+        "note": "표준데이터에 등록된 시·군만 있습니다. 수거함 위치는 수시로 바뀔 수 있습니다."
+      },
+      "festivals": {
+        "title": "지역 축제",
+        "provider": "문화체육관광부·한국관광공사·지방자치단체",
+        "dataset": "전국문화축제표준데이터 (data.go.kr 15013104)",
+        "url": "https://www.data.go.kr/data/15013104/standard.do",
+        "basis": "시·군별 상이 (항목별 표시)",
+        "page_updated": "2026-08-20",
+        "license": "공공누리 제1유형(출처표시)",
+        "note": "지난 연도 축제가 포함되어 있어 지난 축제(연례 참고)와 예정 축제를 구분해 표시했습니다. 다음 해 일정은 시·문화재단 공지로 확인하세요."
+      }
+    }
   }
 }

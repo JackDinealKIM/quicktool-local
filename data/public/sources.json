@@ -1,0 +1,103 @@
+{
+ "goodprice": {
+  "title": "착한가격업소",
+  "provider": "행정안전부",
+  "dataset": "착한가격업소 현황 (파일데이터, data.go.kr 3045247)",
+  "url": "https://www.data.go.kr/data/3045247/fileData.do",
+  "basis": "2026-09-30",
+  "page_updated": "2026-10-16",
+  "license": "이용허락 제한 없음",
+  "coord": "goodprice.go.kr 착한가격업소 지도(selectMapData.json) · 2026-12-24 조회",
+  "note": "대표 메뉴와 가격은 지자체가 등록한 값이며 실제와 다를 수 있습니다. 전화번호는 원본에 없어 싣지 않았습니다."
+ },
+ "parking": {
+  "title": "공영주차장",
+  "provider": "국토교통부·지방자치단체",
+  "dataset": "전국주차장정보표준데이터 (data.go.kr 15012896)",
+  "url": "https://www.data.go.kr/data/15012896/standard.do",
+  "basis": "시·군별 상이 (항목별 표시)",
+  "page_updated": "2026-04-20",
+  "license": "공공누리 제1유형(출처표시)",
+  "note": "공영 주차장만 실었습니다. 같은 주차장이 여러 번 등록된 경우 데이터 기준일이 가장 최신인 행만 남겼습니다."
+ },
+ "ev_kepco": {
+  "title": "전기차 충전소(한전)",
+  "provider": "한국전력공사",
+  "dataset": "충전소의 위치 및 현황 정보 (파일데이터, data.go.kr 15039545)",
+  "url": "https://www.data.go.kr/data/15039545/fileData.do",
+  "basis": "2025-12-31",
+  "page_updated": "2026-06-29",
+  "license": "이용허락 제한 없음",
+  "note": "한국전력공사가 운영하는 충전소만 들어 있습니다. 실시간 충전 가능 여부는 제공하지 않습니다."
+ },
+ "ev_env": {
+  "title": "전기차 충전기 현황(환경공단)",
+  "provider": "한국환경공단",
+  "dataset": "전기차 충전소 위치 및 운영정보 (파일데이터, data.go.kr 15119741)",
+  "url": "https://www.data.go.kr/data/15119741/fileData.do",
+  "basis": "2022-10-27",
+  "page_updated": "2026-08-21",
+  "license": "이용허락 제한 없음",
+  "note": "파일은 200,000행에서 잘려 있어 전국 실제 충전기 수보다 적습니다. 좌표가 없어 충전기 수 요약만 제공합니다."
+ },
+ "night-clinic": {
+  "title": "달빛어린이병원",
+  "provider": "국립중앙의료원",
+  "dataset": "달빛어린이병원 목록 (nmc.or.kr, 경기도)",
+  "url": "https://www.nmc.or.kr/nmc/babyList?region=%EA%B2%BD%EA%B8%B0%EB%8F%84",
+  "basis": "2026-12-24 확인",
+  "page_updated": "2026-12-24",
+  "license": "공개 누리집 안내 정보(출처 표시)",
+  "note": "달빛어린이병원은 응급실이 아닙니다. 숨쉬기 힘들거나 의식이 없는 등 응급 증상이면 119에 연락하세요. 병원별 진료시간은 국립중앙의료원 목록에 없어 전화로 확인해야 합니다."
+ },
+ "library": {
+  "title": "도서관",
+  "provider": "문화체육관광부·한국도서관협회·지방자치단체",
+  "dataset": "전국도서관표준데이터 (data.go.kr 15013109)",
+  "url": "https://www.data.go.kr/data/15013109/standard.do",
+  "basis": "시·군별 상이 (항목별 표시)",
+  "page_updated": "2026-05-11",
+  "license": "공공누리 제1유형(출처표시)",
+  "note": "각 시·군이 표준데이터에 등록한 도서관만 있습니다. 작은도서관 일부는 시·군이 등록하지 않아 빠져 있을 수 있습니다."
+ },
+ "waste_discharge": {
+  "title": "생활쓰레기 배출요일",
+  "provider": "행정안전부·지방자치단체",
+  "dataset": "생활쓰레기배출정보 (localdata.go.kr, data.go.kr 15075534)",
+  "url": "https://file.localdata.go.kr/",
+  "basis": "시·군별 상이 (항목별 표시)",
+  "page_updated": "매일 갱신",
+  "license": "이용허락 제한 없음",
+  "note": "지자체가 등록한 기준일이 오래된 곳이 있습니다. 기준일을 함께 표시했으니 최신 안내는 시청 누리집에서 확인하세요."
+ },
+ "bulky": {
+  "title": "대형폐기물 수수료",
+  "provider": "환경부·지방자치단체",
+  "dataset": "전국대형폐기물수거수수료정보표준데이터 (data.go.kr 15114146)",
+  "url": "https://www.data.go.kr/data/15114146/standard.do",
+  "basis": "시·군별 상이 (항목별 표시)",
+  "page_updated": "2026-12-14",
+  "license": "공공누리 제1유형(출처표시)",
+  "note": "기준일이 오래된 시·군이 있습니다. 실제 신고 전에 시청 안내와 수수료를 다시 확인하세요."
+ },
+ "bins": {
+  "title": "의류수거함",
+  "provider": "환경부·지방자치단체",
+  "dataset": "전국의류수거함표준데이터 (data.go.kr 15139214)",
+  "url": "https://www.data.go.kr/data/15139214/standard.do",
+  "basis": "시·군별 상이 (항목별 표시)",
+  "page_updated": "2026-12-21",
+  "license": "공공누리 제1유형(출처표시)",
+  "note": "표준데이터에 등록된 시·군만 있습니다. 수거함 위치는 수시로 바뀔 수 있습니다."
+ },
+ "festivals": {
+  "title": "지역 축제",
+  "provider": "문화체육관광부·한국관광공사·지방자치단체",
+  "dataset": "전국문화축제표준데이터 (data.go.kr 15013104)",
+  "url": "https://www.data.go.kr/data/15013104/standard.do",
+  "basis": "시·군별 상이 (항목별 표시)",
+  "page_updated": "2026-08-20",
+  "license": "공공누리 제1유형(출처표시)",
+  "note": "지난 연도 축제가 포함되어 있어 지난 축제(연례 참고)와 예정 축제를 구분해 표시했습니다. 다음 해 일정은 시·문화재단 공지로 확인하세요."
+ }
+}
