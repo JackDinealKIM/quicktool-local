@@ -3642,7 +3642,7 @@ def _pd_waste_discharge_rows(raw):
     if len(raw) <= 20:
         for x in raw:
             region = esc(x["g"])
-            if x["t"] and x["t"] != x["g"]:
+            if x["t"] and x["t"] not in (x["g"], "없음"):
                 region += f' <span class="muted">— {esc(x["t"])}</span>'
             rows.append(dict(x, region_html=region))
     else:
@@ -3651,7 +3651,7 @@ def _pd_waste_discharge_rows(raw):
             k = (x["pt"], x["ld"], x["fd"], x["rd"], x["lt"], x["ft"], x["rt"], x["no"],
                  x["dept"], x["tel"], x["basis"])
             groups.setdefault(k, [])
-            nm = x["t"] or x["g"]
+            nm = x["t"] if x["t"] not in ("", "없음") else x["g"]
             if nm and nm not in groups[k]:
                 groups[k].append(nm)
         for k, names in groups.items():
