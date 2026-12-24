@@ -18,8 +18,10 @@ import datetime
 import html
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import site_config as CFG  # noqa: E402
@@ -36,6 +38,9 @@ CAT_BY_SLUG = {c["slug"]: c for c in CFG.CATEGORIES}
 ACADEMY_SLUGS = [c["slug"] for c in CFG.CATEGORIES if c.get("academy")]
 OTHER = {"slug": "other", "label": "기타 업종", "phrase": "그 밖의 업종"}
 
+# 사이트맵 lastmod용 소식 날짜 (main에서 채운다)
+NEWS_LASTMOD = {}
+
 
 def esc(s):
     return html.escape(str(s), quote=True)
@@ -48,6 +53,49 @@ def comma(n):
 def md(d):
     """YYYY-MM-DD → MM.DD"""
     return d[5:].replace("-", ".")
+
+
+def kr_date(d):
+    """YYYY-MM-DD → YYYY.MM.DD"""
+    return d.replace("-", ".")
+
+
+def load_news(path):
+    """data/news.json 단일 파일을 읽고 필수 항목을 검사한다."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    items = data.get("items") or []
+    ids = set()
+    city_slugs = {c["slug"] for c in CFG.CITIES}
+    for it in items:
+        for k in ("id", "city", "category", "title", "summary", "date",
+                  "source_name", "source_url", "verified"):
+            if not str(it.get(k, "")).strip():
+                raise SystemExit(f"news.json 항목에 {k}가 비어 있습니다: {it.get('id')}")
+        if it["city"] not in city_slugs:
+            raise SystemExit(f"news.json city 값이 잘못됐습니다: {it['city']}")
+        if it["id"] in ids:
+            raise SystemExit(f"news.json id가 중복입니다: {it['id']}")
+        if not re.fullmatch(r"[a-z0-9-]+", it["id"]):
+            raise SystemExit(f"news.json id는 영문 소문자·숫자·하이픈만 씁니다: {it['id']}")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", it["date"]):
+            raise SystemExit(f"news.json date 형식이 YYYY-MM-DD가 아닙니다: {it['id']}")
+        if not it["source_url"].startswith("http"):
+            raise SystemExit(f"news.json source_url이 http(s)가 아닙니다: {it['id']}")
+        ids.add(it["id"])
+    items.sort(key=lambda x: (x["date"], x["id"]), reverse=True)
+    data["items"] = items
+    return data
+
+
+def report_link(where):
+    """가맹점 오류·신규 제보용 mailto 링크."""
+    subject = f"[퀵툴즈 로컬] 가맹점 정보 오류·신규 제보 — {where}"
+    body = ("가게 이름: \n주소: \n바로잡을 내용(또는 새로 알려주실 가게 정보): \n\n"
+            "※ 보고 있는 지도 화면 주소를 함께 적어 주시면 확인이 빠릅니다.\n")
+    href = "mailto:" + CFG.EMAIL + "?subject=" + quote(subject) + "&body=" + quote(body)
+    return (f'<p class="report-line">가맹점 정보가 실제와 다른가요? '
+            f'<a href="{esc(href)}">오류·신규 가맹점 제보하기</a>'
+            f'<span class="muted"> — {esc(CFG.EMAIL)}로 메일이 열립니다.</span></p>')
 
 
 # ────────────────────────────────────────────────────────────── 데이터 처리
@@ -284,7 +332,8 @@ cfg_head_city = [None]
 
 def header(base, active=None):
     links = [("구리", f"{base}guri/", "guri"), ("남양주", f"{base}namyangju/", "namyangju"),
-             ("하남", f"{base}hanam/", "hanam")]
+             ("하남", f"{base}hanam/", "hanam"), ("소식", f"{base}news/", "news"),
+             ("계산기", f"{base}calculator/", "calculator")]
     nav = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if slug == active else ""}>{label}</a>'
         for label, href, slug in links
@@ -296,7 +345,7 @@ def header(base, active=None):
       <span class="mark__badge" aria-hidden="true">L</span>
       <span class="mark__txt"><b>{esc(BRAND)}</b><i>LOCAL.QUICKTOOL.KR</i></span>
     </a>
-    <nav class="nav" aria-label="지역 선택">{nav}</nav>
+    <nav class="nav" aria-label="주요 메뉴">{nav}</nav>
     <a class="bar__home" href="{CFG.MAIN_SITE}" rel="noopener">퀵툴즈 도구 <span aria-hidden="true">↗</span></a>
   </div>
 </header>"""
@@ -325,6 +374,8 @@ def footer(base):
           <li><a href="{base}guri/gift-card/">구리 가맹점 지도</a></li>
           <li><a href="{base}namyangju/gift-card/">남양주 가맹점 지도</a></li>
           <li><a href="{base}hanam/gift-card/">하남 가맹점 지도</a></li>
+          <li><a href="{base}news/">새 소식</a></li>
+          <li><a href="{base}calculator/">절약 계산기</a></li>
           <li><a href="{SITE}/sitemap.xml">사이트맵</a></li>
           <li><a href="{SITE}/rss.xml">RSS</a></li>
         </ul>
@@ -374,7 +425,7 @@ def page(title, desc, path, base, body, active=None, og="og-local", extra_ld=Non
 # ────────────────────────────────────────────────────────────── 페이지
 
 
-def build_hub(out, city_pack):
+def build_hub(out, city_pack, news):
     total = sum(p["total"] for p in city_pack.values())
     cat_totals = collections.Counter()
     for p in city_pack.values():
@@ -399,7 +450,19 @@ def build_hub(out, city_pack):
          "지금은 구리시, 남양주시, 하남시 3개 시만 열려 있습니다. 같은 공공데이터로 경기도 다른 시·군도 늘려 갈 예정입니다."),
         ("돈이 드나요? 회원가입을 해야 하나요?",
          "무료이고 회원가입이나 로그인이 필요 없습니다. 페이지를 열기만 하면 바로 볼 수 있습니다."),
+        ("내 주변 거리순 정렬과 단골 저장은 어떻게 쓰나요?",
+         "가맹점 지도에서 [내 주변 거리순]을 누르면 위치 권한을 허용한 경우 현재 위치에서 가까운 순으로 정렬하고 각 가게까지의 거리를 보여 줍니다. "
+         "가게 오른쪽 ☆를 누르면 이 브라우저에 단골로 저장되고, 이 홈의 [내 단골]이나 지도의 [☆ 내 단골]에서 모아 볼 수 있습니다. "
+         "위치와 단골 목록은 기기 밖으로 보내지 않습니다."),
     ]
+
+    city_map = {p["cfg"]["slug"]: p["cfg"] for p in city_pack.values()}
+    latest_news = news["items"][:3]
+    news_teaser = f"""
+  <section class="wrap sec" aria-label="최신 소식">
+    <div class="sec__head"><h2 class="h2">최신 소식</h2><a class="sec__more" href="news/">새 소식 전체 보기 →</a></div>
+    {news_mini_html(latest_news, city_map, "news/#")}
+  </section>""" if latest_news else ""
 
     city_cards = []
     for slug in ("guri", "namyangju", "hanam"):
@@ -461,12 +524,28 @@ def build_hub(out, city_pack):
       <a href="guri/gift-card/english/">영어학원</a>
       <a href="guri/gift-card/pediatrics/">소아과</a>
     </div>
+    <div class="hero__cta">
+      <a class="btn btn--ghost" href="calculator/">지역화폐 절약 계산기</a>
+      <a class="btn btn--ghost" href="news/">새 소식·공지</a>
+    </div>
   </section>
 
   <section class="wrap sec" aria-label="지역별 가맹점">
     <div class="city-grid">{''.join(city_cards)}
     </div>
   </section>
+
+  <section class="wrap sec" id="my-favs">
+    <div class="sec__head">
+      <h2 class="h2">내 단골 <span class="muted mono" id="fav-home-count">(0)</span></h2>
+      <p>지도에서 ☆ 단골 저장을 누른 가게가 여기에 모입니다. 이 브라우저에만 저장되고 다른 기기에는 남지 않습니다.</p>
+    </div>
+    <div class="fav-home" id="fav-home">
+      <div class="panel"><p class="body-p">아직 저장한 단골이 없습니다. <a href="guri/gift-card/">구리 가맹점 지도</a>, <a href="namyangju/gift-card/">남양주 가맹점 지도</a>, <a href="hanam/gift-card/">하남 가맹점 지도</a>에서 가게 오른쪽의 ☆를 누르면 이곳에 모여요.</p></div>
+    </div>
+  </section>
+
+{news_teaser}
 
   <section class="wrap sec">
     <div class="stat-grid">
@@ -528,7 +607,7 @@ def guides_html(c):
     return {"benefits": benefits, "limits": limits, "contacts": contacts, "links": links}
 
 
-def build_city(out, slug, p):
+def build_city(out, slug, p, news=None):
     c = p["cfg"]
     stats = p["stats"]
     total = p["total"]
@@ -587,6 +666,19 @@ def build_city(out, slug, p):
     </ul>
   </section>"""
 
+    city_news = [x for x in (news or {}).get("items", []) if x["city"] == slug]
+    news_teaser = ""
+    if city_news:
+        article_map = {slug: c}
+        news_teaser = f"""
+  <section class="wrap sec">
+    <div class="sec__head">
+      <h2 class="h2">{esc(c['short'])} 새 소식</h2>
+      <a class="sec__more" href="news/">소식 전체 보기 →</a>
+    </div>
+    {news_mini_html(city_news[:3], article_map, "news/#")}
+  </section>"""
+
     body = f"""<main id="main">
   {crumb_html([("홈", base), (c['name'], None)])}
   <section class="hero wrap hero--sub">
@@ -596,6 +688,8 @@ def build_city(out, slug, p):
     <div class="hero__cta">
       <a class="btn btn--primary" href="gift-card/">지도에서 가맹점 찾기</a>
       <a class="btn btn--ghost" href="events/">이번 주 행사·공연</a>
+      <a class="btn btn--ghost" href="{base}calculator/">절약 계산기</a>
+      <a class="btn btn--ghost" href="news/">{esc(c['short'])} 새 소식</a>
     </div>
     <ul class="hero__meta">
       <li><b class="mono">{comma(total)}</b><span>가맹점</span></li>
@@ -632,13 +726,18 @@ def build_city(out, slug, p):
         <h4>공식 안내</h4>
         <ul class="linklist">{g['links']}</ul>
         <p class="source-note">공식 안내 최종 확인: {esc(CFG.BUILD_DATE)} (각 누리집 최종 수정일 기준)</p>
+        <ul class="linklist">
+          <li><a href="{base}calculator/">{esc(c['currency'])} 충전 인센티브 절약 계산기 <span aria-hidden="true">→</span></a></li>
+          <li><a href="{base}news/">{esc(c['short'])} 새 소식·공지 모아보기 <span aria-hidden="true">→</span></a></li>
+        </ul>
       </div>
     </div>
   </section>
-{event_teaser}
+{event_teaser}{news_teaser}
   <section class="wrap sec">
     <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
     {faq_html(faqs)}
+    {report_link(c['name'])}
   </section>
 </main>"""
 
@@ -683,6 +782,10 @@ def build_giftcard(out, slug, p, manifest):
          "그 뒤에 새로 등록됐거나 휴업·폐업·상태 미확인인 가게는 빠질 수 있습니다. 경기지역화폐 앱에서 확인해 주세요."),
         ("이 가게가 정말 가맹점인가요?",
          "가맹점은 수시로 바뀝니다. 결제 전에 매장에 물어보거나 경기지역화폐 앱의 '가맹점 찾기'에서 한 번 더 확인하세요."),
+        ("내 주변 거리순 정렬과 단골 저장은 어떻게 쓰나요?",
+         "가게 이름 아래 목록에서 [내 주변 거리순]을 누르면 현재 위치에서 가까운 순으로 정렬하며 각 가게까지의 거리를 보여 줍니다. "
+         "위치 권한을 허용하지 않으면 안내 문구와 함께 동네 선택으로 골라 볼 수 있습니다. "
+         "가게 오른쪽 ☆를 누르면 이 브라우저에 단골로 저장되고, [☆ 내 단골] 버튼을 누르면 저장한 가게만 모아 보여 줍니다."),
     ]
 
     body = f"""<main id="main">
@@ -709,7 +812,13 @@ def build_giftcard(out, slug, p, manifest):
       </div>
       <div class="filters__btn"><button type="button" class="btn btn--ghost" id="reset">초기화</button></div>
     </form>
+    <div class="quick-tools" role="group" aria-label="편의 기능">
+      <button type="button" class="btn btn--ghost" id="nearby" aria-pressed="false">내 주변 거리순</button>
+      <button type="button" class="btn btn--ghost" id="fav-filter" aria-pressed="false">☆ 내 단골 <span class="mono" id="fav-count">(0)</span></button>
+      <p class="quick-note" id="nearby-note" role="status" aria-live="polite">가게를 누르면 지도에서 위치를 보여 주고, 오른쪽 ☆로 단골을 저장할 수 있습니다.</p>
+    </div>
     <p class="map-status" id="status" role="status" aria-live="polite">가맹점 데이터를 불러오는 중…</p>
+    <noscript><p class="quick-note">지도와 실시간 검색은 브라우저에서 자바스크립트를 켜야 동작합니다. 아래 업종별 목록은 자바스크립트 없이도 볼 수 있습니다.</p></noscript>
     <div class="map-box">
       <div id="map" data-city="{slug}" aria-label="{esc(c['short'])} 가맹점 지도"></div>
       <div id="map-msg" class="map-msg" hidden></div>
@@ -733,6 +842,7 @@ def build_giftcard(out, slug, p, manifest):
   <section class="wrap sec">
     <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
     {faq_html(faqs)}
+    {report_link(c['name'] + ' 가맹점 지도')}
   </section>
 </main>"""
 
@@ -1000,6 +1110,7 @@ def build_categories(out, slug, p, city_pack):
       <ul class="linklist">
         <li><a href="{base}{slug}/">{esc(c['name'])} {esc(c['currency'])} 전체 안내 (혜택·사용 제한·문의처) <span aria-hidden="true">→</span></a></li>
         <li><a href="{base}{slug}/gift-card/">지도에서 {esc(c['short'])} 전체 가맹점 찾기 <span aria-hidden="true">→</span></a></li>
+        <li><a href="{base}calculator/">{esc(c['currency'])} 절약 계산기 <span aria-hidden="true">→</span></a></li>
       </ul>
     </div>
   </section>"""
@@ -1059,6 +1170,7 @@ def build_categories(out, slug, p, city_pack):
     <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
     {faq_html(faqs)}
     <p class="source-note">출처: 경기도 공공데이터 경기데이터드림 「지역화폐 가맹점 현황」({esc(date_txt)} 기준, 계속사업자만)을 {esc(BRAND)}이 정리했습니다. 전화번호·영업시간 항목은 원본에 없습니다. 결제 전에 매장이나 경기지역화폐 앱에서 확인하세요.</p>
+    {report_link(c['name'] + ' ' + label)}
   </section>
 </main>"""
 
@@ -1232,6 +1344,369 @@ def build_events(out, slug, p):
     return {"title": title, "desc": desc, "path": path}
 
 
+# ────────────────────────────────────────────────────────────── 새 소식·계산기
+
+
+def news_mini_html(items, city_map, prefix):
+    lis = []
+    for n in items:
+        c = city_map.get(n["city"])
+        short = c["short"] if c else n["city"]
+        lis.append(
+            f'<li><span class="badge badge--city">{esc(short)}</span>'
+            f'<a href="{prefix}{esc(n["id"])}">{esc(n["title"])}</a>'
+            f'<time class="mono" datetime="{esc(n["date"])}">{esc(md(n["date"]))}</time></li>')
+    return '<ul class="news-mini">' + "".join(lis) + "</ul>"
+
+
+def news_card_html(n, city_map, base="", link_city=False):
+    c = city_map[n["city"]]
+    if link_city:
+        city_badge = f'<a class="badge badge--city" href="{base}{n["city"]}/news/">{esc(c["short"])}</a>'
+    else:
+        city_badge = f'<span class="badge badge--city">{esc(c["short"])}</span>'
+    src = (f'<a href="{esc(n["source_url"])}" rel="noopener" target="_blank">{esc(n["source_name"])} '
+           f'<span aria-hidden="true">↗</span></a>')
+    if n.get("source_url2"):
+        src += (f'<a href="{esc(n["source_url2"])}" rel="noopener" target="_blank">{esc(n["source_name2"])} '
+                f'<span aria-hidden="true">↗</span></a>')
+    period = f'<dt>기간</dt><dd>{esc(n["period"])}</dd>' if n.get("period") else ""
+    return f'''<article class="news-card" id="{esc(n['id'])}">
+        <div class="news-card__top">{city_badge}<span class="badge badge--cat">{esc(n['category'])}</span><time class="news-date mono" datetime="{esc(n['date'])}">{esc(kr_date(n['date']))}</time></div>
+        <h3>{esc(n['title'])}</h3>
+        <p class="news-sum">{esc(n['summary'])}</p>
+        <dl class="news-meta">{period}<dt>출처</dt><dd class="news-src">{src}</dd></dl>
+        <p class="event-verified">확인일 {esc(n['verified'])}</p>
+      </article>'''
+
+
+def news_article_ld(n):
+    return {
+        "@type": "NewsArticle",
+        "headline": n["title"],
+        "datePublished": n["date"],
+        "url": f"{SITE}/news/#{n['id']}",
+        "mainEntityOfPage": f"{SITE}/news/#{n['id']}",
+        "articleSection": n["category"],
+        "publisher": {"@type": "Organization", "name": "퀵툴즈", "url": CFG.MAIN_SITE},
+        "isBasedOn": n["source_url"],
+        "inLanguage": "ko",
+    }
+
+
+def build_news_hub(out, news, city_pack):
+    items = news["items"]
+    city_map = {p["cfg"]["slug"]: p["cfg"] for p in city_pack.values()}
+    city_order = [p["cfg"]["slug"] for p in city_pack.values()]
+    counts = collections.Counter(x["city"] for x in items)
+    base = "../"
+    n = len(items)
+    updated = news.get("updated") or CFG.BUILD_DATE
+
+    chips = f'<a href="{base}news/" aria-current="page">전체 <b>{n}</b></a>' + "".join(
+        f'<a href="{base}{slug}/news/">{esc(city_map[slug]["short"])} 소식 <b>{counts.get(slug, 0)}</b></a>'
+        for slug in city_order)
+    cards = "".join(news_card_html(x, city_map, base=base, link_city=True) for x in items)
+    city_links = "".join(
+        f'<a class="cat-card" href="{base}{slug}/news/"><span>{esc(city_map[slug]["name"])} 새 소식</span>'
+        f'<b class="mono">{counts.get(slug, 0)}건</b></a>' for slug in city_order)
+
+    faqs = [
+        ("퀵툴즈 로컬 새 소식은 어디서 모았나요?",
+         "구리시청·남양주시청·하남시청 공지사항, 하머니 알림판, 문화재단·도서관 안내와 지방 언론 보도를 직접 확인해 정리했습니다. "
+         "각 소식 카드에 원문 출처 링크와 확인일을 붙였습니다."),
+        ("얼마나 자주 새 소식이 올라오나요?",
+         "지역화폐 인센티브율·월 한도처럼 자주 바뀌는 소식과 시청 공지, 연말연시 행사를 확인되는 대로 추가합니다. "
+         "새 소식이 올라오면 이 페이지와 RSS(rss.xml)에 함께 반영됩니다."),
+        ("지역화폐 인센티브가 바뀐 것 같아요. 어디서 확인하나요?",
+         "이 페이지의 지역화폐 소식과 각 시 뉴스 페이지에서 최근 변경을 볼 수 있고, 절약 계산기에서 최신 인센티브율과 월 한도로 "
+         "예상 절약액을 계산해 볼 수 있습니다. 충전 전에는 경기지역화폐 앱 공지도 확인하세요."),
+        ("소식에 틀린 내용이 있으면 어떻게 하나요?",
+         f"각 카드의 출처 링크에서 원문을 다시 확인할 수 있습니다. 잘못된 내용이나 새 소식을 알려 주시려면 {CFG.EMAIL}로 연락해 주세요."),
+    ]
+
+    body = f"""<main id="main">
+  {crumb_html([("홈", base), ("새 소식", None)])}
+  <section class="wrap hero hero--sub hero--tight">
+    <p class="kick">새 소식 · {esc(kr_date(updated))} 기준</p>
+    <h1 class="h1">구리·남양주·하남<br><em>새 소식</em></h1>
+    <p class="lede">지역화폐 인센티브 변경부터 시청 공지, 교통·안전 소식까지 구리·남양주·하남의 최신 소식을 공식 출처와 함께 정리했습니다. {esc(kr_date(updated))} 기준 확인한 소식 <strong>{n}건</strong>입니다.</p>
+    <div class="chips" aria-label="지역별 소식">{chips}</div>
+  </section>
+
+  <section class="wrap sec" aria-label="최신 소식 목록">
+    <div class="sec__head"><h2 class="h2">최신 소식</h2><p>최신순 · {n}건</p></div>
+    <div class="news-grid">{cards}</div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">도시별 소식</h2><p>도시를 고르면 그 지역 소식만 모아 볼 수 있습니다.</p></div>
+    <div class="cat-grid">{city_links}</div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="panel panel--accent">
+      <div>
+        <p class="kick">지역화폐 혜택 계산</p>
+        <h2 class="h2">인센티브로 얼마 아끼는지 계산해 보세요</h2>
+        <p class="body-p">구리사랑카드·남양주사랑상품권·하머니의 인센티브율과 월 한도로 월·연 절약액을 바로 계산할 수 있습니다.</p>
+      </div>
+      <a class="btn btn--primary" href="{base}calculator/">절약 계산기</a>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">이번 주 행사·공연·전시도 함께 보기</h2></div>
+    <ul class="linklist">
+      <li><a href="{base}guri/events/">구리 이번 주 행사·공연·전시 <span aria-hidden="true">→</span></a></li>
+      <li><a href="{base}namyangju/events/">남양주 이번 주 행사·공연·전시 <span aria-hidden="true">→</span></a></li>
+      <li><a href="{base}hanam/events/">하남 이번 주 행사·공연·전시 <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(faqs)}
+    <p class="source-note">{esc(CFG.NEWS_SOURCE_NOTE)}</p>
+  </section>
+</main>"""
+
+    cfg_head_city[0] = None
+    desc = ("구리·남양주·하남의 지역화폐 인센티브·한도 변경, 시청 공지와 연말연시 행사를 "
+            f"공식 출처 링크와 함께 정리했습니다. {esc(kr_date(updated))} 기준 확인한 최신 소식 {n}건입니다.")
+    path = "/news/"
+    title = f"구리·남양주·하남 새 소식 — 지역화폐 인센티브·공지 | {BRAND}"
+    ld = [
+        {"@context": "https://schema.org", "@type": "CollectionPage", "name": "구리·남양주·하남 새 소식",
+         "url": SITE + path, "description": desc, "inLanguage": "ko", "dateModified": updated,
+         "isPartOf": website_ld(),
+         "mainEntity": {"@type": "ItemList", "numberOfItems": n,
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": i + 1, "item": news_article_ld(x)}
+                            for i, x in enumerate(items)]}},
+        breadcrumb_ld([("홈", "/"), ("새 소식", path)]),
+        faq_ld(faqs),
+    ]
+    (out / "news").mkdir(parents=True, exist_ok=True)
+    (out / "news" / "index.html").write_text(
+        page(title, desc, path, base, body, active="news", og="og-local", extra_ld=ld), encoding="utf-8")
+    return {"title": title, "desc": desc, "path": path}
+
+
+def build_city_news(out, slug, p, news, city_pack):
+    c = p["cfg"]
+    base = "../../"
+    city_map = {x["cfg"]["slug"]: x["cfg"] for x in city_pack.values()}
+    city_order = [x["cfg"]["slug"] for x in city_pack.values()]
+    counts = collections.Counter(x["city"] for x in news["items"])
+    items = [x for x in news["items"] if x["city"] == slug]
+    n = len(items)
+    updated = news.get("updated") or CFG.BUILD_DATE
+    cards = "".join(news_card_html(x, {slug: c}, base=base) for x in items)
+    inc = next((x for x in CFG.INCENTIVES if x["slug"] == slug), None)
+
+    faqs = []
+    if inc:
+        faqs.append((f"{c['currency']} 인센티브는 지금 얼마인가요?",
+                     f"{inc['basis']} (확인일 {inc['verified']}, 출처: {inc['source_name']})"))
+    faqs += [
+        (f"{c['short']} 소식은 어디서 확인하나요?",
+         f"{c['name']} 공지사항·문화재단·도서관 등 공식 누리집과 지방 언론 보도를 확인해 정리합니다. "
+         "각 카드의 출처 링크에서 원문을 볼 수 있습니다."),
+        ("다른 도시 소식과 절약 계산기는 어디에 있나요?",
+         "전체 소식은 새 소식 허브에서, 충전 인센티브로 아끼는 금액은 절약 계산기에서 볼 수 있습니다. "
+         f"이번 주 공연·전시 일정은 {c['short']} 행사 페이지에 정리해 두었습니다."),
+    ]
+
+    other_links = "".join(
+        f'<a class="cat-card" href="{base}{s2}/news/"><span>{esc(city_map[s2]["short"])} 새 소식</span>'
+        f'<b class="mono">{counts.get(s2, 0)}건</b></a>' for s2 in city_order if s2 != slug)
+
+    body = f"""<main id="main">
+  {crumb_html([("홈", base), (c['name'], base + slug + "/"), ("새 소식", None)])}
+  <section class="wrap hero hero--sub hero--tight">
+    <p class="kick">{esc(c['name'])} · 새 소식</p>
+    <h1 class="h1">{esc(c['short'])} <em>새 소식</em></h1>
+    <p class="lede">{esc(c['name'])}의 최근 소식을 공식 출처와 함께 정리했습니다. {esc(kr_date(updated))} 기준 {n}건이며, 지역화폐 인센티브와 시청 공지를 확인되는 대로 더합니다.</p>
+    <div class="hero__cta">
+      <a class="btn btn--ghost" href="{base}news/">전체 새 소식</a>
+      <a class="btn btn--ghost" href="{base}calculator/">절약 계산기</a>
+      <a class="btn btn--ghost" href="../gift-card/">가맹점 지도</a>
+      <a class="btn btn--ghost" href="../events/">이번 주 행사</a>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-label="{esc(c['short'])} 최신 소식">
+    <div class="sec__head"><h2 class="h2">{esc(c['short'])} 최신 소식</h2><p>최신순 · {n}건</p></div>
+    <div class="news-grid">{cards or '<p class="body-p">등록된 소식이 아직 없습니다.</p>'}</div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">다른 도시 소식</h2><a class="sec__more" href="{base}news/">전체 새 소식 →</a></div>
+    <div class="cat-grid">{other_links}</div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(faqs)}
+    <p class="source-note">{esc(CFG.NEWS_SOURCE_NOTE)}</p>
+  </section>
+</main>"""
+
+    cfg_head_city[0] = c["name"]
+    desc = (f"{c['name']}의 최신 소식 {n}건을 공식 출처와 함께 정리했습니다. "
+            f"{c['currency']} 인센티브·월 한도와 시청 공지, 교통·안전 소식을 {esc(kr_date(updated))} 기준으로 확인했습니다.")
+    path = f"/{slug}/news/"
+    title = f"{c['short']} 새 소식 — {c['currency']} 인센티브·시청 공지 | {BRAND}"
+    ld = [
+        {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{c['short']} 새 소식",
+         "url": SITE + path, "description": desc, "inLanguage": "ko", "dateModified": updated,
+         "isPartOf": website_ld(),
+         "mainEntity": {"@type": "ItemList", "numberOfItems": n,
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": i + 1, "item": news_article_ld(x)}
+                            for i, x in enumerate(items)]}},
+        breadcrumb_ld([("홈", "/"), (c["name"], f"/{slug}/"), ("새 소식", path)]),
+        faq_ld(faqs),
+    ]
+    (out / slug / "news").mkdir(parents=True, exist_ok=True)
+    (out / slug / "news" / "index.html").write_text(
+        page(title, desc, path, base, body, active="news", og=f"og-{slug}", extra_ld=ld), encoding="utf-8")
+    return {"title": title, "desc": desc, "path": path}
+
+
+def build_calculator(out):
+    base = "../"
+    presets = [{"slug": x["slug"], "name": x["name"], "rate": x["rate"], "limit": x["limit"],
+                "basis": x["basis"], "verified": x["verified"],
+                "source_name": x["source_name"], "source_url": x["source_url"]}
+               for x in CFG.INCENTIVES]
+    preset_opts = "".join(f'<option value="{esc(x["slug"])}">{esc(x["name"])}</option>'
+                          for x in CFG.INCENTIVES)
+    first = CFG.INCENTIVES[0]
+    preset_cards = []
+    for x in CFG.INCENTIVES:
+        preset_cards.append(f'''<article class="event-card" id="preset-{esc(x["slug"])}">
+        <div class="event-card__top"><span class="badge badge--cat">{esc(x["name"])}</span><span class="event-date mono">확인일 {esc(x["verified"])}</span></div>
+        <h3>{esc(x["name"])} — {x["rate"]:g}% · 월 {comma(x["limit"])}원 한도</h3>
+        <p class="event-note">{esc(x["basis"])}</p>
+        <p class="event-src"><a href="{esc(x["source_url"])}" rel="noopener" target="_blank">출처: {esc(x["source_name"])} <span aria-hidden="true">↗</span></a></p>
+      </article>''')
+
+    faqs = [
+        ("계산기에 나오는 인센티브율과 한도는 어디서 확인한 값인가요?",
+         "2026년 12월 24일 기준으로 각 시청 공식 안내와 공개 자료를 확인해 넣었습니다. 구리사랑카드는 상시 8%·월 50만 원, "
+         "남양주사랑상품권은 10%·월 30만 원, 하머니는 2027년 1월 8%·월 20만 원입니다. 예산이나 정책에 따라 달라지므로 "
+         "계산기의 숫자를 직접 고쳐 볼 수 있고, 충전 전에 경기지역화폐 앱 공지를 확인하세요."),
+        ("월 충전 한도를 넘겨 충전하면 어떻게 되나요?",
+         "한도를 넘는 금액에는 인센티브가 붙지 않습니다. 그래서 한도를 넘겨 충전하면 실제로 아끼는 비율을 뜻하는 체감 할인율이 내려갑니다. "
+         "계산기에서 충전액을 바꾸면 체감 할인율이 바로 바뀌는 것을 볼 수 있습니다."),
+        ("충전한 돈을 다 쓰지 못하면 절약액은 얼마인가요?",
+         "사용 비중을 100%보다 낮추면 그만큼 실제로 쓴 몫의 절약액만 계산합니다. 쓰지 않고 남긴 금액은 사라지지 않고 잔액으로 남아 다음 달에 이어 쓸 수 있습니다."),
+        ("소득공제도 함께 받을 수 있나요?",
+         "경기지역화폐 카드는 결제액에 대해 연말정산 소득공제 30%를 받을 수 있습니다. 경기지역화폐 앱에서 미리 신청해야 하고, "
+         "신청 전 결제분은 소급 적용되지 않습니다. 카드·체크카드 공제와 비교하려면 퀵툴즈의 연말정산 신용카드·체크카드 소득공제 계산기를 함께 써 보세요."),
+        ("계산 결과가 실제와 다를 수 있나요?",
+         "이 계산기는 참고용입니다. 인센티브율·월 한도·예산은 달마다 바뀌고, 예산이 소진되면 조기에 종료될 수 있습니다. "
+         "또 남양주 특별할인가맹점처럼 매장 할인이 따로 붙는 경우는 이 계산에 넣지 않았습니다."),
+    ]
+
+    body = f"""<main id="main">
+  {crumb_html([("홈", base), ("절약 계산기", None)])}
+  <section class="wrap hero hero--sub hero--tight">
+    <p class="kick">지역화폐 절약 계산기</p>
+    <h1 class="h1">구리사랑카드·남양주사랑상품권<br><em>하머니</em> 절약 계산기</h1>
+    <p class="lede">월 충전액과 사용 비중을 넣으면 충전 인센티브로 한 달에, 1년에 얼마를 아끼는지 바로 계산합니다. 2026년 12월 24일 확인한 공식 인센티브율과 월 한도를 프리셋으로 넣었고, 숫자는 직접 고쳐 쓸 수 있습니다.</p>
+  </section>
+
+  <section class="wrap sec">
+    <div class="calc-grid">
+      <form class="calc-form panel" id="calc-form" onsubmit="return false">
+        <h2 class="h2">충전 계획 입력</h2>
+        <div class="calc-field">
+          <label for="calc-preset">지역화폐</label>
+          <select id="calc-preset">{preset_opts}</select>
+        </div>
+        <div class="calc-row">
+          <div class="calc-field">
+            <label for="calc-rate">인센티브율 (%)</label>
+            <input id="calc-rate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="{first['rate']:g}">
+          </div>
+          <div class="calc-field">
+            <label for="calc-limit">월 충전 한도 (원)</label>
+            <input id="calc-limit" type="number" inputmode="numeric" min="0" step="10000" value="{first['limit']}">
+          </div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-field">
+            <label for="calc-charge">월 충전액 (원)</label>
+            <input id="calc-charge" type="number" inputmode="numeric" min="0" step="10000" value="{first['limit']}">
+          </div>
+          <div class="calc-field">
+            <label for="calc-share">사용 비중 (%)</label>
+            <input id="calc-share" type="number" inputmode="decimal" min="0" max="100" step="1" value="100">
+          </div>
+        </div>
+        <p class="calc-hint" id="calc-preset-basis">{esc(first['basis'])}</p>
+      </form>
+
+      <div class="calc-result panel" aria-live="polite">
+        <h2 class="h2">계산 결과</h2>
+        <dl class="calc-out">
+          <div><dt>월 절약액</dt><dd><b class="mono" id="calc-month">40,000원</b><span>한 달 기준</span></dd></div>
+          <div><dt>연 절약액</dt><dd><b class="mono" id="calc-year">480,000원</b><span>12개월 기준</span></dd></div>
+          <div><dt>체감 할인율</dt><dd><b class="mono" id="calc-eff">8.0%</b><span>실제로 쓴 금액 대비 절약 비율</span></dd></div>
+        </dl>
+        <p class="calc-note" id="calc-note"></p>
+      </div>
+    </div>
+    <p class="source-note">계산식: 월 절약액 = min(월 충전액, 월 충전 한도) × 인센티브율 × 사용 비중, 연 절약액 = 월 절약액 × 12, 체감 할인율 = 월 절약액 ÷ (월 충전액 × 사용 비중). 남양주 특별할인가맹점의 매장 할인과 카드 소득공제는 계산에 넣지 않았습니다.</p>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">지역별 인센티브 기준 (2026-12-24 확인)</h2><p>달마다·예산에 따라 바뀔 수 있습니다.</p></div>
+    <div class="event-grid">{''.join(preset_cards)}</div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="panel panel--accent">
+      <div>
+        <p class="kick">퀵툴즈 본진 생활 계산기</p>
+        <h2 class="h2">카드 소득공제까지 함께 확인하세요</h2>
+        <p class="body-p">지역화폐 결제액은 연말정산 소득공제 30% 대상입니다(앱에서 신청 필요). <a href="https://quicktool.kr/20-card-deduction-calc/" rel="noopener">연말정산 신용카드·체크카드 소득공제 계산기</a>에서 총급여 25% 문턱과 추가공제까지 한 번에 계산해 보세요.</p>
+      </div>
+      <a class="btn btn--primary" href="https://quicktool.kr/20-card-deduction-calc/" rel="noopener">소득공제 계산기 <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(faqs)}
+  </section>
+</main>"""
+
+    cfg_head_city[0] = None
+    desc = ("구리사랑카드·남양주사랑상품권·하머니 충전 인센티브율과 월 한도로 월·연 절약액과 "
+            "체감 할인율을 계산합니다. 2026년 12월 24일 확인 기준, 숫자는 직접 수정할 수 있습니다.")
+    path = "/calculator/"
+    title = f"지역화폐 인센티브 절약 계산기 — 구리·남양주·하남 | {BRAND}"
+    ld = [
+        {"@context": "https://schema.org", "@type": "WebApplication",
+         "name": "지역화폐 인센티브 절약 계산기", "url": SITE + path, "description": desc,
+         "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "ko",
+         "isPartOf": website_ld(),
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}},
+        breadcrumb_ld([("홈", "/"), ("절약 계산기", path)]),
+        faq_ld(faqs),
+    ]
+    body += (f'\n<script>window.__CALC_PRESETS__={json.dumps(presets, ensure_ascii=False)};'
+             f'</script>\n<script src="{base}assets/js/calculator.js" defer></script>')
+    (out / "calculator").mkdir(parents=True, exist_ok=True)
+    (out / "calculator" / "index.html").write_text(
+        page(title, desc, path, base, body, active="calculator", og="og-local", extra_ld=ld), encoding="utf-8")
+    return {"title": title, "desc": desc, "path": path}
+
+
 def build_404(out):
     body = f"""<main id="main">
   <section class="wrap hero">
@@ -1257,9 +1732,14 @@ def sitemap_lastmod(path):
     """페이지 유형별 실제 기준일.
 
     - 업종 페이지: 가맹점 목록의 근거가 되는 공공데이터 기준일(2026-03-31)
-    - 허브·도시·가맹점 지도·행사: 이번 빌드에 새로 확인·정리한 날(2026-12-24)
+    - 소식 페이지: 실린 소식 중 가장 최근 날짜 (도시별로 따로)
+    - 계산기·허브·도시·가맹점 지도·행사: 이번 빌드에 새로 확인·정리한 날(2026-12-24)
     """
+    if path == "/news/":
+        return NEWS_LASTMOD.get("all") or CFG.BUILD_DATE
     parts = [x for x in path.split("/") if x]
+    if len(parts) == 2 and parts[1] == "news":
+        return NEWS_LASTMOD.get(parts[0]) or CFG.BUILD_DATE
     if len(parts) == 3 and parts[1] == "gift-card":
         return CFG.DATA_SOURCE["data_date"]
     return CFG.BUILD_DATE
@@ -1276,17 +1756,17 @@ def build_sitemap(out, entries):
     (out / "sitemap.xml").write_text(xml, encoding="utf-8")
 
 
-def build_rss(out, entries):
+def build_rss(out, entries, news_entries=None):
     def rfc(dt):
         d = datetime.datetime.fromisoformat(dt)
         return d.strftime("%a, %d %b %Y %H:%M:%S %z")[:-2] + ":" + d.strftime("%z")[-2:]
     items = []
-    for e in entries:
+    for e in (news_entries or []) + entries:
         items.append(f"""    <item>
       <title>{esc(e['title'])}</title>
       <link>{SITE}{esc(e['path'])}</link>
       <guid isPermaLink="true">{SITE}{esc(e['path'])}</guid>
-      <pubDate>{rfc(CFG.BUILD_DT)}</pubDate>
+      <pubDate>{rfc(e.get('pub') or CFG.BUILD_DT)}</pubDate>
       <description>{esc(e['desc'])}</description>
     </item>""")
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
@@ -1326,7 +1806,7 @@ Sitemap: {SITE}/sitemap.xml
     (out / "robots.txt").write_text(txt, encoding="utf-8")
 
 
-def build_llms(out, city_pack, cat_pages_by_city, events_pages):
+def build_llms(out, city_pack, cat_pages_by_city, events_pages, news=None):
     total = sum(p["total"] for p in city_pack.values())
     date_txt = CFG.DATA_SOURCE["data_date"]
     lines = []
@@ -1363,9 +1843,21 @@ def build_llms(out, city_pack, cat_pages_by_city, events_pages):
     lines.append("## 주요 페이지")
     lines.append("")
     lines.append(f"- [허브 · 전체 가맹점 검색]({SITE}/): 3개 시 가맹점 {comma(total)}곳의 업종별 통계와 자주 묻는 질문")
+    news_items = (news or {}).get("items") or []
+    news_date = (news or {}).get("updated") or CFG.BUILD_DATE
+    lines.append(f"- [퀵툴즈 로컬 새 소식]({SITE}/news/): 구리·남양주·하남의 지역화폐·교통·행정 최신 소식 {len(news_items)}건({news_date} 기준), 항목별 출처 링크와 확인일")
+    lines.append(f"- [지역화폐 인센티브 절약 계산기]({SITE}/calculator/): 구리사랑카드·남양주사랑상품권·하머니 충전 인센티브율·월 한도로 월·연 절약액과 체감 할인율 계산")
     lines.append(f"- [경기데이터드림 지역화폐 가맹점 현황]({esc(CFG.DATA_SOURCE['page_url'])}): 데이터 출처, 데이터 기준일 {date_txt}, {esc(CFG.DATA_SOURCE['license'])}")
     lines.append("- [경기지역화폐 가맹점 찾기](https://www.gmoney.or.kr/base/gmoney/map/list?menuLevel=2&menuNo=4): 공식 가맹점 조회 지도")
     lines.append("")
+    if news_items:
+        lines.append(f"## 새 소식 ({news_date} 기준)")
+        lines.append("")
+        city_short = {c["slug"]: c["short"] for c in CFG.CITIES}
+        for x in news_items:
+            lines.append(f"- [{city_short.get(x['city'], x['city'])} · {x['title']}]({SITE}/news/#{x['id']}): "
+                         f"{x['date']} · 출처 {x['source_name']} · 확인일 {x['verified']}")
+        lines.append("")
     for slug in ("guri", "namyangju", "hanam"):
         p = city_pack[slug]
         c = p["cfg"]
@@ -1373,6 +1865,8 @@ def build_llms(out, city_pack, cat_pages_by_city, events_pages):
         lines.append("")
         lines.append(f"- [{c['name']} {c['currency']} 안내]({SITE}/{slug}/): 가맹점 {comma(p['total'])}곳, "
                      f"동네 {len(p['stats']['dong_list'])}곳·업종별 가맹점 수, 혜택·사용 제한·문의처")
+        n_city = sum(1 for x in news_items if x["city"] == slug)
+        lines.append(f"- [{c['short']} 새 소식]({SITE}/{slug}/news/): {c['name']} 최신 소식 {n_city}건 — 출처 링크와 확인일")
         lines.append(f"- [{c['short']} 가맹점 지도·검색]({SITE}/{slug}/gift-card/): {comma(p['total'])}곳을 "
                      "가게 이름·업종·동네로 검색하는 지도와 목록")
         lines.append(f"- [{c['short']} 이번 주 행사·공연·전시]({SITE}/{slug}/events/): "
@@ -1411,11 +1905,27 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default=str(REPO / "data-src" / CFG.DATA_SOURCE["csv"]))
     ap.add_argument("--out", default=str(REPO))
+    ap.add_argument("--news", default=str(REPO / "data" / "news.json"),
+                    help="새 소식 데이터 파일 (기본: data/news.json)")
     args = ap.parse_args()
     csv_path = Path(args.csv)
     out = Path(args.out).resolve()
     if not csv_path.exists():
         raise SystemExit(f"CSV 파일을 찾을 수 없습니다: {csv_path}")
+    news = load_news(args.news)
+    news_src = Path(args.news).resolve()
+    (out / "data").mkdir(parents=True, exist_ok=True)
+    if news_src != (out / "data" / "news.json").resolve():
+        shutil.copyfile(news_src, out / "data" / "news.json")
+
+    # 소식 lastmod (도시별 가장 최근 날짜)
+    NEWS_LASTMOD.clear()
+    for cfg in CFG.CITIES:
+        dates = [x["date"] for x in news["items"] if x["city"] == cfg["slug"]]
+        if dates:
+            NEWS_LASTMOD[cfg["slug"]] = max(dates)
+    if news["items"]:
+        NEWS_LASTMOD["all"] = max(x["date"] for x in news["items"])
 
     # 시별 레코드 + 제외 수
     city_pack = {}
@@ -1444,27 +1954,36 @@ def main():
 
     entries = []
 
-    # 허브
-    entries.append(build_hub(out, city_pack))
+    # 허브 · 새 소식 · 절약 계산기
+    entries.append(build_hub(out, city_pack, news))
+    entries.append(build_news_hub(out, news, city_pack))
+    entries.append(build_calculator(out))
 
     cat_pages_by_city = {}
     events_pages = {}
+    city_short = {c["slug"]: c["short"] for c in CFG.CITIES}
     for cfg in CFG.CITIES:
         slug = cfg["slug"]
         p = city_pack[slug]
         manifest = write_data_json(out, slug, p["recs"], p["stats"], cfg)
-        entries.append(build_city(out, slug, p))
+        entries.append(build_city(out, slug, p, news))
+        entries.append(build_city_news(out, slug, p, news, city_pack))
         entries.append(build_giftcard(out, slug, p, manifest))
         cat_pages = build_categories(out, slug, p, city_pack)
         cat_pages_by_city[slug] = cat_pages
         entries.extend(cat_pages)
         entries.append(build_events(out, slug, p))
 
+    # RSS 맨 위에 새 소식 (최신순)
+    news_rss = [{"title": f"[{city_short.get(x['city'], x['city'])}] {x['title']}",
+                 "path": f"/news/#{x['id']}", "desc": x["summary"],
+                 "pub": x["date"] + "T09:00:00+09:00"} for x in news["items"]]
+
     build_404(out)
     build_sitemap(out, entries)
-    build_rss(out, entries)
+    build_rss(out, entries, news_rss)
     build_robots(out)
-    build_llms(out, city_pack, cat_pages_by_city, events_pages)
+    build_llms(out, city_pack, cat_pages_by_city, events_pages, news)
     build_source_json(out, city_pack)
 
     print(f"built {len(entries)} pages")

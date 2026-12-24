@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://local.quicktool.kr/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://local.quicktool.kr/news/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://local.quicktool.kr/calculator/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://local.quicktool.kr/guri/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://local.quicktool.kr/guri/news/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://local.quicktool.kr/guri/gift-card/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://local.quicktool.kr/guri/gift-card/pediatrics/</loc><lastmod>2026-03-31</lastmod></url>
   <url><loc>https://local.quicktool.kr/guri/gift-card/internal/</loc><lastmod>2026-03-31</lastmod></url>
@@ -33,6 +36,7 @@
   <url><loc>https://local.quicktool.kr/guri/gift-card/photo/</loc><lastmod>2026-03-31</lastmod></url>
   <url><loc>https://local.quicktool.kr/guri/events/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://local.quicktool.kr/namyangju/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://local.quicktool.kr/namyangju/news/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://local.quicktool.kr/namyangju/gift-card/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://local.quicktool.kr/namyangju/gift-card/pediatrics/</loc><lastmod>2026-03-31</lastmod></url>
   <url><loc>https://local.quicktool.kr/namyangju/gift-card/internal/</loc><lastmod>2026-03-31</lastmod></url>
@@ -64,6 +68,7 @@
   <url><loc>https://local.quicktool.kr/namyangju/gift-card/photo/</loc><lastmod>2026-03-31</lastmod></url>
   <url><loc>https://local.quicktool.kr/namyangju/events/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://local.quicktool.kr/hanam/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://local.quicktool.kr/hanam/news/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://local.quicktool.kr/hanam/gift-card/</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://local.quicktool.kr/hanam/gift-card/pediatrics/</loc><lastmod>2026-03-31</lastmod></url>
   <url><loc>https://local.quicktool.kr/hanam/gift-card/internal/</loc><lastmod>2026-03-31</lastmod></url>

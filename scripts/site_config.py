@@ -827,3 +827,55 @@ CITY_REGISTER_RULE = {
 # 이번 주(빌드일 기준) 기간
 THIS_WEEK_START = "2026-12-24"
 THIS_WEEK_END = "2026-12-30"
+
+# ── 지역화폐 인센티브 프리셋 (절약 계산기용) ──────────────────────────────────
+# 2026-12-24 기준 공식 안내·보도를 확인한 값이다. 달마다·예산에 따라 바뀌므로
+# 계산기에서는 사용자가 직접 고쳐 쓸 수 있게 두고, 확인 불가한 값은 넣지 않는다.
+INCENTIVES = [
+    {
+        "slug": "guri",
+        "name": "구리사랑카드",
+        "city": "guri",
+        "rate": 8.0,
+        "limit": 500000,
+        "special_rate": 10.0,
+        "special_limit": 700000,
+        "basis": "상시 8% · 월 50만 원 한도(최대 4만 원). 가정의 달·명절 등 특별 기간에는 "
+                 "10% · 월 70만 원 한도(최대 7만 원)가 운영됩니다. 2026년 12월은 상시 8%가 적용됐습니다.",
+        "verified": "2026-12-24",
+        "source_name": "구리시청 구리사랑카드 안내",
+        "source_url": "https://www.guri.go.kr/www/contents.do?key=615",
+    },
+    {
+        "slug": "namyangju",
+        "name": "남양주사랑상품권",
+        "city": "namyangju",
+        "rate": 10.0,
+        "limit": 300000,
+        "special_rate": None,
+        "special_limit": 500000,
+        "basis": "상시 10% · 월 30만 원 한도(최대 3만 원). 설·추석이 있는 달에는 월 50만 원 한도로 올라갑니다. "
+                 "2026년 12월은 10% · 월 30만 원이 적용됐습니다. 특별할인가맹점에서는 매장 할인이 따로 붙습니다.",
+        "verified": "2026-12-24",
+        "source_name": "남양주시청 남양주사랑상품권 소개",
+        "source_url": "https://www.nyj.go.kr/www/contents.do?key=2961",
+    },
+    {
+        "slug": "hanam",
+        "name": "하머니",
+        "city": "hanam",
+        "rate": 8.0,
+        "limit": 200000,
+        "special_rate": None,
+        "special_limit": None,
+        "basis": "2027년 1월 할인 8% · 월 20만 원 한도(최대 1만 6천 원), 1월 4일 오전 9시 시작. "
+                 "2026년 12월은 예산이 소진돼 할인이 조기 종료됐습니다. 달마다 할인율·한도가 달라집니다.",
+        "verified": "2026-12-24",
+        "source_name": "하남시청 하머니 알림판 (2026-12-23)",
+        "source_url": "https://www.hanam.go.kr/www/selectBbsNttView.do?key=3782&bbsNo=964&nttNo=505138&searchCtgry=&searchCnd=all&searchKrwd=&pageIndex=1&integrDeptCode=&selectPageUnit=",
+    },
+]
+
+# 소식 상세 기준 공통 문구
+NEWS_SOURCE_NOTE = ("모든 소식은 시청·공공기관 공식 누리집 또는 언론 보도를 직접 확인해 정리했고, "
+                    "카드마다 출처 링크와 확인일을 붙였습니다. 혜택·일정은 바뀔 수 있으니 이용 전에 공식 안내를 다시 확인하세요.")
