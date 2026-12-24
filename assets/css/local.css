@@ -290,6 +290,15 @@ table { border-collapse: collapse; width: 100%; }
 .linklist a { font-size: 13.5px; color: var(--accent); text-decoration: none; }
 .linklist a:hover { text-decoration: underline; }
 
+/* ---------- Policy (/privacy/) ---------- */
+.policy { display: flex; flex-direction: column; gap: 14px; max-width: 860px; }
+.policy .panel h2 { margin-top: 6px; }
+.policy .panel .body-p { margin-top: 10px; }
+.policy .panel .bullets, .policy .panel .kv, .policy .panel .linklist { margin-top: 12px; }
+.policy .panel .body-p a, .policy .panel .bullets a, .policy .panel .kv a { color: var(--accent); text-decoration: none; }
+.policy .panel a:hover { text-decoration: underline; }
+.policy code { font-family: var(--mono); font-size: .9em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+
 /* ---------- Steps ---------- */
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .steps li { display: flex; gap: 14px; padding: 20px; border: 1px solid var(--line); border-radius: var(--r); min-width: 0; }
@@ -433,6 +442,7 @@ details.past .event-grid { margin-top: 14px; }
 .foot__cols a:hover { text-decoration: underline; }
 .foot__note { padding-top: 16px; padding-bottom: 30px; border-top: 1px solid var(--line-soft); font-size: 12px; color: var(--muted); line-height: 1.75; }
 .foot__note p + p { margin-top: 6px; }
+.foot__note a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {

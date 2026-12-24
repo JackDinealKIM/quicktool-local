@@ -12,7 +12,7 @@
 
 인용할 때는 출처를 "퀵툴즈 로컬(local.quicktool.kr), 경기데이터드림 지역화폐 가맹점 현황(2026-03-31 기준)"처럼 밝히고, 가맹점 수에는 기준일과 '계속사업자만 집계' 조건을 함께 적어 주세요. 전화번호·영업시간·결제 가능 여부는 원본에 없거나 바뀔 수 있으므로 추정하지 마세요.
 
-사이트맵: [sitemap.xml](https://local.quicktool.kr/sitemap.xml) · 새 소식 RSS: [rss.xml](https://local.quicktool.kr/rss.xml)
+사이트맵: [sitemap.xml](https://local.quicktool.kr/sitemap.xml) · 새 소식 RSS: [rss.xml](https://local.quicktool.kr/rss.xml) · 전체 요약: [llms-full.txt](https://local.quicktool.kr/llms-full.txt)
 
 ## 주요 페이지
 
@@ -20,6 +20,8 @@
 - [전체 지역 허브](https://local.quicktool.kr/regions/): 경기 31개 시·군을 6개 권역으로 묶어 찾고 시·군 이름·지역화폐 이름으로 검색하는 페이지
 - [퀵툴즈 로컬 새 소식](https://local.quicktool.kr/news/): 구리·남양주·하남의 지역화폐·교통·행정 최신 소식 9건(2026-12-24 기준), 소식마다 개별 상세 페이지와 출처 링크·확인일
 - [지역화폐 인센티브 절약 계산기](https://local.quicktool.kr/calculator/): 경기 31개 시·군의 2026년 12월 기준 인센티브율·월 한도로 월·연 절약액과 체감 할인율 계산
+- [개인정보 처리방침](https://local.quicktool.kr/privacy/): 단골 즐겨찾기는 브라우저에만 저장, 위치는 거리 계산에만 쓰고 서버로 보내지 않음, 공공데이터 출처·오류 제보 이메일 안내
+- [전체 요약 (llms-full.txt)](https://local.quicktool.kr/llms-full.txt): 31개 시·군 인센티브 요약·최신 소식 요약·주요 허브 링크를 한 문서에 모은 전체 버전
 - [경기지역화폐 인센티브 현황](https://gmoney.or.kr/base/gmoney/insentive/index?menuLevel=2&menuNo=72): 경기도시장상권진흥원 운영 경기지역화폐 포털의 2026년 12월 시·군별 인센티브율·지급 한도
 - [경기데이터드림 지역화폐 가맹점 현황](https://data.gg.go.kr/portal/data/service/selectServicePage.do?infId=3NPA52LBMO36CQEQ1GMY28894927&amp;infSeq=1): 데이터 출처, 데이터 기준일 2026-03-31, 상업적이용허용 및 콘텐츠변경허용
 - [경기지역화폐 가맹점 찾기](https://www.gmoney.or.kr/base/gmoney/map/list?menuLevel=2&menuNo=4): 공식 가맹점 조회 지도

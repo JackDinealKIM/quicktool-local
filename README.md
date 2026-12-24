@@ -17,6 +17,7 @@
 /{city}/news/{id}/             소식 개별 상세 페이지 (정적 HTML · og:type=article · NewsArticle JSON-LD · [링크 공유하기])
 /{city}/rss.xml                도시별 RSS 2.0 (그 도시 소식만)
 /calculator/                   경기 31개 시·군 지역화폐 인센티브 절약 계산기 (2026년 12월 기준 프리셋 31개, 직접 수정 가능)
+/privacy/                      개인정보 처리방침 (단골 localStorage·위치 미전송·공공데이터 출처·오류 제보 이메일)
 /{city}/                       시·군 안내 (동네별·업종별 가맹점 수, 혜택·사용 제한·문의처·공식 링크, FAQ)
 /{city}/gift-card/             실시간 검색·필터 · Leaflet+OpenStreetMap 지도 (클러스터링 · 내 주변 거리순 · ☆ 단골 저장 · [공유] · ?store= 딥링크)
 /{city}/gift-card/{category}/  업종별 정적 페이지 (동네별 분포·대표 가게·가게 목록·업종별 이용 팁·맞춤 FAQ·ItemList JSON-LD)
@@ -26,7 +27,8 @@
 /data/{city}/all.json          전체 가맹점 경량 배열 JSON (각 행 7번째 값 = 딥링크용 10자리 store id)
 /data/{city}/dong-{i}.json     동별 분할 JSON (동네 파라미터로 진입할 때만 로드)
 /data/source.json              데이터 출처·시·군별 제외 건수·분류별 건수
-sitemap.xml / rss.xml / robots.txt / llms.txt
+sitemap.xml / rss.xml / robots.txt / llms.txt / llms-full.txt
+llms-full.txt                  AI 엔진용 전체 요약 (31개 시·군 인센티브·최신 소식 요약·주요 허브 링크)
 rss.xml                        살아있는 글(새 소식·공지·행사) 전용 RSS 2.0 — 정적 업종·시·지도 페이지는 수록하지 않음
 favicon.ico · favicon.svg · favicon-16/32/48 · icon-192/512 · apple-touch-icon · site.webmanifest
 assets/og/og-local.png, og-{31개 시·군 slug}.png (1200×630)
@@ -117,6 +119,8 @@ python3 scripts/build.py --csv "data-src/지역화폐 가맹점 현황_20260519.
 
 ## 검증
 
+- GEO Quick Wins(2026-12-24, Organization·dateModified·ItemList·speakable·/privacy/·llms-full.txt):
+  - 정적 검증(`/workspace/qlocal/work/verify_geo.py`): 722 HTML(인증 파일 2개 제외) · sitemap 721 URL · 내부 링크 80,470개 오류 0 · Organization 722/722 · HowTo 0 · 소식 상세 speakable 9/9 · 업종 639페이지 dateModified+ItemList 639/639 · 금지어 0 · title/description/H1/canonical 오류 0
 - v3(2026-12-24, 경기 31개 시·군 확장 + 소식 상세 + 공유 딥링크 + 살아있는 RSS):
   - 정적 검증: 721 HTML · sitemap 720 URL · RSS item 9 · 78,941 내부 링크 — title ≤60·description ≤155·H1 1개·canonical·JSON-LD 파싱·HowTo 0·중복 0·금지어 0 오류 0
   - claude-seo `page_checks.py`: 대표 110페이지(허브·지역 허브·계산기·31개 시·군 허브 전부·지도·업종·소식 상세 전부) findings 0
@@ -128,6 +132,7 @@ python3 scripts/build.py --csv "data-src/지역화폐 가맹점 현황_20260519.
 - **메타**: 모든 페이지 title `≤60자`, description `≤155자`(HTML 이스케이프 포함 기준), canonical 자기 URL, og:image 절대 URL(1200×630). 소식 상세는 `og:type=article` + `twitter:card=summary_large_image`.
 - **sitemap.xml**: 소식 상세 `lastmod` = 그 소식 날짜, 업종 페이지 = 공공데이터 기준일(2026-03-31), 소식 목록 = 실린 소식 중 최근 날짜, 나머지 = 빌드일(2026-12-24). `changefreq`·`priority`는 쓰지 않습니다.
 - **rss.xml**: 새 소식 상세 URL만 최신순으로 수록. 각 item에 title·link·guid(isPermaLink)·pubDate(RFC 822 +0900)·category(도시 · 분류)·description(요약 + 원문 출처) 포함. 도시별 피드는 `/{city}/rss.xml`.
-- **llms.txt**: llmstxt.org 형식(H1·요약 blockquote·산문 → H2 목록), 맨 URL 없음. 31개 시·군 섹션.
-- **JSON-LD**: CollectionPage(ItemList) + BreadcrumbList + FAQPage, 소식 상세는 NewsArticle + BreadcrumbList, 계산기는 WebApplication. `HowTo` 0건, 파싱 오류 0건.
+- **llms.txt**: llmstxt.org 형식(H1·요약 blockquote·산문 → H2 목록), 맨 URL 없음. 31개 시·군 섹션. `llms-full.txt`(31개 시·군 인센티브 요약·최신 소식 요약·주요 허브 링크)로 연결.
+- **JSON-LD**: 모든 페이지에 `Organization`(`@id`=`https://local.quicktool.kr/#organization`, `logo`=`/icon-512.png`, `sameAs`=`https://quicktool.kr/`, `parentOrganization`). 홈은 `WebSite`(`@id`)+`CollectionPage`(31개 시·군 `ItemList`)+FAQ, `/regions/`·도시 허브·가맹점 지도·업종·소식·행사 목록은 `CollectionPage`+`ItemList`+`BreadcrumbList`+`FAQPage`(모두 `dateModified`), 계산기는 `WebApplication`(`dateModified`), 소식 상세는 `NewsArticle`(`author`/`publisher`=Organization, `dateModified`, `speakable`) + `BreadcrumbList`, `/privacy/`는 `WebPage`. `HowTo` 0건, 파싱 오류 0건.
+- **GEO Quick Wins (2026-12-24)**: GEO 감사(`documents/geo-audit-2026-12-24.md`) 기준으로 Organization 엔티티·`dateModified` 전면 반영·목록 `ItemList` 보강·소식 상세 `speakable`·`/privacy/` 신설·`llms-full.txt` 생성.
 - **상단 내비게이션**: `지역` 드롭다운(6개 권역·31개 시·군 · 전체 지역 허브 링크) · 소식 · 계산기. 모바일에서도 가로 넘침 없음.

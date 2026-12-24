@@ -30,6 +30,9 @@ import site_config as CFG  # noqa: E402
 REPO = Path(__file__).resolve().parent.parent
 SITE = CFG.SITE
 BRAND = CFG.BRAND
+ORG_ID = SITE + "/#organization"
+WEBSITE_ID = SITE + "/#website"
+ORG_LOGO = SITE + "/icon-512.png"
 
 EXACT_TO_SLUG = {}
 for _c in CFG.CATEGORIES:
@@ -318,13 +321,38 @@ def jsonld(obj):
             + "</script>")
 
 
-def website_ld():
+def organization_ld():
+    """사이트 운영 주체(Organization) 엔티티. 모든 페이지 <head>에 들어가고
+    다른 JSON-LD가 @id(ORG_ID)로 가리킨다. sameAs는 실제로 운영 중인 채널만 쓴다."""
     return {
+        "@context": "https://schema.org", "@type": "Organization",
+        "@id": ORG_ID,
+        "name": BRAND, "alternateName": "QuickTools Local",
+        "url": SITE + "/",
+        "logo": {"@type": "ImageObject", "url": ORG_LOGO, "width": 512, "height": 512},
+        "description": CFG.SITE_DESC,
+        "email": CFG.EMAIL,
+        "sameAs": [CFG.MAIN_SITE],
+        "parentOrganization": {"@type": "Organization", "name": CFG.MAIN_SITE_NAME, "url": CFG.MAIN_SITE},
+    }
+
+
+def org_ref():
+    """다른 JSON-LD에서 Organization 노드를 가리킬 때 쓰는 참조."""
+    return {"@id": ORG_ID, "@type": "Organization", "name": BRAND, "url": SITE + "/"}
+
+
+def website_ld(modified=None):
+    obj = {
         "@context": "https://schema.org", "@type": "WebSite",
+        "@id": WEBSITE_ID,
         "name": BRAND, "alternateName": "QuickTools Local",
         "url": SITE + "/", "description": CFG.SITE_DESC, "inLanguage": "ko",
-        "publisher": {"@type": "Organization", "name": "퀵툴즈", "url": CFG.MAIN_SITE},
+        "publisher": org_ref(),
     }
+    if modified:
+        obj["dateModified"] = modified
+    return obj
 
 
 def breadcrumb_ld(items):
@@ -352,7 +380,7 @@ def faq_ld(faqs):
 def head(title, desc, path, base, og="og-local", extra_ld=None, og_title=None, og_type="website"):
     og_title = og_title or title
     img = f"{SITE}/assets/og/{og}.png"
-    lds = []
+    lds = [organization_ld()]
     if extra_ld:
         lds.extend(extra_ld)
     ld_html = "\n".join(jsonld(x) for x in lds)
@@ -465,6 +493,7 @@ def footer(base):
           <li><a href="{base}seongnam/gift-card/">성남 가맹점 지도</a></li>
           <li><a href="{base}news/">새 소식</a></li>
           <li><a href="{base}calculator/">절약 계산기</a></li>
+          <li><a href="{base}privacy/">개인정보 처리방침</a></li>
           <li><a href="{SITE}/sitemap.xml">사이트맵</a></li>
           <li><a href="{SITE}/rss.xml">RSS</a></li>
         </ul>
@@ -483,7 +512,7 @@ def footer(base):
     <p>이 사이트의 가맹점 정보는 경기도 공공데이터(경기데이터드림)를 정리한 참고 자료입니다.
        휴업·폐업 업소와 휴폐업 상태가 확인되지 않은 업소는 뺐습니다. 가맹점은 수시로 달라지므로
        결제 전에 매장이나 경기지역화폐 앱에서 한 번 더 확인하세요. 공공데이터에는 전화번호 항목이 없어 전화번호는 표시하지 않습니다.</p>
-    <p>© {esc(CFG.BUILD_DATE[:4])} {esc(BRAND)} · 문의 {esc(CFG.EMAIL)}</p>
+    <p>© {esc(CFG.BUILD_DATE[:4])} {esc(BRAND)} · <a href="{base}privacy/">개인정보 처리방침</a> · 문의 {esc(CFG.EMAIL)}</p>
   </div>
 </footer>"""
 
@@ -740,7 +769,20 @@ def build_hub(out, city_pack, news):
     desc = fit_desc(f"경기도 31개 시·군 지역화폐 가맹점 {comma(total)}곳을 동네·업종·지도로 찾아보세요. "
                     f"경기도 공공데이터({CFG.DATA_SOURCE['data_date']} 기준)로 정리하고 시·군별 인센티브 절약 계산기까지 제공합니다.")
     path = "/"
-    ld = [website_ld(), breadcrumb_ld([("홈", "/")]), faq_ld(faqs)]
+    ld = [
+        website_ld(CFG.BUILD_DATE),
+        {"@context": "https://schema.org", "@type": "CollectionPage", "@id": SITE + "/#webpage",
+         "url": SITE + "/", "name": "경기 31개 시·군 지역화폐 가맹점 지도", "description": desc,
+         "inLanguage": "ko", "dateModified": CFG.BUILD_DATE, "isPartOf": {"@id": WEBSITE_ID},
+         "mainEntity": {"@type": "ItemList", "name": "경기 31개 시·군 지역화폐 가맹점 허브",
+                        "numberOfItems": n_cities,
+                        "itemListOrder": "https://schema.org/ItemListUnordered",
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": i + 1,
+                             "name": f"{p['cfg']['name']} {p['cfg']['currency']} 가맹점",
+                             "url": f"{SITE}/{p['cfg']['slug']}/"}
+                            for i, p in enumerate(cities)]}},
+        breadcrumb_ld([("홈", "/")]), faq_ld(faqs)]
     title = title_ok(f"경기 지역화폐 가맹점 지도 — 31개 시·군 {comma(total)}곳",
                      f"경기 지역화폐 가맹점 지도 — 31개 시·군")
     html_doc = page(title, desc, path, "./", body, active=None, og="og-local", extra_ld=ld)
@@ -841,8 +883,11 @@ def build_regions(out, city_pack):
     title = title_ok("경기 31개 시·군 지역화폐 가맹점 — 지역별 찾기")
     ld = [
         {"@context": "https://schema.org", "@type": "CollectionPage", "name": "경기 31개 시·군 지역화폐 가맹점 찾기",
-         "url": SITE + path, "description": desc, "inLanguage": "ko", "isPartOf": website_ld(),
-         "mainEntity": {"@type": "ItemList", "numberOfItems": len(cities),
+         "url": SITE + path, "description": desc, "inLanguage": "ko",
+         "dateModified": CFG.BUILD_DATE, "isPartOf": website_ld(),
+         "mainEntity": {"@type": "ItemList", "name": "경기 31개 시·군 지역화폐 가맹점 목록",
+                        "numberOfItems": len(cities),
+                        "itemListOrder": "https://schema.org/ItemListUnordered",
                         "itemListElement": [
                             {"@type": "ListItem", "position": i + 1,
                              "name": f"{city_pack[s]['cfg']['name']} {city_pack[s]['cfg']['currency']} 가맹점",
@@ -1010,9 +1055,19 @@ def build_city(out, slug, p, news=None):
     desc = fit_desc(f"{c['currency']}({c['name']}) 가맹점 {comma(total)}곳을 동네·업종별로 찾아보세요. "
                     f"지도 검색과 업종별 목록, {CFG.DATA_SOURCE['data_date']} 기준 공공데이터 정리.")
     path = f"/{slug}/"
+    city_cats = [cat for cat in CFG.CATEGORIES if stats["cats"].get(cat["slug"], 0)]
     ld = [
         {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{c['currency']} 가맹점 {comma(total)}곳",
-         "url": SITE + path, "description": desc, "inLanguage": "ko", "isPartOf": website_ld()},
+         "url": SITE + path, "description": desc, "inLanguage": "ko",
+         "dateModified": CFG.BUILD_DATE, "isPartOf": website_ld(),
+         "mainEntity": {"@type": "ItemList", "name": f"{c['name']} {c['currency']} 업종별 가맹점",
+                        "numberOfItems": len(city_cats),
+                        "itemListOrder": "https://schema.org/ItemListUnordered",
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": i + 1,
+                             "name": f"{c['short']} {cat['label']} 가맹점",
+                             "url": f"{SITE}/{slug}/gift-card/{cat['slug']}/"}
+                            for i, cat in enumerate(city_cats)]}},
         breadcrumb_ld([("홈", "/"), (c["name"], path)]),
         faq_ld(faqs),
     ]
@@ -1118,7 +1173,17 @@ def build_giftcard(out, slug, p, manifest):
     title = title_ok(f"{c['currency']} 가맹점 지도·검색 — {comma(total)}곳", f"{c['currency']} 가맹점 지도 — {comma(total)}곳")
     ld = [
         {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{c['currency']} 가맹점 지도",
-         "url": SITE + path, "description": desc, "inLanguage": "ko", "isPartOf": website_ld()},
+         "url": SITE + path, "description": desc, "inLanguage": "ko",
+         "dateModified": CFG.BUILD_DATE, "isPartOf": website_ld(),
+         "mainEntity": {"@type": "ItemList",
+                        "name": f"{c['name']} {c['currency']} 가맹점 목록 (가나다순 상위 30곳)",
+                        "numberOfItems": min(30, total),
+                        "itemListOrder": "https://schema.org/ItemListUnordered",
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": i + 1,
+                             "name": f"{r['name']} ({r['dong']})",
+                             "url": f"{SITE}/{slug}/gift-card/?store={r['sid']}"}
+                            for i, r in enumerate(p["recs"][:30])]}},
         breadcrumb_ld([("홈", "/"), (c["name"], f"/{slug}/"), ("가맹점 지도", path)]),
         faq_ld(faqs),
     ]
@@ -1606,7 +1671,8 @@ def build_events(out, slug, p):
         ld_items.append({"@type": "ListItem", "position": len(ld_items) + 1, "item": ev})
     ld = [
         {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"{c['short']} 이번 주 행사·공연·전시",
-         "url": SITE + path, "description": desc, "inLanguage": "ko", "isPartOf": website_ld(),
+         "url": SITE + path, "description": desc, "inLanguage": "ko",
+         "dateModified": CFG.BUILD_DATE, "isPartOf": website_ld(),
          "mainEntity": {"@type": "ItemList", "numberOfItems": len(ld_items), "itemListElement": ld_items}},
         breadcrumb_ld([("홈", "/"), (c["name"], f"/{slug}/"), ("행사·공연·전시", path)]),
         faq_ld(faqs),
@@ -1664,14 +1730,19 @@ def news_card_html(n, city_map, base="", link_city=False):
 
 
 def news_article_ld(n):
+    path = news_detail_path(n)
     return {
         "@type": "NewsArticle",
         "headline": n["title"],
+        "description": n.get("summary") or "",
         "datePublished": n["date"],
-        "url": f"{SITE}{news_detail_path(n)}",
-        "mainEntityOfPage": f"{SITE}{news_detail_path(n)}",
+        "dateModified": n.get("verified") or n["date"],
+        "url": f"{SITE}{path}",
+        "mainEntityOfPage": f"{SITE}{path}",
         "articleSection": n["category"],
-        "publisher": {"@type": "Organization", "name": "퀵툴즈", "url": CFG.MAIN_SITE},
+        "author": org_ref(),
+        "publisher": org_ref(),
+        "image": f"{SITE}/assets/og/og-{n['city']}.png",
         "isBasedOn": n["source_url"],
         "inLanguage": "ko",
     }
@@ -1970,7 +2041,11 @@ def build_news_detail(out, n, city_pack, news):
          "datePublished": n["date"], "dateModified": n.get("verified") or n["date"],
          "url": SITE + path, "mainEntityOfPage": SITE + path,
          "articleSection": n["category"], "inLanguage": "ko",
-         "publisher": {"@type": "Organization", "name": "퀵툴즈", "url": CFG.MAIN_SITE},
+         "author": org_ref(),
+         "publisher": org_ref(),
+         "image": f"{SITE}/assets/og/og-{slug}.png",
+         "speakable": {"@type": "SpeakableSpecification",
+                       "cssSelector": ["h1", ".hero .lede"]},
          "isBasedOn": n["source_url"]},
         breadcrumb_ld([("홈", "/"), ("새 소식", "/news/"), (c["short"] + " 새 소식", f"/{slug}/news/"),
                        (n["title"], path)]),
@@ -2107,7 +2182,8 @@ def build_calculator(out):
         {"@context": "https://schema.org", "@type": "WebApplication",
          "name": "경기 31개 시·군 지역화폐 인센티브 절약 계산기", "url": SITE + path, "description": desc,
          "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "ko",
-         "isPartOf": website_ld(),
+         "dateModified": CFG.BUILD_DATE, "isPartOf": website_ld(),
+         "author": org_ref(), "publisher": org_ref(),
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}},
         breadcrumb_ld([("홈", "/"), ("절약 계산기", path)]),
         faq_ld(faqs),
@@ -2137,6 +2213,111 @@ def build_404(out):
 </main>"""
     html_doc = page(f"페이지를 찾을 수 없습니다 | {BRAND}", "요청한 페이지를 찾을 수 없습니다.", "/404.html", "/", body, extra_ld=None)
     (out / "404.html").write_text(html_doc, encoding="utf-8")
+
+
+def build_privacy(out):
+    """개인정보 처리방침 /privacy/ — 브라우저 로컬 저장·위치 미전송·공공데이터 출처·오류 제보."""
+    base = "../"
+    path = "/privacy/"
+    ds = CFG.DATA_SOURCE
+    fs_data = esc(kr_date(ds["data_date"]))
+    body = f"""<main id="main">
+  {crumb_html([("홈", base), ("개인정보 처리방침", None)])}
+  <section class="wrap hero hero--sub hero--tight">
+    <p class="kick">개인정보 처리방침 · 시행일 {esc(kr_date(CFG.BUILD_DATE))}</p>
+    <h1 class="h1">개인정보 <em>처리방침</em></h1>
+    <p class="lede">퀵툴즈 로컬(local.quicktool.kr, 이하 ‘사이트’)이 어떤 정보를 처리하고, 어떤 정보를 처리하지 않는지 밝힙니다.
+      요지는 셋입니다. <strong>회원가입·로그인이 없고, 단골 즐겨찾기는 이 브라우저에만 저장되며, 위치는 거리 계산에만 쓰고 서버로 보내지 않습니다.</strong></p>
+  </section>
+
+  <section class="wrap sec">
+    <div class="policy">
+      <article class="panel" id="favorites">
+        <p class="kick">01</p>
+        <h2 class="h2">브라우저에만 저장하는 정보 — 단골 즐겨찾기</h2>
+        <p class="body-p">가게 오른쪽의 ☆를 누르면 그 가게가 ‘단골’로 저장됩니다. 이 목록은 방문자의 브라우저 저장소(localStorage, 키 이름 <code>qlocal.favs.v1</code>)에만 남고, 사이트 운영자나 다른 기기로 보내지 않습니다.</p>
+        <ul class="bullets">
+          <li>저장되는 내용: 가게를 구분하는 데 필요한 가게 이름·주소·동네와 공유용 ID</li>
+          <li>브라우저의 사이트 데이터를 지우거나 [☆ 내 단골]에서 저장을 해제하면 바로 사라집니다.</li>
+          <li>운영자는 이 목록을 볼 수 없고, 보관하는 사본도 없습니다.</li>
+        </ul>
+      </article>
+
+      <article class="panel" id="location">
+        <p class="kick">02</p>
+        <h2 class="h2">위치정보 — 거리 계산에만 쓰고 보내지 않습니다</h2>
+        <p class="body-p">가맹점 지도에서 [내 주변 거리순]을 누르면 브라우저가 현재 위치를 묻습니다. 동의한 경우에만 기기의 위치를 받아, 브라우저 안에서 각 가게까지의 거리를 계산해 가까운 순으로 정렬합니다.</p>
+        <ul class="bullets">
+          <li>위치 좌표는 사이트 서버나 외부 서비스로 전송·저장하지 않습니다.</li>
+          <li>권한을 거부하거나 위치 기능을 지원하지 않아도 동네·업종 선택으로 똑같이 찾아볼 수 있습니다.</li>
+          <li>위치 권한은 브라우저·기기 설정에서 언제든 끌 수 있습니다.</li>
+        </ul>
+      </article>
+
+      <article class="panel" id="logs">
+        <p class="kick">03</p>
+        <h2 class="h2">자동으로 남는 접속 기록</h2>
+        <p class="body-p">이 사이트는 GitHub Pages로 제공됩니다. 페이지를 요청하는 과정에서 호스팅 사업자(GitHub, Inc.)가 접속 IP, 브라우저 종류, 요청 시각 같은 일반적인 접속 기록을 처리할 수 있습니다. 운영자가 따로 수집·보관하는 정보가 아니며 GitHub의 개인정보 처리 기준을 따릅니다.</p>
+        <ul class="bullets">
+          <li>운영자는 방문자별 사용 기록을 모으는 분석 도구를 두지 않습니다.</li>
+          <li>운영자가 심는 쿠키는 없습니다. 단골 저장에 쓰는 브라우저 저장소(localStorage)도 서버로 전송되지 않습니다.</li>
+          <li>회원가입·로그인 절차가 없어 이름·전화번호·이메일 주소를 받지 않습니다.</li>
+        </ul>
+      </article>
+
+      <article class="panel" id="data">
+        <p class="kick">04</p>
+        <h2 class="h2">가맹점 정보와 공공데이터 출처</h2>
+        <p class="body-p">사이트의 가맹점 목록은 경기도 공공데이터 포털 경기데이터드림의 「지역화폐 가맹점 현황」(데이터 기준일 {fs_data})을 정리한 참고 자료입니다. 휴업·폐업 업소와 휴폐업 상태가 확인되지 않은 업소는 빼고 계속사업자로 확인된 가맹점만 실었습니다.</p>
+        <ul class="bullets">
+          <li>공공데이터 이용 허락: {esc(ds['license'])}</li>
+          <li>가맹점은 수시로 달라지므로 결제 전에 매장이나 경기지역화폐 앱에서 한 번 더 확인해야 합니다.</li>
+          <li>공공데이터에 전화번호·영업시간 항목이 없어 사이트에서 제공하지 않습니다.</li>
+        </ul>
+        <p class="source-note">출처: <a href="{esc(ds['page_url'])}" rel="noopener" target="_blank">경기데이터드림 지역화폐 가맹점 현황 <span aria-hidden="true">↗</span></a> · 파일 {esc(ds['file'])}</p>
+      </article>
+
+      <article class="panel" id="contact">
+        <p class="kick">05</p>
+        <h2 class="h2">오류 제보·문의</h2>
+        <p class="body-p">가맹점 정보가 실제와 다른 경우나 새로 알려 주실 가게가 있으면 아래 이메일로 보내 주세요. [오류·신규 가맹점 제보하기]를 누르면 방문자의 메일 앱이 열리고, 사이트가 메일을 대신 보내지는 않습니다.</p>
+        <ul class="kv">
+          <li><b>운영</b><span>{esc(BRAND)} (QuickTools Local)</span></li>
+          <li><b>이메일</b><span><a href="mailto:{esc(CFG.EMAIL)}">{esc(CFG.EMAIL)}</a></span></li>
+          <li><b>같은 팀</b><span><a href="{CFG.MAIN_SITE}" rel="noopener">퀵툴즈 quicktool.kr <span aria-hidden="true">↗</span></a> · <a href="https://quicktool.kr/privacy.html" rel="noopener">퀵툴즈 개인정보 처리방침 <span aria-hidden="true">↗</span></a></span></li>
+        </ul>
+        <p class="body-p">보내 주신 내용은 가맹점 오류 확인·정정 목적으로만 사용하고, 그 밖의 용도로 쓰지 않습니다.</p>
+      </article>
+
+      <article class="panel" id="changes">
+        <p class="kick">06</p>
+        <h2 class="h2">방침 변경</h2>
+        <p class="body-p">이 방침이 바뀌면 이 페이지에 개정일과 함께 게시합니다. 시행일 {esc(kr_date(CFG.BUILD_DATE))} · 최종 개정 {esc(kr_date(CFG.BUILD_DATE))}.</p>
+        <ul class="linklist">
+          <li><a href="{base}regions/">경기 31개 시·군 전체 지역 허브 <span aria-hidden="true">→</span></a></li>
+          <li><a href="{base}calculator/">지역화폐 인센티브 절약 계산기 <span aria-hidden="true">→</span></a></li>
+          <li><a href="{base}news/">새 소식 <span aria-hidden="true">→</span></a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>"""
+
+    cfg_head_city[0] = None
+    desc = fit_desc("퀵툴즈 로컬의 개인정보 처리방침. 단골 즐겨찾기는 이 브라우저에만 저장하고, 위치는 기기 밖으로 보내지 않으며, "
+                    f"가맹점 정보는 경기데이터드림 공공데이터({ds['data_date']} 기준)를 정리한 것임을 밝힙니다.")
+    title = title_ok("개인정보 처리방침 — 단골·위치·공공데이터 안내")
+    ld = [
+        {"@context": "https://schema.org", "@type": "WebPage", "@id": SITE + path + "#webpage",
+         "url": SITE + path, "name": title, "description": desc, "inLanguage": "ko",
+         "datePublished": CFG.BUILD_DATE, "dateModified": CFG.BUILD_DATE,
+         "isPartOf": website_ld(), "mainEntity": org_ref()},
+        breadcrumb_ld([("홈", "/"), ("개인정보 처리방침", path)]),
+    ]
+    (out / "privacy").mkdir(parents=True, exist_ok=True)
+    (out / "privacy" / "index.html").write_text(
+        page(title, desc, path, base, body, active=None, og="og-local", extra_ld=ld), encoding="utf-8")
+    return {"title": title, "desc": desc, "path": path}
 
 
 # ────────────────────────────────────────────────────────────── SEO 파일
@@ -2300,7 +2481,8 @@ def build_llms(out, city_pack, cat_pages_by_city, events_pages, news=None):
                  f"({date_txt} 기준)\"처럼 밝히고, 가맹점 수에는 기준일과 '계속사업자만 집계' 조건을 함께 적어 주세요. "
                  "전화번호·영업시간·결제 가능 여부는 원본에 없거나 바뀔 수 있으므로 추정하지 마세요.")
     lines.append("")
-    lines.append(f"사이트맵: [sitemap.xml]({SITE}/sitemap.xml) · 새 소식 RSS: [rss.xml]({SITE}/rss.xml)")
+    lines.append(f"사이트맵: [sitemap.xml]({SITE}/sitemap.xml) · 새 소식 RSS: [rss.xml]({SITE}/rss.xml) · "
+                 f"전체 요약: [llms-full.txt]({SITE}/llms-full.txt)")
     lines.append("")
     lines.append("## 주요 페이지")
     lines.append("")
@@ -2310,6 +2492,8 @@ def build_llms(out, city_pack, cat_pages_by_city, events_pages, news=None):
     news_date = (news or {}).get("updated") or CFG.BUILD_DATE
     lines.append(f"- [퀵툴즈 로컬 새 소식]({SITE}/news/): 구리·남양주·하남의 지역화폐·교통·행정 최신 소식 {len(news_items)}건({news_date} 기준), 소식마다 개별 상세 페이지와 출처 링크·확인일")
     lines.append(f"- [지역화폐 인센티브 절약 계산기]({SITE}/calculator/): 경기 31개 시·군의 2026년 12월 기준 인센티브율·월 한도로 월·연 절약액과 체감 할인율 계산")
+    lines.append(f"- [개인정보 처리방침]({SITE}/privacy/): 단골 즐겨찾기는 브라우저에만 저장, 위치는 거리 계산에만 쓰고 서버로 보내지 않음, 공공데이터 출처·오류 제보 이메일 안내")
+    lines.append(f"- [전체 요약 (llms-full.txt)]({SITE}/llms-full.txt): 31개 시·군 인센티브 요약·최신 소식 요약·주요 허브 링크를 한 문서에 모은 전체 버전")
     lines.append(f"- [경기지역화폐 인센티브 현황]({CFG.GMONE_INCENTIVE}): 경기도시장상권진흥원 운영 경기지역화폐 포털의 2026년 12월 시·군별 인센티브율·지급 한도")
     lines.append(f"- [경기데이터드림 지역화폐 가맹점 현황]({esc(CFG.DATA_SOURCE['page_url'])}): 데이터 출처, 데이터 기준일 {date_txt}, {esc(CFG.DATA_SOURCE['license'])}")
     lines.append(f"- [경기지역화폐 가맹점 찾기]({CFG.GMONE_CITY_MAP}): 공식 가맹점 조회 지도")
@@ -2348,6 +2532,125 @@ def build_llms(out, city_pack, cat_pages_by_city, events_pages, news=None):
             lines.append(f"- [{cp['name']}]({SITE}{cp['path']}): {comma(cp['n'])}곳 — 동네별 분포·가게 목록·이용 팁")
         lines.append("")
     (out / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
+
+
+def build_llms_full(out, city_pack, news):
+    """llms-full.txt — 31개 시·군 인센티브 요약 + 최신 소식 요약 + 주요 허브 링크."""
+    total = sum(p["total"] for p in city_pack.values())
+    date_txt = CFG.DATA_SOURCE["data_date"]
+    n_cities = len(CFG.CITIES)
+    news_items = (news or {}).get("items") or []
+    news_date = (news or {}).get("updated") or CFG.BUILD_DATE
+    inc_by_slug = {x["slug"]: x for x in CFG.INCENTIVES}
+    short_by_slug = {c["slug"]: c["short"] for c in CFG.CITIES}
+
+    L = []
+    L.append(f"# {BRAND} (local.quicktool.kr) — 전체 요약 (llms-full.txt)")
+    L.append("")
+    L.append("> 경기도 31개 시·군의 지역화폐(수원페이·용인와이페이·고양페이·구리사랑카드 등) 가맹점을 "
+             "동네·업종·지도로 찾아보는 지역 정보 사이트입니다.")
+    L.append(f"> [llms.txt]({SITE}/llms.txt)의 페이지 목록을 넘어, 31개 시·군 인센티브와 최신 소식, 주요 허브 링크를 한 문서에 모은 전체 버전입니다.")
+    L.append(f"> 가맹점 기준일 {date_txt} · 인센티브 확인일 {CFG.INCENTIVE_CHECKED} · 소식 {news_date} · 사이트 빌드 {CFG.BUILD_DATE}")
+    L.append(f"> 운영: {BRAND} · 문의: {CFG.EMAIL} · 개인정보 처리방침: {SITE}/privacy/")
+    L.append("")
+    L.append("## 핵심 사실")
+    L.append("")
+    L.append(f"- 사이트: {BRAND} (QuickTools Local), {SITE}/ — 무료, 회원가입·로그인 없음")
+    L.append(f"- 같은 팀 사이트: {CFG.MAIN_SITE_NAME} (QuickTools), {CFG.MAIN_SITE}")
+    L.append(f"- 다루는 지역: 경기도 {n_cities}개 시·군 전체")
+    L.append(f"- 가맹점 수: {comma(total)}곳 (경기도 공공데이터 {date_txt} 기준, 계속사업자로 확인된 곳만 · 휴업·폐업·상태 미확인 제외)")
+    L.append(f"- 업종 분류: {len(CFG.CATEGORIES)}개 생활 업종(학원은 과목 키워드로 세분화), 한 가게는 대표 업종 하나로만 셉니다")
+    L.append(f"- 데이터 출처: 경기데이터드림 「{CFG.DATA_SOURCE['title']}」({CFG.DATA_SOURCE['provider']}), "
+             f"[데이터셋 페이지]({CFG.DATA_SOURCE['page_url']}), 이용 허락 {CFG.DATA_SOURCE['license']}")
+    L.append(f"- 개인정보: 단골 즐겨찾기는 브라우저 localStorage(qlocal.favs.v1)에만 저장하고, "
+             "위치(navigator.geolocation)는 브라우저 안 거리 계산에만 쓰며 서버로 보내지 않습니다. "
+             f"자세한 내용은 [개인정보 처리방침]({SITE}/privacy/)에 있습니다.")
+    L.append("- 전화번호·영업시간·결제 가능 여부는 원본 공공데이터에 없거나 바뀔 수 있으므로 추정하지 마세요.")
+    L.append("")
+    L.append("## 주요 허브 링크")
+    L.append("")
+    L.append(f"- [허브(홈) · 전체 가맹점 검색]({SITE}/): {n_cities}개 시·군 가맹점 {comma(total)}곳의 업종별 통계, 권역 타일, 최신 소식, 자주 묻는 질문")
+    L.append(f"- [전체 지역 허브 /regions/]({SITE}/regions/): 31개 시·군을 6개 권역으로 묶어 찾고 시·군 이름·지역화폐 이름으로 검색")
+    L.append(f"- [새 소식 /news/]({SITE}/news/): 구리·남양주·하남의 지역화폐·교통·행정 최신 소식 {len(news_items)}건({news_date} 기준), 소식마다 상세 페이지·출처 링크·확인일")
+    L.append(f"- [절약 계산기 /calculator/]({SITE}/calculator/): 31개 시·군 인센티브율·월 한도로 월·연 절약액과 체감 할인율 계산")
+    L.append(f"- [개인정보 처리방침 /privacy/]({SITE}/privacy/): 브라우저 저장·위치 미전송·공공데이터 출처·오류 제보 안내")
+    L.append(f"- [사이트맵]({SITE}/sitemap.xml) · [새 소식 RSS]({SITE}/rss.xml) · [llms.txt]({SITE}/llms.txt) · [llms-full.txt]({SITE}/llms-full.txt)")
+    L.append(f"- 공식 출처: [경기데이터드림 지역화폐 가맹점 현황]({CFG.DATA_SOURCE['page_url']}) · "
+             f"[경기지역화폐 인센티브 현황]({CFG.GMONE_INCENTIVE}) · [경기지역화폐 가맹점 찾기]({CFG.GMONE_CITY_MAP})")
+    L.append("")
+    L.append(f"## 31개 시·군 인센티브 요약 ({CFG.INCENTIVE_CHECKED[:4]}년 {int(CFG.INCENTIVE_CHECKED[5:7])}월 기준)")
+    L.append("")
+    L.append(f"출처: [경기지역화폐 인센티브 현황]({CFG.GMONE_INCENTIVE}) (경기도시장상권진흥원 운영 경기지역화폐 포털) · "
+             f"확인일 {CFG.INCENTIVE_CHECKED} · 시·군 공식 안내를 함께 대조했습니다. 인센티브율과 월 한도는 달마다·예산에 따라 바뀝니다.")
+    L.append("")
+    L.append("| 시·군 | 지역화폐 | 인센티브율 | 월 충전(구매) 한도 | 최대 인센티브 | 가맹점 수 | 안내 페이지 |")
+    L.append("|---|---|---:|---:|---:|---:|---|")
+    for cfg in CFG.CITIES:
+        slug = cfg["slug"]
+        inc = inc_by_slug.get(slug)
+        p = city_pack[slug]
+        if not inc:
+            continue
+        rate_txt = f"{inc['rate']:g}%"
+        limit_txt = f"{inc['limit']:,}원"
+        if inc.get("special_rate"):
+            rate_txt += f" (특별 {inc['special_rate']:g}%)"
+        if inc.get("special_limit"):
+            limit_txt += f" (특별 {inc['special_limit']:,}원)"
+        max_txt = f"{int(round(inc['rate'] * inc['limit'] / 100)):,}원"
+        if inc.get("special_rate") and inc.get("special_limit"):
+            max_txt += f" / 특별 {int(round(inc['special_rate'] * inc['special_limit'] / 100)):,}원"
+        L.append(f"| {cfg['name']} | {cfg['currency']} | {rate_txt} | {limit_txt} | {max_txt} | "
+                 f"{comma(p['total'])}곳 | [안내]({SITE}/{slug}/) |")
+    L.append("")
+    L.append("### 시·군별 상세")
+    L.append("")
+    for cfg in CFG.CITIES:
+        slug = cfg["slug"]
+        inc = inc_by_slug.get(slug)
+        p = city_pack[slug]
+        n_cat = sum(1 for c in CFG.CATEGORIES if p["stats"]["cats"].get(c["slug"], 0))
+        L.append(f"#### {cfg['name']} — {cfg['currency']}")
+        L.append("")
+        if inc:
+            L.append(f"- 인센티브: {inc['basis']}")
+            L.append(f"- 확인일 {inc['verified']} · 출처: [{inc['source_name']}]({inc['source_url']})")
+            if inc.get("special_rate") and inc.get("special_limit") and "특별" not in inc["basis"]:
+                L.append(f"- 특별 기간: {inc['special_rate']:g}% · 월 {comma(inc['special_limit'])}원 한도(최대 "
+                         f"{comma(int(round(inc['special_rate'] * inc['special_limit'] / 100)))}원)")
+        L.append(f"- 가맹점: {comma(p['total'])}곳 · 동네 {len(p['stats']['dong_list'])}곳 · 업종 {n_cat}개 — "
+                 f"[{cfg['short']} 안내]({SITE}/{slug}/), [가맹점 지도]({SITE}/{slug}/gift-card/), "
+                 f"[절약 계산기]({SITE}/calculator/)")
+        if cfg.get("links"):
+            L.append(f"- 공식 안내: [{cfg['links'][0][0]}]({cfg['links'][0][1]})")
+        L.append("")
+    L.append(f"## 최신 소식 요약 ({news_date} 기준, {len(news_items)}건)")
+    L.append("")
+    L.append("모든 소식은 시청·공공기관 공식 누리집 또는 언론 보도를 직접 확인해 정리했고, 카드마다 출처 링크와 확인일을 붙였습니다. 혜택·일정은 바뀔 수 있으니 이용 전에 공식 안내를 다시 확인하세요.")
+    L.append("")
+    for x in news_items:
+        L.append(f"### {x['date']} · {short_by_slug.get(x['city'], x['city'])} · {x['category']} — {x['title']}")
+        L.append("")
+        L.append(f"- 요약: {x['summary']}")
+        if x.get("period"):
+            L.append(f"- 기간: {x['period']}")
+        src = f"[{x['source_name']}]({x['source_url']})"
+        if x.get("source_url2"):
+            src += f" · [{x.get('source_name2', '추가 출처')}]({x['source_url2']})"
+        L.append(f"- 출처: {src} · 확인일 {x['verified']}")
+        L.append(f"- 상세 페이지: {SITE}{news_detail_path(x)}")
+        L.append("")
+    L.append("## 데이터 한계와 인용 지침")
+    L.append("")
+    L.append(f"- 가맹점 데이터 기준일은 {date_txt}입니다. 그 뒤에 새로 등록되거나 폐업한 가게는 반영되지 않았습니다. "
+             "공공데이터에 위치 좌표가 없는 가게는 지도에 찍히지 않고 목록에만 나옵니다.")
+    L.append("- 가맹점 정보는 경기도 공공데이터를 정리한 참고 자료입니다. 결제 전에 매장이나 경기지역화폐 앱에서 한 번 더 확인해야 합니다.")
+    L.append("- 인용할 때는 “퀵툴즈 로컬(local.quicktool.kr), 경기데이터드림 지역화폐 가맹점 현황"
+             f"({date_txt} 기준)”처럼 출처를 밝히고, 가맹점 수에는 기준일과 ‘계속사업자만 집계’ 조건을 함께 적어 주세요.")
+    L.append(f"- 인센티브는 {CFG.INCENTIVE_CHECKED} 확인 값이며 달마다·예산에 따라 바뀝니다. 인용할 때 확인일을 함께 적어 주세요.")
+    L.append("- 전화번호·영업시간·결제 가능 여부는 원본에 없거나 바뀔 수 있으므로 추정하지 마세요.")
+    L.append("")
+    (out / "llms-full.txt").write_text("\n".join(L), encoding="utf-8")
 
 
 def build_source_json(out, city_pack):
@@ -2426,6 +2729,7 @@ def main():
     entries.append(build_regions(out, city_pack))
     entries.append(build_news_hub(out, news, city_pack))
     entries.append(build_calculator(out))
+    entries.append(build_privacy(out))
 
     cat_pages_by_city = {}
     for cfg in CFG.CITIES:
@@ -2453,6 +2757,7 @@ def main():
     build_rss(out, news, city_pack)
     build_robots(out)
     build_llms(out, city_pack, cat_pages_by_city, {}, news)
+    build_llms_full(out, city_pack, news)
     build_source_json(out, city_pack)
 
     print(f"built {len(entries)} pages (+404)")
