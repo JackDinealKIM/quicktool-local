@@ -344,6 +344,21 @@ table { border-collapse: collapse; width: 100%; }
 .more-wrap { margin-top: 16px; text-align: center; }
 .more-wrap .btn { min-width: 180px; }
 
+/* ---------- 업종 페이지: 동네별 분포 · 묶음 목록 ---------- */
+.dist-wrap { margin-top: 14px; }
+.dist-table { min-width: 0; width: 100%; }
+.dist-table tbody th { font-weight: 600; }
+.dist-table tbody th a { color: var(--accent); text-decoration: none; }
+.dist-table tbody th a:hover { text-decoration: underline; }
+.store-groups { margin-top: 4px; }
+.store-dong { margin-top: 26px; }
+.store-dong:first-child { margin-top: 8px; }
+.store-dong__title { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.store-dong__title .mono { font-size: 12.5px; font-weight: 600; }
+.store-list--grouped li { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr); }
+.rel-grid { margin-top: 10px; }
+.rel-sub { margin-top: 24px; }
+
 /* ---------- Map page ---------- */
 .map-section { padding-top: 8px; }
 .filters {
@@ -461,3 +476,8 @@ details.past .event-grid { margin-top: 14px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* 동네별 대표 가게 */
+.dong-sample-title { margin: 24px 0 8px; font-size: 16px; }
+.dong-sample li b { margin-right: 6px; }
+.dong-sample li .muted { margin-left: 4px; }

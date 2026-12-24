@@ -13,7 +13,7 @@
 /                              허브 (3개 시 카드 · 검색 · 업종별 통계 · FAQ)
 /{city}/                       도시 안내 (동네별·업종별 가맹점 수, 혜택·사용 제한·문의처, FAQ)
 /{city}/gift-card/             실시간 검색·필터 · Leaflet+OpenStreetMap 지도 (클러스터링)
-/{city}/gift-card/{category}/  업종별 정적 페이지 (가게 이름·주소 목록, FAQ, ItemList JSON-LD)
+/{city}/gift-card/{category}/  업종별 정적 페이지 (동네별 분포·대표 가게·가게 목록·업종별 이용 팁·맞춤 FAQ·ItemList JSON-LD)
 /{city}/events/                이번 주 행사·공연·전시 (공식 출처 링크·확인일)
 /data/{city}/manifest.json     도시 메타 (업종·동네·건수·좌표 중심)
 /data/{city}/all.json          전체 가맹점 경량 배열 JSON
@@ -87,3 +87,11 @@ python3 scripts/build.py --csv "data-src/지역화폐 가맹점 현황_20260519.
 
 - Playwright로 데스크톱(1440×900)·모바일(390×844) 스크린샷, 콘솔 에러 0, 내부 링크 200, 가로 넘침 0px 확인
 - JSON-LD 파싱, canonical/og/og:image, sitemap URL 전수 200 확인
+
+## SEO 메모 (2026-12-24 claude-seo 최적화)
+
+- **업종 페이지(84개)**: 동네별 분포 표(상위 8개 동네 + 나머지 합계)·가게가 많은 도로·동네별 대표 가게·업종별 이용 팁(`site_config.CATEGORY_DETAIL`)·4문항 데이터 기반 FAQ. 시 이용 안내(혜택·알아둘 점·문의처·공식 안내)는 도시·업종 순서에 따라 돌아가며 노출해 페이지 간 문구 중복을 줄입니다. 가게 목록은 동네별로 묶고 목록 하나가 55곳을 넘지 않게 나눕니다.
+- **메타**: title `{시} {지역화폐} {업종} 가맹점 N곳 — 동네별 목록·지도 | 퀵툴즈 로컬`(31~51자), description 59~100자, 94페이지 중복 0.
+- **sitemap.xml**: `lastmod`는 업종 페이지 84개 = 공공데이터 기준일(2026-03-31), 허브·도시·가맹점 지도·행사 10개 = 빌드일(2026-12-24). `changefreq`·`priority`는 쓰지 않습니다.
+- **llms.txt**: llmstxt.org 제안 형식 — H1·요약 blockquote·산문 다음에 H2 섹션(주요 페이지 + 시별 3개 섹션)과 `- [제목](URL): 설명` 목록만 둡니다. 맨 URL 없음.
+- **JSON-LD**: CollectionPage(ItemList) + BreadcrumbList + FAQPage. `HowTo` 등 폐기 타입 없음, 파싱 오류 0.
