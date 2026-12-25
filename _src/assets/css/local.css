@@ -859,3 +859,136 @@ details.past .event-grid { margin-top: 14px; }
   .pd-card { padding: 14px; }
   .pd-basis { margin-left: 0; }
 }
+
+/* ==========================================================================
+   실시간 공공데이터 허브 (2026-12-26): 전시·박람회 · 2027 공휴일 · 날씨 · 실거래가 · 입찰 · 비교 · 약국 · 민원발급기 · 놀이시설 · 지하철
+   ========================================================================== */
+.lv-small { font-size: 12px; font-weight: 600; letter-spacing: 0; }
+.lv-other { margin-top: 14px; }
+.lv-share { display: inline-flex; align-items: center; gap: 6px; }
+.lv-filterbar { align-items: center; }
+.lv-select { flex: 0 1 180px; min-width: 140px; }
+.lv-check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.lv-chips { margin-top: 10px; }
+.lv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lv-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lv-card { padding: 0; overflow: hidden; gap: 0; }
+.lv-card > :not(.lv-card__img) { margin-left: 18px; margin-right: 18px; }
+.lv-card > :first-child:not(.lv-card__img) { margin-top: 16px; }
+.lv-card > :last-child { margin-bottom: 16px; }
+.lv-card__img { display: block; aspect-ratio: 16 / 9; background: var(--surface-2); overflow: hidden; }
+.lv-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lv-card__title { font-size: 16.5px; font-weight: 700; line-height: 1.4; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.lv-card .pd-dl > div { grid-template-columns: 46px minmax(0, 1fr); }
+.lv-card .pd-dl dd { font-size: 13px; }
+.lv-badge--축제·행사, .lv-badge--축제 { background: #FEF3C7; color: #92400E; }
+.lv-badge--공연 { background: var(--accent-soft); color: var(--accent); }
+.lv-badge--전시 { background: #ECFDF5; color: #047857; }
+.lv-badge--servc { background: var(--accent-soft); color: var(--accent); }
+.lv-badge--thng { background: #FEF3C7; color: #92400E; }
+.lv-badge--cnstwk { background: #ECFDF5; color: #047857; }
+.lv-badge--대체 { background: #FEF2F2; color: #B42318; }
+.lv-badge--good { background: var(--ok-soft); color: var(--ok); }
+.lv-dday { background: var(--surface-2); color: var(--ink-2); }
+.lv-dday--ongoing { background: var(--ok-soft); color: var(--ok); }
+.lv-dday--week { background: #FEF3C7; color: #92400E; }
+.lv-dday--upcoming { background: var(--accent-soft); color: var(--accent); }
+.lv-empty { margin-top: 14px; }
+
+/* 2027 공휴일 달력 */
+.lv-calendars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lv-cal-month h3 { display: flex; align-items: baseline; gap: 8px; }
+.lv-cal-month h3 .mono { font-size: 11.5px; font-weight: 600; }
+.lv-cal { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.lv-cal th { padding: 4px 0; font-size: 11px; color: var(--muted); font-weight: 600; text-align: center; }
+.lv-cal td { padding: 3px 1px; height: 40px; text-align: center; vertical-align: top; border-radius: 6px; color: var(--ink-2); }
+.lv-day--out { color: var(--faint); opacity: .45; }
+.lv-day--sun { color: #DC2626; }
+.lv-day--sat { color: #2563EB; }
+.lv-day--hol { background: #FEF2F2; color: #B42318; font-weight: 700; }
+.lv-day--today { outline: 2px solid var(--accent); }
+.lv-day__no { display: block; font-size: 13px; line-height: 1.4; }
+.lv-day__nm { display: block; font-size: 9.5px; line-height: 1.2; font-weight: 600; overflow-wrap: anywhere; }
+.lv-tabs { margin-top: 4px; }
+.lv-panel { display: none; margin-top: 14px; }
+.lv-panel.is-on { display: grid; }
+.lv-golden--top { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.lv-golden__range { font-size: 13.5px; }
+.lv-golden__total { font-size: 14px; color: var(--ink-2); }
+.lv-golden__total b { font-size: 26px; font-weight: 760; color: var(--accent); letter-spacing: -.03em; }
+.lv-hol-table { min-width: 0; }
+
+/* 날씨·미세먼지 */
+.lv-tscroll { max-width: 100%; }
+.lv-weather-table td, .lv-weather-table th { white-space: nowrap; }
+.lv-air { font-weight: 650; }
+.lv-air--good { background: var(--ok-soft); color: var(--ok); }
+.lv-air--soso { background: #ECFDF5; color: #047857; }
+.lv-air--bad { background: #FEF3C7; color: #92400E; }
+.lv-air--worst { background: #FEF2F2; color: #B42318; }
+.lv-air--none { background: var(--surface-2); color: var(--muted); }
+.lv-warn-list { margin-top: 8px; }
+.lv-warn-list li { display: block; }
+.lv-warn-list li b { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.lv-warn-list li .mono { display: block; margin-top: 2px; }
+
+/* 실거래가 · 약국 · 민원발급기 · 놀이시설 */
+.lv-re-table { min-width: 860px; }
+.lv-re-table th, .lv-re-table td { white-space: nowrap; }
+.lv-city-list { display: flex; flex-direction: column; gap: 8px; }
+.lv-city { border: 1px solid var(--line); border-radius: var(--r); background: var(--paper); }
+.lv-city summary { cursor: pointer; padding: 14px 16px; font-size: 14.5px; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.lv-city summary::-webkit-details-marker { display: none; }
+.lv-city summary::before { content: "▸"; color: var(--accent); font-size: 12px; }
+.lv-city[open] summary::before { content: "▾"; }
+.lv-city summary b { font-weight: 720; font-size: 15.5px; }
+.lv-city summary .mono { font-size: 12.5px; font-weight: 500; }
+.lv-city__body { padding: 4px 16px 18px; }
+.lv-city__body h4 { margin: 14px 0 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.lv-fac-list { border-top: 1px solid var(--line-soft); margin-top: 8px; }
+.lv-fac { padding: 11px 2px; border-bottom: 1px solid var(--line-soft); font-size: 13.5px; }
+.lv-fac:last-child { border-bottom: 0; }
+.lv-fac__head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
+.lv-fac__head b { font-weight: 650; overflow-wrap: anywhere; }
+.lv-fac .pd-addr { font-size: 12.5px; }
+.lv-fac .pd-meta { font-size: 12.5px; margin-top: 2px; overflow-wrap: anywhere; }
+.lv-fac__links { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.lv-fac__links a { font-size: 12px; }
+.lv-subhead { margin: 10px 0 0; }
+
+/* 나라장터 입찰공고 */
+.lv-bid-tools { flex-wrap: wrap; }
+.lv-bid__close { font-size: 12px; white-space: nowrap; }
+.lv-bid .lv-card__title { font-size: 15.5px; }
+
+/* 31개 시·군 비교표 */
+.lv-compare { min-width: 1100px; }
+.lv-compare td, .lv-compare th { white-space: nowrap; }
+.lv-sortable { cursor: pointer; user-select: none; }
+.lv-sortable:hover { color: var(--accent); }
+.lv-sortable[data-dir="asc"]::after { content: " ▲"; font-size: 9px; }
+.lv-sortable[data-dir="desc"]::after { content: " ▼"; font-size: 9px; }
+
+/* 지하철 혼잡도 */
+.lv-sub-out { margin-top: 16px; display: flex; flex-direction: column; gap: 18px; }
+.lv-sub-block h3 { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.lv-sub-table { min-width: 420px; }
+.lv-sub-table .num { text-align: right; }
+.lv-heat--1 { background: #ECFDF5; }
+.lv-heat--2 { background: #FEF9C3; }
+.lv-heat--3 { background: #FED7AA; }
+.lv-heat--4 { background: #FECACA; font-weight: 700; }
+
+.lv-home-extra { margin-top: 12px; }
+
+@media (max-width: 960px) {
+  .lv-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lv-calendars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .lv-grid, .lv-grid--3 { grid-template-columns: 1fr; }
+  .lv-calendars { grid-template-columns: 1fr; }
+  .lv-select { flex: 1 1 100%; }
+  .lv-filterbar .pd-search { flex: 1 1 100%; }
+  .lv-bid-tools .pd-count { flex: 1 1 100%; }
+}

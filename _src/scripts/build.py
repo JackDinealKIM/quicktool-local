@@ -70,6 +70,29 @@ NEWS_DETAIL_LASTMOD = {}
 # 도시별 RSS가 있는 시·군 (소식이 1건 이상인 곳, main에서 채운다)
 RSS_CITIES = set()
 
+# 실시간 공공데이터 허브 (data/live/*.json) — 2026-12-26 추가
+LIVE_NAV_ALL = [
+    ("expo", "전시·박람회·축제·공연"),
+    ("holidays", "2027 공휴일·황금연휴"),
+    ("weather", "날씨·미세먼지·특보"),
+    ("real-estate", "아파트 실거래가"),
+    ("bids", "나라장터 입찰공고"),
+    ("compare", "31개 시·군 비교"),
+    ("pharmacy", "약국"),
+    ("kiosk", "무인민원발급기"),
+    ("playground", "어린이놀이시설"),
+    ("subway", "서울 지하철 혼잡도"),
+]
+LIVE_SEGS = {seg for seg, _ in LIVE_NAV_ALL if (REPO / "data" / "live" / f"{seg}.json").exists()}
+LIVE_NAV = [(seg, nav) for seg, nav in LIVE_NAV_ALL if seg in LIVE_SEGS]
+
+
+def _live():
+    """build_live 모듈에 이 build 모듈(__main__ 포함)을 주입해 돌려준다."""
+    import build_live
+    build_live.B = sys.modules[__name__]
+    return build_live
+
 
 def esc(s):
     return html.escape(str(s), quote=True)
@@ -453,7 +476,7 @@ def head(title, desc, path, base, og="og-local", extra_ld=None, og_title=None, o
 cfg_head_city = [None]
 
 
-def header(base, active=None, active_pd=None):
+def header(base, active=None, active_pd=None, active_live=None):
     cols = []
     for r in CFG.REGIONS:
         lis = []
@@ -480,6 +503,15 @@ def header(base, active=None, active_pd=None):
               f'<div class="nav-dd__head"><a href="{base}good-price/">경기 31개 시·군 생활 정보 6종 '
               f'<span aria-hidden="true">→</span></a></div>'
               f'<ul class="nav-dd__list">{pd_items}</ul></div></details>')
+    lv_cur = " is-current" if active_live in LIVE_SEGS else ""
+    lv_items = "".join(
+        f'<li><a href="{base}{seg}/"' + (' aria-current="page"' if active_live == seg else "") + f'>{esc(nav)}</a></li>'
+        for seg, nav in LIVE_NAV)
+    lv_nav = (f'<details class="nav-dd{lv_cur}"><summary>공공데이터</summary>'
+              f'<div class="nav-dd__panel nav-dd__panel--list">'
+              f'<div class="nav-dd__head"><a href="{base}compare/">실시간 공공데이터 허브 · 31개 시·군 비교 '
+              f'<span aria-hidden="true">→</span></a></div>'
+              f'<ul class="nav-dd__list">{lv_items}</ul></div></details>') if LIVE_NAV else ""
     return f"""<a class="skip" href="#main">본문 바로가기</a>
 <header class="bar">
   <div class="bar__in">
@@ -497,6 +529,7 @@ def header(base, active=None, active_pd=None):
       </details>
       {nav}
       {pd_nav}
+      {lv_nav}
     </nav>
     <a class="bar__home" href="{CFG.MAIN_SITE}" rel="noopener">퀵툴즈 도구 전체 <span aria-hidden="true">↗</span></a>
   </div>
@@ -539,6 +572,16 @@ def footer(base):
           <li><a href="{base}library/">도서관</a></li>
           <li><a href="{base}waste/">생활쓰레기·대형폐기물</a></li>
           <li><a href="{base}festivals/">지역 축제</a></li>
+          <li><a href="{base}expo/">전시·박람회·축제·공연</a></li>
+          <li><a href="{base}holidays/">2027 공휴일·황금연휴</a></li>
+          <li><a href="{base}weather/">날씨·미세먼지</a></li>
+          <li><a href="{base}real-estate/">아파트 실거래가</a></li>
+          <li><a href="{base}bids/">나라장터 입찰공고</a></li>
+          <li><a href="{base}compare/">31개 시·군 비교</a></li>
+          <li><a href="{base}pharmacy/">약국</a></li>
+          <li><a href="{base}kiosk/">무인민원발급기</a></li>
+          <li><a href="{base}playground/">어린이놀이시설</a></li>
+          <li><a href="{base}subway/">지하철 혼잡도</a></li>
           <li><a href="{base}privacy/">개인정보 처리방침</a></li>
           <li><a href="{SITE}/sitemap.xml">사이트맵</a></li>
           <li><a href="{SITE}/rss.xml">RSS</a></li>
@@ -580,9 +623,9 @@ def faq_html(faqs):
     return '<div class="faq">' + "".join(out) + "</div>"
 
 
-def page(title, desc, path, base, body, active=None, og="og-local", extra_ld=None, og_title=None, og_type="website", active_pd=None):
+def page(title, desc, path, base, body, active=None, og="og-local", extra_ld=None, og_title=None, og_type="website", active_pd=None, active_live=None):
     return (head(title, desc, path, base, og=og, extra_ld=extra_ld, og_title=og_title, og_type=og_type)
-            + "\n<body>\n" + header(base, active, active_pd) + "\n" + body + "\n" + footer(base)
+            + "\n<body>\n" + header(base, active, active_pd, active_live) + "\n" + body + "\n" + footer(base)
             + f'\n<script src="{base}assets/js/common.js" defer></script>\n</body>\n</html>\n')
 
 
@@ -724,6 +767,8 @@ def build_hub(out, city_pack, news):
         f'<a href="{p["cfg"]["slug"]}/">{esc(p["cfg"]["short"])} {esc(p["cfg"]["currency"])}</a>' for p in top_cities[:6])
     quick_chips += '<a href="regions/">전체 31개 시·군 →</a>'
 
+    live_home = _live().home_cards("./") if LIVE_NAV else ""
+
     body = f"""<main id="main">
   <section class="hero wrap">
     <p class="kick">경기 31개 시·군 지역화폐 가맹점 지도</p>
@@ -774,6 +819,12 @@ def build_hub(out, city_pack, news):
     <div class="sec__head"><h2 class="h2">동네 생활 정보 6종</h2><a class="sec__more" href="good-price/">착한가격업소부터 →</a></div>
     <p class="body-p">지역화폐 가맹점과 함께 보면 좋은 경기도 공공데이터를 시·군별로 정리했습니다. 착한가격업소, 공영주차장·전기차 충전소, 달빛어린이병원, 도서관, 생활쓰레기·대형폐기물, 지역 축제입니다.</p>
     {public_home_cards("./")}
+  </section>
+
+  <section class="wrap sec" id="live-hub" aria-label="실시간 공공데이터 허브">
+    <div class="sec__head"><h2 class="h2">실시간 공공데이터 허브</h2><a class="sec__more" href="compare/">31개 시·군 비교표 →</a></div>
+    <p class="body-p">data.go.kr 공공데이터를 매일 낮 12시에 새로 받아 정리하는 페이지입니다. 전시·박람회와 축제, 2027 공휴일·황금연휴, 오늘 날씨·미세먼지, 아파트 실거래가, 나라장터 입찰공고, 31개 시·군 비교를 한곳에서 볼 수 있습니다.</p>
+    {live_home}
   </section>
 
   <section class="wrap sec">
@@ -4229,6 +4280,8 @@ def build_llms(out, city_pack, cat_pages_by_city, events_pages, news=None):
     lines.append(f"- [도서관]({SITE}/library/): 경기 31개 시·군 도서관 {comma(_ps['library']['total'])}곳(공공 {comma(_ps['library']['public'])}곳·작은 {comma(_ps['library']['small'])}곳) 운영시간·휴관일·좌석·장서 (전국도서관표준데이터 15013109)")
     lines.append(f"- [생활쓰레기·대형폐기물·의류수거함]({SITE}/waste/): 31개 시·군 생활쓰레기 배출요일 {comma(_ps['waste']['total_discharge'])}건, 대형폐기물 수수료 {comma(_ps['waste']['total_bulky'])}항목({_ps['waste']['bulky_cities']}개 시·군), 의류수거함 {comma(_ps['waste']['total_bins'])}곳({_ps['waste']['bins_cities']}개 시·군)")
     lines.append(f"- [지역 축제]({SITE}/festivals/): 경기 31개 시·군 축제·행사 {comma(_ps['festivals']['total'])}건 — 2026년 월별 달력, 지난 축제는 연례 참고로 구분 (전국문화축제표준데이터 15013104)")
+    for _ln in _live().llms_lines():
+        lines.append(_ln)
     lines.append(f"- [전체 요약 (llms-full.txt)]({SITE}/llms-full.txt): 31개 시·군 인센티브 요약·최신 소식 요약·주요 허브 링크를 한 문서에 모은 전체 버전")
     lines.append(f"- [경기지역화폐 인센티브 현황]({CFG.GMONE_INCENTIVE}): 경기도시장상권진흥원 운영 경기지역화폐 포털의 2026년 12월 시·군별 인센티브율·지급 한도")
     lines.append(f"- [경기데이터드림 지역화폐 가맹점 현황]({esc(CFG.DATA_SOURCE['page_url'])}): 데이터 출처, 데이터 기준일 {date_txt}, {esc(CFG.DATA_SOURCE['license'])}")
@@ -4448,6 +4501,7 @@ def build_llms_full(out, city_pack, news):
     L.append(f"- 인센티브는 {CFG.INCENTIVE_CHECKED} 확인 값이며 달마다·예산에 따라 바뀝니다. 인용할 때 확인일을 함께 적어 주세요.")
     L.append("- 전화번호·영업시간·결제 가능 여부는 원본에 없거나 바뀔 수 있으므로 추정하지 마세요.")
     L.append("")
+    L.extend(_live().llms_full_section())
     (out / "llms-full.txt").write_text("\n".join(L), encoding="utf-8")
 
 
@@ -4560,6 +4614,13 @@ def main():
     entries.extend(build_public_hubs(out))
     entries.extend(build_public_cities(out))
 
+    # 실시간 공공데이터 허브 (data/live/*.json) — 2026-12-26 추가
+    if LIVE_NAV:
+        live = _live()
+        live.reset_cache()
+        live.set_city_totals({slug: p["total"] for slug, p in city_pack.items()})
+        entries.extend(live.build_live_hubs(out))
+
     build_404(out)
     build_sitemap(out, entries)
     build_rss(out, news, city_pack)
@@ -4574,6 +4635,12 @@ def main():
     dst_pub = (out / "data" / "public").resolve()
     if src_pub.exists() and src_pub.resolve() != dst_pub:
         shutil.copytree(src_pub, dst_pub, dirs_exist_ok=True)
+
+    # 실시간 공공데이터 JSON(data/live)도 배포 폴더로 복사 (키 없음 — _meta.json 포함)
+    src_live = REPO / "data" / "live"
+    dst_live = (out / "data" / "live").resolve()
+    if src_live.exists() and src_live.resolve() != dst_live:
+        shutil.copytree(src_live, dst_live, dirs_exist_ok=True)
 
     print(f"built {len(entries)} pages (+404)")
     print(f"total active: {sum(p['total'] for p in city_pack.values()):,}")
