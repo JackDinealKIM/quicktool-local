@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quicktool.kr/local/sitemap.xml
+Sitemap: https://local.quicktool.kr/sitemap.xml
