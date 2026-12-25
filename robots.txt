@@ -1,16 +1,4 @@
 User-agent: *
 Allow: /
 
-# AI 검색·답변 엔진의 요약과 인용을 허용합니다.
-User-agent: GPTBot
-Allow: /
-User-agent: OAI-SearchBot
-Allow: /
-User-agent: ClaudeBot
-Allow: /
-User-agent: PerplexityBot
-Allow: /
-User-agent: Yeti
-Allow: /
-
-Sitemap: https://local.quicktool.kr/sitemap.xml
+Sitemap: https://quicktool.kr/local/sitemap.xml
