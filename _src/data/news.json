@@ -3,6 +3,20 @@
   "note": "새 소식 단일 데이터 파일. items에 새 항목을 추가하고 python3 scripts/build.py → git push → python3 scripts/ping_indexnow.py 를 실행하면 /news/, /{city}/news/, rss.xml, sitemap.xml, llms.txt에 자동 반영됩니다. 모든 항목은 source_url(공식 출처)과 verified(확인일)를 반드시 채워 주세요.",
   "items": [
     {
+      "id": "guri-waste-collection-zones-2027",
+      "city": "guri",
+      "category": "환경",
+      "title": "구리 생활폐기물 수거 대행 2곳→3곳…2027년 1월 1일부터 구역 변경",
+      "summary": "구리시가 2027년 1월 1일부터 생활폐기물 수거 대행업체를 기존 2곳에서 3곳으로 늘리고 수거 구역을 1~3구역으로 나눈다. 1구역 갈매동·동구동·인창동은 미래산업(주), 2구역 교문1동·수택1동은 구지환경산업(주), 3구역 교문2동·수택2동·수택3동은 새로 참여한 남일환경이 맡는다. 20여 년 만의 개편으로 수거 인력은 6명, 수거 차량은 3대 늘어 수거원 1인당 작업 시간과 수거량이 줄어든다. 세 업체는 담당 구역의 일반폐기물(종량제)·음식물류 폐기물·재활용품·대형생활폐기물을 수거한다. 문의는 구리시 자원순환과(031-550-2757).",
+      "date": "2026-12-18",
+      "period": "2027-01-01부터 시행",
+      "source_name": "구리시청 공지사항 (2026-12-18)",
+      "source_url": "https://www.guri.go.kr/www/selectBbsNttView.do?key=380&bbsNo=36&nttNo=151326&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1",
+      "source_name2": "기호일보 (2026-12-26)",
+      "source_url2": "https://www.kihoilbo.co.kr/news/articleView.html?idxno=3045200",
+      "verified": "2026-12-27"
+    },
+    {
       "id": "guri-kamco-repayment-2027",
       "city": "guri",
       "category": "행정",
