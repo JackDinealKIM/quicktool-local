@@ -1,7 +1,20 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "note": "새 소식 단일 데이터 파일. items에 새 항목을 추가하고 python3 scripts/build.py → git push → python3 scripts/ping_indexnow.py 를 실행하면 /news/, /{city}/news/, rss.xml, sitemap.xml, llms.txt에 자동 반영됩니다. 모든 항목은 source_url(공식 출처)과 verified(확인일)를 반드시 채워 주세요.",
   "items": [
+    {
+      "id": "guri-kamco-repayment-2027",
+      "city": "guri",
+      "category": "행정",
+      "title": "구리시, 연체된 공공청사 위탁개발 상환금 납부 내년부터 정상화",
+      "summary": "구리시가 한국자산관리공사(KAMCO) 위탁개발 방식으로 조성한 공공청사의 밀린 상환금을 2027년부터 정상 납부한다. 위탁개발 공공청사는 행정 절차가 진행 중인 곳을 포함해 모두 4곳이며, 이 가운데 2021년과 2023년 준공된 여성행복센터와 갈매동복합청사는 분담 상환금이 각각 404억 원, 400억 원으로 20년간 매년 20억 원가량을 갚는 구조다. 여성행복센터는 2025년분부터 2회차 40억 2,000만 원, 갈매동복합청사는 2024년분부터 3회차 60억 원이 미납돼 있다. 시는 긴축재정을 통해 2027년 예산에 두 시설 상환금 40억 1,000만 원을 우선 반영했고, 이미 밀린 상환금은 줄지 않아 연체이자는 계속 부담해야 한다.",
+      "date": "2026-12-26",
+      "source_name": "뉴시스 (2026-12-26)",
+      "source_url": "https://www.newsis.com/view/NISX20261226_0003924375",
+      "source_name2": "파이낸셜뉴스 (2026-12-26)",
+      "source_url2": "https://www.fnnews.com/news/202612261551304465",
+      "verified": "2026-12-27"
+    },
     {
       "id": "namyangju-birth-grant-2027",
       "city": "namyangju",
