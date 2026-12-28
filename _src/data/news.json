@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "note": "새 소식 단일 데이터 파일. items에 새 항목을 추가하고 python3 scripts/build.py → git push → python3 scripts/ping_indexnow.py 를 실행하면 /news/, /{city}/news/, rss.xml, sitemap.xml, llms.txt에 자동 반영됩니다. 모든 항목은 source_url(공식 출처)과 verified(확인일)를 반드시 채워 주세요.",
   "items": [
     {
@@ -169,6 +169,86 @@
       "source_name2": "하남시청 하머니 알림판 — 2026년 12월 할인 안내 (2026-11-24)",
       "source_url2": "https://www.hanam.go.kr/www/selectBbsNttView.do?key=3782&bbsNo=964&nttNo=504419&searchCtgry=&searchCnd=all&searchKrwd=&pageIndex=1&integrDeptCode=&selectPageUnit=",
       "verified": "2026-12-24"
+    },
+    {
+      "id": "guri-shingles-vaccine-free-2027",
+      "city": "guri",
+      "category": "복지",
+      "title": "구리시, 2027년부터 어르신 대상포진 예방접종 전면 무료 확대",
+      "summary": "구리시가 2027년부터 지정 위탁 의료기관 20곳에서도 어르신 대상포진 예방접종 비용을 전액 지원한다. 2026년까지는 구리시보건소 접종만 전액 지원하고 위탁 의료기관에서는 본인부담금 일부를 내야 했지만, 사회보장제도 변경에 따라 2027년부터는 위탁 의료기관의 본인부담금도 시가 전액 지원한다. 대상은 구리시에 1년 이상 주민등록을 두고 거주한 65세 이상 어르신(1962년 이전 출생자)이며, 이미 대상포진 예방접종을 받은 사람은 제외된다. 보건소 방문 시에는 신분증을, 위탁 의료기관 방문 시에는 신분증과 접종일 기준 1주일 이내에 발급받은 주민등록초본을 지참해야 한다. 문의는 구리시보건소 예방접종실(031-550-8645, 8667).",
+      "date": "2026-12-28",
+      "period": "2027-01-01부터",
+      "source_name": "구리시청 보도자료 (2026-12-28)",
+      "source_url": "https://www.guri.go.kr/www/selectBbsNttView.do?key=393&bbsNo=42&nttNo=151612&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1",
+      "source_name2": "문화일보 (2026-12-28)",
+      "source_url2": "https://www.munhwa.com/article/11641590",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "guri-newyear-2027-sunrise",
+      "city": "guri",
+      "category": "행사",
+      "title": "구리 한강서 2027 정미년 새해맞이…1월 1일 오전 7시 인라인광장",
+      "summary": "구리시가 2027년 1월 1일 오전 7시부터 한 시간 동안 구리한강시민공원 인라인광장에서 ‘2027 정미년 새해맞이 행사’를 연다. (사)한국예총구리지회가 주관하는 행사에는 시민 600여 명이 함께할 예정이다. 타북과 희망 메시지를 담은 캘리그래피 공연, 새해 덕담, 박 터뜨리기 등이 진행되고 구리시새마을지도자협의회 회원들이 현장에서 시민들에게 따뜻한 차를 나눈다. 별도 사전 신청 없이 누구나 참여할 수 있으며, 이른 아침 야외 행사인 만큼 두꺼운 방한복을 챙겨야 한다.",
+      "date": "2026-12-28",
+      "period": "2027-01-01 07:00~08:00, 구리한강시민공원 인라인광장",
+      "source_name": "구리시청 보도자료 (2026-12-28)",
+      "source_url": "https://www.guri.go.kr/www/selectBbsNttView.do?key=393&bbsNo=42&nttNo=151614&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1",
+      "source_name2": "문화일보 (2026-12-28)",
+      "source_url2": "https://www.munhwa.com/article/11641591",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "guri-topyeong-library-exhibit-2026",
+      "city": "guri",
+      "category": "문화",
+      "title": "구리 토평도서관, 수강생 작품전 ‘읽다, 짓다’…전자책·시화 18점",
+      "summary": "구리시 토평도서관이 12월 28일부터 도서관 1층 로비에서 미디어 독서 교육 수강생 작품전 ‘읽다, 짓다’를 연다. 전자책 5종, 시화 6편, 책 소개 영상 7편 등 수강생들이 만든 작품 18점을 상시 전시한다. ‘도전! 전자책 작가’ 수강생들은 생성형 인공지능으로 표지를 만들어 전자책을 출간했고, 시화집 강좌에서는 공동 시화집 《내 안의 문장을 그리다》를 주문형 출판(POD) 방식으로 펴냈다. 관람객은 전시 패널의 QR코드나 구리시립도서관 누리집에서 전자책 정보와 디지털 시화·영상을 확인할 수 있다. 문의는 토평도서관(031-550-8693).",
+      "date": "2026-12-28",
+      "period": "2026-12-28부터 상시 전시",
+      "source_name": "구리시청 보도자료 (2026-12-28)",
+      "source_url": "https://www.guri.go.kr/www/selectBbsNttView.do?key=393&bbsNo=42&nttNo=151620&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1",
+      "source_name2": "뉴스다컴 (2026-12-28)",
+      "source_url2": "https://www.newsdacom.com/news/view/1065580237382228",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "guri-namyangju-incinerator-meeting-2026",
+      "city": "guri",
+      "category": "환경",
+      "title": "구리시·남양주시·경기도, 노후 자원회수시설 개선 협력 논의",
+      "summary": "경기도 주관으로 12월 22일 구리자원회수시설에서 구리시·남양주시 업무조정회의가 열려 노후 광역소각시설 개선과 친환경 에너지타운 조성사업 협력 방안을 논의했다. 2001년 가동을 시작한 구리자원회수시설의 노후화에 따른 소각시설 대보수·증설 필요성을 공유하고, 사업 추진 과정에서 제기된 의견을 충분한 소통과 협의로 풀어 나가기로 했다. 구리시와 남양주시는 사업계획 등 세부 자료를 공유하고 실무협의를 이어가며, 경기도는 제2차 업무조정회의를 열 계획이다.",
+      "date": "2026-12-28",
+      "source_name": "구리시청 보도자료 (2026-12-28)",
+      "source_url": "https://www.guri.go.kr/www/selectBbsNttView.do?key=393&bbsNo=42&nttNo=151615&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "hanam-edu-bus-survey-2026",
+      "city": "hanam",
+      "category": "교육",
+      "title": "하남 안심에듀버스 첫해 만족도 93.5%…내년 3월 노선 개편",
+      "summary": "하남시와 경기도광주하남교육지원청이 함께 운영하는 중·고등학생 전용 통학버스 ‘안심에듀버스’가 운행 첫해 이용자 만족도 93.5%를 기록했다. 9월 15~30일 경유 학교 학생·학부모 140명(이용자 102명, 미이용자 38명)을 조사한 결과 이용자 전원이 통학이 편리해졌고 계속 이용하겠다고 답했으며, 80%가 매일 이용했다. 3월 3일 운행을 시작해 감일·위례·미사 신도시와 원도심 학교를 잇는 3개 노선에 버스 5대가 하루 15회 다닌다. 미이용자 38명 가운데 30명(78.9%)이 신규 노선 개설을 원해, 시는 2027년 3월을 목표로 기존 노선 개편과 신규 노선 개설을 추진한다. 요금은 교통카드 기준 1,160원이며 겨울방학 기간에는 운행하지 않는다.",
+      "date": "2026-12-28",
+      "source_name": "아시아경제 (2026-12-28)",
+      "source_url": "https://view.asiae.co.kr/article/2026122811500915399",
+      "source_name2": "아주경제 (2026-12-28)",
+      "source_url2": "https://www.ajunews.com/view/20261228114401552",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "namyangju-paldang-bridge-open-2026",
+      "city": "namyangju",
+      "category": "교통",
+      "title": "팔당대교~와부 5.1㎞ 12월 29일 오전 9시 개통…와부읍 6차로",
+      "summary": "하남시 창우동과 남양주시 와부읍 도곡리를 잇는 국도 6·45호선 팔당대교~와부 구간(5.1㎞)이 12월 29일 오전 9시 개통한다. 국토교통부는 출퇴근·주말·휴가철마다 정체가 심했던 팔당대교의 교통량을 나누려고 상류 쪽에 2차로 교량(1.63㎞)을 새로 놓고, 와부읍의 기존 4차로 도로(3.44㎞)를 왕복 6차로로 넓혔다. 사업비는 1,506억 원이 투입됐다. 새 교량은 경기도 지명위원회가 ‘팔당창우대교’로 이름을 정했다.",
+      "date": "2026-12-27",
+      "period": "2026-12-29 09:00 개통",
+      "source_name": "연합뉴스 (2026-12-27)",
+      "source_url": "https://www.yna.co.kr/view/AKR20261225028600003",
+      "source_name2": "경기일보 (2026-12-27)",
+      "source_url2": "https://www.kyeonggi.com/article/20261227580048",
+      "verified": "2026-12-28"
     }
   ]
 }
