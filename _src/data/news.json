@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "note": "새 소식 단일 데이터 파일. items에 새 항목을 추가하고 python3 scripts/build.py → git push → python3 scripts/ping_indexnow.py 를 실행하면 /news/, /{city}/news/, rss.xml, sitemap.xml, llms.txt에 자동 반영됩니다. 모든 항목은 source_url(공식 출처)과 verified(확인일)를 반드시 채워 주세요.",
   "items": [
     {
@@ -249,6 +249,68 @@
       "source_name2": "경기일보 (2026-12-27)",
       "source_url2": "https://www.kyeonggi.com/article/20261227580048",
       "verified": "2026-12-28"
+    },
+    {
+      "id": "guri-price-stability-award-2026",
+      "city": "guri",
+      "category": "행정",
+      "title": "구리시, '2026년 지방물가 안정관리 평가' 우수기관…특별교부세 5천만 원",
+      "summary": "구리시가 행정안전부 주관 '2026년 지방물가 안정관리 평가'에서 우수기관으로 선정돼 특별교부세 5,000만 원을 확보했다. 시는 12월 28일 전국 243개 지방자치단체를 대상으로 한 이번 평가에서 우수기관으로 뽑혔다. 평가는 2025년 11월부터 2026년 10월까지 지방공공요금 안정관리, 착한가격업소 활성화 지원, 바가지요금 근절 관리 실적을 종합해 이뤄졌다. 구리시는 착한가격업소 발굴과 이용 문화 확산에 힘쓰고, 명절·지역축제 기간에는 민관합동 물가 점검반을 운영해 현장 물가를 점검해 왔다.",
+      "date": "2026-12-29",
+      "source_name": "구리시청 보도자료 (2026-12-29)",
+      "source_url": "https://www.guri.go.kr/www/selectBbsNttView.do?key=393&bbsNo=42&nttNo=151651&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1",
+      "verified": "2026-12-29"
+    },
+    {
+      "id": "guri-tour-guides-2027",
+      "city": "guri",
+      "category": "문화",
+      "title": "구리시, 문화관광해설사 21명 관광지 6곳 배치…2027년 1월부터",
+      "summary": "구리시가 2027년 1월부터 문화관광해설사 21명을 관내 주요 관광지 6곳에 배치한다. 시는 12월 14일 해설 시연회와 18일 배치 심사를 거쳐 신규 해설사 7명을 배치하고 기존 해설사 14명의 대응력과 해설 역량을 점검했다. 21일 총회에서는 은퇴 해설사에게 감사패를 전하고 심폐소생술 등 응급처치 교육도 했다. 해설사들은 동구릉, 고구려대장간마을, 망우산묘역, 구리시 무형유산전수교육관, 박완서자료실, 교문방정환도서관 등 6곳에서 구리의 역사와 문화를 안내한다.",
+      "date": "2026-12-29",
+      "period": "2027년 1월부터 배치 운영",
+      "source_name": "구리시청 보도자료 (2026-12-29)",
+      "source_url": "https://www.guri.go.kr/www/selectBbsNttView.do?key=393&bbsNo=42&nttNo=151648&searchCtgry=&searchCnd=all&searchKrwd=&integrDeptCode=&pageIndex=1",
+      "verified": "2026-12-29"
+    },
+    {
+      "id": "namyangju-hygiene-support-2027",
+      "city": "namyangju",
+      "category": "복지",
+      "title": "남양주시, 2027년부터 여성청소년 생리용품 연 10만 원 보편지원",
+      "summary": "남양주시가 2027년부터 11~18세 모든 여성청소년에게 생리용품 구입비를 1인당 연 10만 원씩 지원한다. 소득과 관계없이 남양주시에 주소를 둔 여성청소년이 대상이며, 관내에 체류지나 거소지를 등록·신고한 외국인 여성청소년도 포함된다. 지원금은 남양주 지역화폐로 지급돼 지역 내 가맹점에서 생리용품을 사는 데 쓸 수 있다. 시는 조례 개정으로 근거를 마련하고 도비 예산을 확보해 2027년 시행을 확정했다. 세부 신청 방법과 지원 일정은 사업 추진계획을 확정한 뒤 따로 안내할 예정이다.",
+      "date": "2026-12-28",
+      "period": "2027-01-01부터 시행",
+      "source_name": "뉴스다컴 (2026-12-28)",
+      "source_url": "https://newsdacom.com/news/view/1065605433026864",
+      "source_name2": "금요저널 (2026-12-28)",
+      "source_url2": "https://www.thesejong.tv/html/view.html?idx=1071879",
+      "verified": "2026-12-29"
+    },
+    {
+      "id": "namyangju-smart-crosswalk-2026",
+      "city": "namyangju",
+      "category": "안전",
+      "title": "남양주시, 교차로에 보행신호 자동연장 9곳·LED 신호보조 4곳 설치",
+      "summary": "남양주시가 행정안전부 특별교부세 5억 원을 들여 '교차로 안전시스템 구축사업'을 마쳤다. 관내 주요 횡단보도와 교차로에 영상인식 기술로 보행자를 감지해 보행신호를 자동으로 늘려 주는 보행신호 자동연장시스템 9개소와, 신호등 부착대에 신호정보를 추가로 표시하는 LED 차량신호등 보조장치 4개소를 설치했다. 시는 어르신·어린이 등 교통약자의 횡단 안전을 돕고 어둡거나 대형차량이 다니는 구간에서 운전자의 신호 인지성을 높여 교차로 사고를 예방할 것으로 기대하고 있다.",
+      "date": "2026-12-29",
+      "source_name": "치안경찰신문 (2026-12-29)",
+      "source_url": "https://www.pnews112.co.kr/html/view.php?idx=100355",
+      "verified": "2026-12-29"
+    },
+    {
+      "id": "hanam-children-english-library-open-2026",
+      "city": "hanam",
+      "category": "교육",
+      "title": "하남시어린이영어도서관 29일 개관…내년 2월 말까지 예약제 운영",
+      "summary": "하남시 최초의 어린이 영어 특화 도서관인 '하남시어린이영어도서관'이 12월 29일 망월동(미사강변남로 65)에 문을 열었다. 지하 1층~지상 4층, 연면적 3,752.7㎡ 규모로 개관 장서 약 3만 권을 모두 영어 원서로 채웠다. 유아·초등 저학년 자료실(1층), 초등 고학년 자료실과 문화교실(2층), 체험특화실(3층), 영상미디어센터(4층)로 꾸며졌고, 시가 전국 최초로 지방공무원으로 채용한 원어민 4명이 스토리텔링과 역할극, 요리·과학 등 프로그램을 맡는다. 겨울방학과 개관이 겹쳐 내년 2월 28일까지 방문 사전예약제로 운영하며, 하루 3회 회차당 230명씩 모두 690명이 이용할 수 있다. 예약은 이용일 7일 전 오전 10시부터 도서관 홈페이지에서 받고, 개관 당일 첫 회차 예약은 정원이 조기 마감될 만큼 관심이 높았다.",
+      "date": "2026-12-29",
+      "period": "2026-12-29 개관 · 사전예약제 2027-02-28까지",
+      "source_name": "하남시 어린이영어도서관 개관 안내 (2026-12-17)",
+      "source_url": "https://www.hanamlib.go.kr/englib/selectBbsNttView.do?bbsNo=242&integrDeptCode=englib&key=1703&nttNo=90220",
+      "source_name2": "문화일보 (2026-12-29)",
+      "source_url2": "https://www.munhwa.com/article/11641977",
+      "verified": "2026-12-29"
     }
   ]
 }
