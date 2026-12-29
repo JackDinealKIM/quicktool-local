@@ -117,7 +117,7 @@ def load_news(path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     items = data.get("items") or []
     ids = set()
-    city_slugs = {c["slug"] for c in CFG.CITIES}
+    city_slugs = {c["slug"] for c in CFG.CITIES} | set(CFG.NEWS_EXTRA_CITIES.keys())
     for it in items:
         for k in ("id", "city", "category", "title", "summary", "date",
                   "source_name", "source_url", "verified"):
@@ -137,6 +137,25 @@ def load_news(path):
     items.sort(key=lambda x: (x["date"], x["id"]), reverse=True)
     data["items"] = items
     return data
+
+
+def news_city_map(city_pack):
+    """소식 도시 맵 — 31개 시·군 + 경기도 공통 같은 소식 전용 가상 지역 포함."""
+    m = {p["cfg"]["slug"]: p["cfg"] for p in city_pack.values()}
+    m.update({k: dict(v) for k, v in CFG.NEWS_EXTRA_CITIES.items()})
+    return m
+
+
+def news_city_cfg(slug, city_pack):
+    if slug in city_pack:
+        return city_pack[slug]["cfg"]
+    return CFG.NEWS_EXTRA_CITIES[slug]
+
+
+def news_city_order(city_pack, counts):
+    """소식 칩·도시 링크 순서 — 경기도 공통이 있으면 맨 앞, 이어서 31개 시·군."""
+    extra = [k for k in CFG.NEWS_EXTRA_CITIES if counts.get(k, 0)]
+    return extra + [p["cfg"]["slug"] for p in city_pack.values() if counts.get(p["cfg"]["slug"], 0)]
 
 
 def report_link(where):
@@ -706,7 +725,7 @@ def build_hub(out, city_pack, news):
          "위치와 단골 목록은 기기 밖으로 보내지 않습니다."),
     ]
 
-    city_map = {p["cfg"]["slug"]: p["cfg"] for p in city_pack.values()}
+    city_map = news_city_map(city_pack)
     latest_news = news["items"][:3]
     news_teaser = f"""
   <section class="wrap sec" aria-label="최신 소식">
@@ -1863,9 +1882,9 @@ def news_article_ld(n):
 
 def build_news_hub(out, news, city_pack):
     items = news["items"]
-    city_map = {p["cfg"]["slug"]: p["cfg"] for p in city_pack.values()}
+    city_map = news_city_map(city_pack)
     counts = collections.Counter(x["city"] for x in items)
-    city_order = [p["cfg"]["slug"] for p in city_pack.values() if counts.get(p["cfg"]["slug"], 0)]
+    city_order = news_city_order(city_pack, counts)
     base = "../"
     n = len(items)
     updated = news.get("updated") or CFG.BUILD_DATE
@@ -1880,7 +1899,7 @@ def build_news_hub(out, news, city_pack):
 
     faqs = [
         ("퀵툴즈 로컬 새 소식은 어디서 모았나요?",
-         "구리시청·남양주시청·하남시청 공지사항, 하머니 알림판, 문화재단·도서관 안내와 지방 언론 보도를 직접 확인해 정리했습니다. "
+         "경기도청과 경기도 31개 시·군청 공지사항·보도자료, 경기지역화폐 안내, 문화재단·도서관 안내와 지방 언론 보도를 직접 확인해 정리했습니다. "
          "각 소식 카드에 원문 출처 링크와 확인일을 붙였습니다."),
         ("얼마나 자주 새 소식이 올라오나요?",
          "지역화폐 인센티브율·월 한도처럼 자주 바뀌는 소식과 시청 공지, 연말연시 행사를 확인되는 대로 추가합니다. "
@@ -1896,8 +1915,8 @@ def build_news_hub(out, news, city_pack):
   {crumb_html([("홈", base), ("새 소식", None)])}
   <section class="wrap hero hero--sub hero--tight">
     <p class="kick">새 소식 · {esc(kr_date(updated))} 기준</p>
-    <h1 class="h1">구리·남양주·하남<br><em>새 소식</em></h1>
-    <p class="lede">지역화폐 인센티브 변경부터 시청 공지, 교통·안전 소식까지 구리·남양주·하남의 최신 소식을 공식 출처와 함께 정리했습니다. {esc(kr_date(updated))} 기준 확인한 소식 <strong>{n}건</strong>입니다.</p>
+    <h1 class="h1">경기도 31개 시·군<br><em>새 소식</em></h1>
+    <p class="lede">경기도 공통 소식과 31개 시·군의 지역화폐 인센티브 변경, 시청 공지, 복지·교통·주거·안전 소식을 공식 출처와 함께 정리했습니다. {esc(kr_date(updated))} 기준 확인한 소식 <strong>{n}건</strong>입니다.</p>
     <div class="chips" aria-label="지역별 소식">{chips}</div>
     <div class="hero__cta">
       <a class="btn btn--ghost" href="{base}rss.xml">RSS 피드로 구독</a>
@@ -1920,7 +1939,7 @@ def build_news_hub(out, news, city_pack):
       <div>
         <p class="kick">지역화폐 혜택 계산</p>
         <h2 class="h2">인센티브로 얼마 아끼는지 계산해 보세요</h2>
-        <p class="body-p">구리사랑카드·남양주사랑상품권·하머니의 인센티브율과 월 한도로 월·연 절약액을 바로 계산할 수 있습니다.</p>
+        <p class="body-p">31개 시·군 지역화폐의 인센티브율과 월 한도로 월·연 절약액을 바로 계산할 수 있습니다.</p>
       </div>
       <a class="btn btn--primary" href="{base}calculator/">절약 계산기</a>
     </div>
@@ -1943,12 +1962,12 @@ def build_news_hub(out, news, city_pack):
 </main>"""
 
     cfg_head_city[0] = None
-    desc = fit_desc("구리·남양주·하남의 지역화폐 인센티브·한도 변경, 시청 공지와 연말연시 행사를 "
+    desc = fit_desc("경기도 공통 소식과 31개 시·군의 지역화폐 인센티브·한도 변경, 시청 공지, 복지·교통·주거·행사 소식을 "
                     f"공식 출처 링크와 함께 정리했습니다. {esc(kr_date(updated))} 기준 최신 소식 {n}건이며, 소식마다 개별 상세 페이지와 공유 링크가 있습니다.")
     path = "/news/"
-    title = title_ok("구리·남양주·하남 새 소식 — 지역화폐 인센티브·공지", "구리·남양주·하남 새 소식 — 지역화폐·공지")
+    title = title_ok("경기도 31개 시·군 새 소식 — 지역화폐·생활 공지", "경기 31개 시·군 새 소식 — 지역화폐·공지")
     ld = [
-        {"@context": "https://schema.org", "@type": "CollectionPage", "name": "구리·남양주·하남 새 소식",
+        {"@context": "https://schema.org", "@type": "CollectionPage", "name": "경기도 31개 시·군 새 소식",
          "url": SITE + path, "description": desc, "inLanguage": "ko", "dateModified": updated,
          "isPartOf": website_ld(),
          "mainEntity": {"@type": "ItemList", "numberOfItems": n,
@@ -1967,9 +1986,9 @@ def build_news_hub(out, news, city_pack):
 def build_city_news(out, slug, p, news, city_pack):
     c = p["cfg"]
     base = "../../"
-    city_map = {x["cfg"]["slug"]: x["cfg"] for x in city_pack.values()}
+    city_map = news_city_map(city_pack)
     counts = collections.Counter(x["city"] for x in news["items"])
-    city_order = [x["cfg"]["slug"] for x in city_pack.values() if counts.get(x["cfg"]["slug"], 0)]
+    city_order = news_city_order(city_pack, counts)
     items = [x for x in news["items"] if x["city"] == slug]
     n = len(items)
     updated = news.get("updated") or CFG.BUILD_DATE
@@ -2047,6 +2066,80 @@ def build_city_news(out, slug, p, news, city_pack):
     return {"title": title, "desc": desc, "path": path}
 
 
+def build_extra_news(out, slug, c, news, city_pack):
+    """소식 전용 가상 지역(경기도 공통) 목록 /gyeonggi/news/ — 도시 허브가 없는 지역용."""
+    base = "../../"
+    city_map = news_city_map(city_pack)
+    counts = collections.Counter(x["city"] for x in news["items"])
+    city_order = news_city_order(city_pack, counts)
+    items = [x for x in news["items"] if x["city"] == slug]
+    n = len(items)
+    updated = news.get("updated") or CFG.BUILD_DATE
+    cards = "".join(news_card_html(x, {slug: c}, base=base) for x in items)
+    other_links = "".join(
+        f'<a class="cat-card" href="{base}{s2}/news/"><span>{esc(city_map[s2]["short"])} 새 소식</span>'
+        f'<b class="mono">{counts.get(s2, 0)}건</b></a>' for s2 in city_order if s2 != slug)
+
+    faqs = [
+        ("경기도 공통 소식은 어떤 내용인가요?",
+         "경기도청 보도자료와 경기지역화폐(경기도시장상권진흥원) 안내처럼 특정 시·군 하나가 아니라 31개 시·군에 함께 적용되는 소식을 모았습니다. "
+         "각 카드의 출처 링크에서 원문을 확인할 수 있습니다."),
+        ("내 시·군 소식만 따로 볼 수 있나요?",
+         "아래 도시별 소식에서 31개 시·군 중 원하는 지역을 고르면 그 지역 소식만 모아 볼 수 있습니다."),
+    ]
+
+    body = f"""<main id="main">
+  {crumb_html([("홈", base), ("새 소식", base + "news/"), ("경기도 공통 소식", None)])}
+  <section class="wrap hero hero--sub hero--tight">
+    <p class="kick">{esc(c['name'])} · 새 소식 · {esc(kr_date(updated))} 기준</p>
+    <h1 class="h1">경기도 공통<br><em>새 소식</em></h1>
+    <p class="lede">경기도청과 경기지역화폐가 31개 시·군에 함께 알린 소식을 공식 출처와 함께 정리했습니다. {esc(kr_date(updated))} 기준 {n}건입니다.</p>
+    <div class="hero__cta">
+      <a class="btn btn--ghost" href="{base}news/">전체 새 소식</a>
+      <a class="btn btn--ghost" href="{base}regions/">경기 31개 시·군 지역 허브</a>
+      <a class="btn btn--ghost" href="{base}calculator/">절약 계산기</a>
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-label="경기도 공통 최신 소식">
+    <div class="sec__head"><h2 class="h2">경기도 공통 최신 소식</h2><p>최신순 · {n}건</p></div>
+    <div class="news-grid">{cards or '<p class="body-p">등록된 소식이 아직 없습니다.</p>'}</div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">도시별 소식</h2><a class="sec__more" href="{base}news/">전체 새 소식 →</a></div>
+    <div class="cat-grid">{other_links}</div>
+  </section>
+
+  <section class="wrap sec">
+    <div class="sec__head"><h2 class="h2">자주 묻는 질문</h2></div>
+    {faq_html(faqs)}
+    <p class="source-note">{esc(CFG.NEWS_SOURCE_NOTE)}</p>
+  </section>
+</main>"""
+
+    cfg_head_city[0] = c["name"]
+    desc = fit_desc(f"경기도청과 경기지역화폐가 31개 시·군에 함께 알린 공통 소식 {n}건을 공식 출처와 함께 정리했습니다. "
+                    f"{esc(kr_date(updated))} 기준 경기지역화폐 약관·복지·주거 소식을 확인했습니다.")
+    path = f"/{slug}/news/"
+    title = title_ok("경기도 공통 새 소식 — 경기지역화폐·복지·주거 공지", "경기도 공통 새 소식 — 경기도 공지")
+    ld = [
+        {"@context": "https://schema.org", "@type": "CollectionPage", "name": "경기도 공통 새 소식",
+         "url": SITE + path, "description": desc, "inLanguage": "ko", "dateModified": updated,
+         "isPartOf": website_ld(),
+         "mainEntity": {"@type": "ItemList", "numberOfItems": n,
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": i + 1, "item": news_article_ld(x)}
+                            for i, x in enumerate(items)]}},
+        breadcrumb_ld([("홈", "/"), ("새 소식", "/news/"), ("경기도 공통 새 소식", path)]),
+        faq_ld(faqs),
+    ]
+    (out / slug / "news").mkdir(parents=True, exist_ok=True)
+    (out / slug / "news" / "index.html").write_text(
+        page(title, desc, path, base, body, active="news", og="og-local", extra_ld=ld), encoding="utf-8")
+    return {"title": title, "desc": desc, "path": path}
+
+
 def news_detail_title(n):
     suffix = f" | {BRAND}"
     core = n["title"]
@@ -2064,7 +2157,8 @@ def news_detail_title(n):
 def build_news_detail(out, n, city_pack, news):
     """소식 개별 상세 페이지 /{city}/news/{id}/ — 개별 OG 태그와 공유 버튼."""
     slug = n["city"]
-    c = city_pack[slug]["cfg"]
+    c = news_city_cfg(slug, city_pack)
+    is_extra = bool(c.get("_extra_news"))
     base = "../../../"
     path = news_detail_path(n)
     title = news_detail_title(n)
@@ -2082,13 +2176,21 @@ def build_news_detail(out, n, city_pack, news):
 
     rel_items = []
     for r in related:
-        rc = city_pack[r["city"]]["cfg"]
+        rc = news_city_cfg(r["city"], city_pack)
         rel_items.append(
             f'<li><span class="badge badge--city">{esc(rc["short"])}</span>'
             f'<a href="{base}{r["city"]}/news/{r["id"]}/">{esc(r["title"])}</a>'
             f'<time class="mono" datetime="{esc(r["date"])}">{esc(md(r["date"]))}</time></li>')
     related_html = ('<div class="panel"><h3>이어서 볼 소식</h3><ul class="news-mini news-mini--detail">'
                     + "".join(rel_items) + '</ul></div>') if rel_items else ""
+
+    if is_extra:
+        hero_place = f'<a class="btn btn--ghost" href="{base}regions/">경기 31개 시·군 지역 허브</a>'
+        side_place = (f'          <li><a href="{base}regions/">경기 31개 시·군 지역 허브 <span aria-hidden="true">→</span></a></li>\n')
+    else:
+        hero_place = f'<a class="btn btn--ghost" href="{base}{slug}/gift-card/">{esc(c["currency"])} 가맹점 지도</a>'
+        side_place = (f'          <li><a href="{base}{slug}/">{esc(c["name"])} {esc(c["currency"])} 지역 안내 <span aria-hidden="true">→</span></a></li>\n'
+                      f'          <li><a href="{base}{slug}/gift-card/">{esc(c["short"])} 가맹점 지도에서 찾기 <span aria-hidden="true">→</span></a></li>\n')
 
     body = f"""<main id="main">
   {crumb_html([("홈", base), ("새 소식", base + "news/"), (c["short"] + " 새 소식", base + slug + "/news/"), (n["title"], None)])}
@@ -2100,7 +2202,7 @@ def build_news_detail(out, n, city_pack, news):
       <button type="button" class="btn btn--primary share-btn" data-share-url="{SITE}{esc(path)}" data-share-title="{esc(n['title'])}">링크 공유하기</button>
       <a class="btn btn--ghost" href="{esc(n['source_url'])}" rel="noopener" target="_blank">원문 출처 보기 <span aria-hidden="true">↗</span></a>
       <a class="btn btn--ghost" href="{base}{slug}/news/"> {esc(c["short"])} 소식 목록</a>
-      <a class="btn btn--ghost" href="{base}{slug}/gift-card/">{esc(c["currency"])} 가맹점 지도</a>
+      {hero_place}
     </div>
     <ul class="hero__meta">
       <li><b class="mono">{esc(n["date"])}</b><span>소식 날짜</span></li>
@@ -2132,9 +2234,7 @@ def build_news_detail(out, n, city_pack, news):
         <ul class="linklist">
           <li><a href="{base}{slug}/news/">{esc(c["short"])} 새 소식 전체 보기 <span aria-hidden="true">→</span></a></li>
           <li><a href="{base}news/">퀵툴즈 로컬 새 소식 허브 <span aria-hidden="true">→</span></a></li>
-          <li><a href="{base}{slug}/">{esc(c["name"])} {esc(c["currency"])} 지역 안내 <span aria-hidden="true">→</span></a></li>
-          <li><a href="{base}{slug}/gift-card/">{esc(c["short"])} 가맹점 지도에서 찾기 <span aria-hidden="true">→</span></a></li>
-          <li><a href="{base}calculator/">{esc(c["currency"])} 절약 계산기 <span aria-hidden="true">→</span></a></li>
+{side_place}          <li><a href="{base}calculator/">{esc(c["currency"])} 절약 계산기 <span aria-hidden="true">→</span></a></li>
           <li><a href="{base}regions/">경기 31개 시·군 전체 지역 허브 <span aria-hidden="true">→</span></a></li>
         </ul>
         <p class="source-note">링크를 카카오톡·문자로 보내면 이 소식만 미리보기 카드로 열립니다.</p>
@@ -2156,7 +2256,7 @@ def build_news_detail(out, n, city_pack, news):
          "articleSection": n["category"], "inLanguage": "ko",
          "author": org_ref(),
          "publisher": org_ref(),
-         "image": f"{SITE}/assets/og/og-{slug}.png",
+         "image": f"{SITE}/assets/og/og-local.png" if is_extra else f"{SITE}/assets/og/og-{slug}.png",
          "speakable": {"@type": "SpeakableSpecification",
                        "cssSelector": ["h1", ".hero .lede"]},
          "isBasedOn": n["source_url"]},
@@ -2166,7 +2266,7 @@ def build_news_detail(out, n, city_pack, news):
     d = out / slug / "news" / n["id"]
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(
-        page(title, desc, path, base, body, active="news", og=f"og-{slug}",
+        page(title, desc, path, base, body, active="news", og=("og-local" if is_extra else f"og-{slug}"),
              extra_ld=ld, og_title=n["title"], og_type="article"), encoding="utf-8")
     return {"title": title, "desc": desc, "path": path, "date": n["date"]}
 
@@ -2194,7 +2294,8 @@ def build_calculator(out):
     faqs = [
         ("계산기에 나오는 인센티브율과 한도는 어디서 확인한 값인가요?",
          "2026년 12월 24일 기준으로 경기지역화폐 포털의 「인센티브 현황」(2026년 12월)과 각 시청 공식 안내를 확인해 31개 시·군 값을 넣었습니다. "
-         "예를 들어 구리사랑카드는 8%·월 50만 원, 수원페이는 10%·월 50만 원, 용인와이페이는 10%·월 30만 원, 성남사랑상품권은 8%·월 30만 원, 고양페이는 8%·월 40만 원입니다. "
+         "수원페이는 2027년 1월 개편안(수원시 보도자료 2026-12-28)을 먼저 반영해 10%·월 30만 원으로 넣었습니다. "
+         "예를 들어 구리사랑카드는 8%·월 50만 원, 용인와이페이는 10%·월 30만 원, 성남사랑상품권은 8%·월 30만 원, 고양페이는 8%·월 40만 원입니다. "
          "예산이나 정책에 따라 달라지므로 계산기의 숫자를 직접 고쳐 볼 수 있고, 충전 전에 경기지역화폐 앱 공지를 확인하세요."),
         ("월 충전 한도를 넘겨 충전하면 어떻게 되나요?",
          "한도를 넘는 금액에는 인센티브가 붙지 않습니다. 그래서 한도를 넘겨 충전하면 실제로 아끼는 비율을 뜻하는 체감 할인율이 내려갑니다. "
@@ -4169,7 +4270,7 @@ def build_rss(out, news, city_pack):
     """전체 RSS — 살아있는 글(새 소식·공지·행사)만 최신순으로 수록한다.
     정적 업종·시·지도 페이지는 넣지 않는다(사이트맵에서 확인)."""
     items = news["items"]
-    body = "\n".join(_rss_item(n, city_pack[n["city"]]["cfg"]) for n in items)
+    body = "\n".join(_rss_item(n, news_city_cfg(n["city"], city_pack)) for n in items)
     last = max((x["date"] for x in items), default=CFG.BUILD_DATE)
     xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -4270,7 +4371,7 @@ def build_llms(out, city_pack, cat_pages_by_city, events_pages, news=None):
     lines.append(f"- [전체 지역 허브]({SITE}/regions/): 경기 31개 시·군을 6개 권역으로 묶어 찾고 시·군 이름·지역화폐 이름으로 검색하는 페이지")
     news_items = (news or {}).get("items") or []
     news_date = (news or {}).get("updated") or CFG.BUILD_DATE
-    lines.append(f"- [퀵툴즈 로컬 새 소식]({SITE}/news/): 구리·남양주·하남의 지역화폐·교통·행정 최신 소식 {len(news_items)}건({news_date} 기준), 소식마다 개별 상세 페이지와 출처 링크·확인일")
+    lines.append(f"- [퀵툴즈 로컬 새 소식]({SITE}/news/): 경기도 공통과 31개 시·군의 지역화폐·행정·생활 최신 소식 {len(news_items)}건({news_date} 기준), 소식마다 개별 상세 페이지와 출처 링크·확인일")
     lines.append(f"- [지역화폐 인센티브 절약 계산기]({SITE}/calculator/): 경기 31개 시·군의 2026년 12월 기준 인센티브율·월 한도로 월·연 절약액과 체감 할인율 계산")
     lines.append(f"- [개인정보 처리방침]({SITE}/privacy/): 단골 즐겨찾기는 브라우저에만 저장, 위치는 거리 계산에만 쓰고 서버로 보내지 않음, 공공데이터 출처·오류 제보 이메일 안내")
     _ps = PUBLIC_SUMMARY
@@ -4291,9 +4392,14 @@ def build_llms(out, city_pack, cat_pages_by_city, events_pages, news=None):
         lines.append(f"## 새 소식 ({news_date} 기준)")
         lines.append("")
         city_short = {c["slug"]: c["short"] for c in CFG.CITIES}
+        city_short.update({k: v["short"] for k, v in CFG.NEWS_EXTRA_CITIES.items()})
         for x in news_items:
-            lines.append(f"- [{city_short.get(x['city'], x['city'])} · {x['title']}]({SITE}/news/{x['city']}/{x['id']}/): "
+            lines.append(f"- [{city_short.get(x['city'], x['city'])} · {x['title']}]({SITE}{news_detail_path(x)}): "
                          f"{x['date']} · 출처 {x['source_name']} · 확인일 {x['verified']}")
+        for _k, _ec in CFG.NEWS_EXTRA_CITIES.items():
+            _n = sum(1 for x in news_items if x["city"] == _k)
+            if _n:
+                lines.append(f"- [{_ec['name']} 공통 새 소식]({SITE}/{_k}/news/): {_n}건 — 출처 링크와 확인일")
         lines.append("")
     lines.append("새 소식과 행사 페이지는 공식 소식·일정을 확인한 시·군에만 있습니다. "
                  "나머지 시·군은 지역 안내·가맹점 지도·업종별 페이지와 시청 공식 안내 링크를 제공합니다.")
@@ -4348,6 +4454,7 @@ def build_llms_full(out, city_pack, news):
     news_date = (news or {}).get("updated") or CFG.BUILD_DATE
     inc_by_slug = {x["slug"]: x for x in CFG.INCENTIVES}
     short_by_slug = {c["slug"]: c["short"] for c in CFG.CITIES}
+    short_by_slug.update({k: v["short"] for k, v in CFG.NEWS_EXTRA_CITIES.items()})
 
     L = []
     L.append(f"# {BRAND} (quicktool.kr/local) — 전체 요약 (llms-full.txt)")
@@ -4376,7 +4483,7 @@ def build_llms_full(out, city_pack, news):
     L.append("")
     L.append(f"- [허브(홈) · 전체 가맹점 검색]({SITE}/): {n_cities}개 시·군 가맹점 {comma(total)}곳의 업종별 통계, 권역 타일, 최신 소식, 자주 묻는 질문")
     L.append(f"- [전체 지역 허브 /regions/]({SITE}/regions/): 31개 시·군을 6개 권역으로 묶어 찾고 시·군 이름·지역화폐 이름으로 검색")
-    L.append(f"- [새 소식 /news/]({SITE}/news/): 구리·남양주·하남의 지역화폐·교통·행정 최신 소식 {len(news_items)}건({news_date} 기준), 소식마다 상세 페이지·출처 링크·확인일")
+    L.append(f"- [새 소식 /news/]({SITE}/news/): 경기도 공통과 31개 시·군의 지역화폐·행정·생활 최신 소식 {len(news_items)}건({news_date} 기준), 소식마다 상세 페이지·출처 링크·확인일")
     L.append(f"- [절약 계산기 /calculator/]({SITE}/calculator/): 31개 시·군 인센티브율·월 한도로 월·연 절약액과 체감 할인율 계산")
     L.append(f"- [개인정보 처리방침 /privacy/]({SITE}/privacy/): 브라우저 저장·위치 미전송·공공데이터 출처·오류 제보 안내")
     L.append(f"- [사이트맵]({SITE}/sitemap.xml) · [새 소식 RSS]({SITE}/rss.xml) · [llms.txt]({SITE}/llms.txt) · [llms-full.txt]({SITE}/llms-full.txt)")
@@ -4559,6 +4666,10 @@ def main():
         dates = [x["date"] for x in news["items"] if x["city"] == cfg["slug"]]
         if dates:
             NEWS_LASTMOD[cfg["slug"]] = max(dates)
+    for _k in CFG.NEWS_EXTRA_CITIES:
+        _dates = [x["date"] for x in news["items"] if x["city"] == _k]
+        if _dates:
+            NEWS_LASTMOD[_k] = max(_dates)
     for x in news["items"]:
         NEWS_DETAIL_LASTMOD[news_detail_path(x)] = x["date"]
     if news["items"]:
@@ -4605,6 +4716,11 @@ def main():
         entries.extend(cat_pages)
         if slug in CFG.EVENTS:
             entries.append(build_events(out, slug, p))
+
+    # 경기도 공통 같은 소식 전용 가상 지역 목록 페이지
+    for _k, _ec in CFG.NEWS_EXTRA_CITIES.items():
+        if any(x["city"] == _k for x in news["items"]):
+            entries.append(build_extra_news(out, _k, _ec, news, city_pack))
 
     # 소식 상세 페이지 (개별 OG 태그)
     for x in news["items"]:

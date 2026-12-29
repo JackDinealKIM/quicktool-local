@@ -36,6 +36,19 @@ BUILD_DATE = "2026-12-29"             # 사이트 빌드·확인일 (KST)
 # 사이트맵·RSS 공통 기준 시각 (KST)
 BUILD_DT = "2026-12-29T12:20:00+09:00"
 
+# 소식 전용 '경기도 공통' 가상 지역. CITIES(31개 시·군)에는 넣지 않고
+# /gyeonggi/news/ 목록·/{id}/ 상세와 소식 허브 칩에만 사용한다.
+NEWS_EXTRA_CITIES = {
+    "gyeonggi": {
+        "slug": "gyeonggi",
+        "name": "경기도",
+        "short": "경기도",
+        "currency": "경기지역화폐",
+        "currency_alt": "경기지역화폐",
+        "_extra_news": True,
+    },
+}
+
 CITIES = [
     {
         "slug": "guri",
@@ -388,6 +401,16 @@ for _row in _EXTRA_CITY_ROWS:
 
 CITY_BY_SLUG = {c["slug"]: c for c in CITIES}
 CITY_REGION = {slug: r["slug"] for r in REGIONS for slug in r["slugs"]}
+
+# 2027-01-01 수원페이 개편(수원시 보도자료 2026-12-28)을 수원시 안내에 먼저 반영
+_SUWON = CITY_BY_SLUG["suwon"]
+_SUWON["benefits"] = [
+    ("충전 인센티브", "2027년 1월 1일부터 10% · 월 30만 원 한도(최대 3만 원), 연중 유지. "
+                    "매월 30만 원을 충전하면 연 36만 원의 인센티브를 받습니다. 예산이 소진되면 조기에 끝날 수 있습니다."),
+    ("특별 소비촉진 기간 캐시백", "2월(설)·5월(가정의 달)·9월(추석)·11월(소비촉진기)에는 결제액의 10%를 "
+                              "캐시백으로 돌려줍니다. 이 기간에 30만 원을 충전해 전액 결제하면 인센티브 3만 원과 "
+                              "캐시백 3만 원을 합쳐 최대 6만 원의 혜택을 받을 수 있습니다."),
+] + [b for b in _SUWON["benefits"] if b[0] not in ("충전 인센티브", "2026년 12월 추가 혜택")]
 
 # 업종 분류 (순서 = 화면 노출 순서)
 #   match_keys: CSV '업종명(종목명)'에서 '/' 앞부분을 정리한 값과 정확히 같을 때
@@ -1130,6 +1153,20 @@ for _c in CITIES:
         "source_name": GMONE_INCENTIVE_NAME,
         "source_url": GMONE_INCENTIVE,
     })
+
+# 수원페이 2027년 1월 개편 (수원시 보도자료 2026-12-28 확인)
+for _inc in INCENTIVES:
+    if _inc["slug"] == "suwon":
+        _inc["rate"] = 10.0
+        _inc["limit"] = 300000
+        _inc["special_rate"] = None
+        _inc["special_limit"] = None
+        _inc["basis"] = ("2027년 1월 1일부터 10% · 월 30만 원 한도(최대 3만 원), 연중 유지. "
+                         "2·5·9·11월 특별 소비촉진 기간에는 결제액의 10%를 캐시백으로 지급해 "
+                         "30만 원 충전·전액 결제 시 최대 6만 원 혜택. 2027년 예산 500억 원·발행 4,200억 원.")
+        _inc["verified"] = "2026-12-29"
+        _inc["source_name"] = "수원시청 보도자료 (2026-12-28)"
+        _inc["source_url"] = "https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1043&seq=20261228161520521"
 
 # 소식 상세 기준 공통 문구
 NEWS_SOURCE_NOTE = ("모든 소식은 시청·공공기관 공식 누리집 또는 언론 보도를 직접 확인해 정리했고, "
