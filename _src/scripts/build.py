@@ -441,9 +441,26 @@ def faq_ld(faqs):
     }
 
 
+def ga_block(base):
+    """GA4(측정 ID G-DX16824PQH) 표준 gtag.js 스니펫 + 가벼운 이벤트 스크립트(2026-12-29).
+    모든 /local/ 페이지 <head>에 정확히 1블록이 들어간다(GTM 미사용 — 이중 수집 방지)."""
+    return ('<!-- GA4 tag start -->\n'
+            '<!-- Google tag (gtag.js) -->\n'
+            '<script async src="https://www.googletagmanager.com/gtag/js?id=G-DX16824PQH"></script>\n'
+            '<script>\n'
+            '  window.dataLayer = window.dataLayer || [];\n'
+            '  function gtag(){dataLayer.push(arguments);}\n'
+            "  gtag('js', new Date());\n"
+            "  gtag('config', 'G-DX16824PQH');\n"
+            '</script>\n'
+            f'<script src="{base}assets/js/qt-analytics.js" defer data-qt-surface="local"></script>\n'
+            '<!-- GA4 tag end -->')
+
+
 def head(title, desc, path, base, og="og-local", extra_ld=None, og_title=None, og_type="website"):
     og_title = og_title or title
     img = f"{SITE}/assets/og/{og}.png"
+    ga_html = ga_block(base)
     lds = [organization_ld()]
     if extra_ld:
         lds.extend(extra_ld)
@@ -489,6 +506,7 @@ def head(title, desc, path, base, og="og-local", extra_ld=None, og_title=None, o
 <link rel="preload" href="{base}assets/fonts/PretendardVariable-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}assets/css/local.css">
 {ld_html}
+{ga_html}
 </head>"""
 
 
@@ -2471,13 +2489,15 @@ def build_privacy(out):
 
       <article class="panel" id="logs">
         <p class="kick">03</p>
-        <h2 class="h2">자동으로 남는 접속 기록</h2>
+        <h2 class="h2">자동으로 남는 접속 기록과 방문 통계</h2>
         <p class="body-p">이 사이트는 GitHub Pages로 제공됩니다. 페이지를 요청하는 과정에서 호스팅 사업자(GitHub, Inc.)가 접속 IP, 브라우저 종류, 요청 시각 같은 일반적인 접속 기록을 처리할 수 있습니다. 운영자가 따로 수집·보관하는 정보가 아니며 GitHub의 개인정보 처리 기준을 따릅니다.</p>
+        <p class="body-p">운영자는 사이트 이용 현황을 파악하기 위해 Google 애널리틱스 4(GA4, 측정 ID <code>G-DX16824PQH</code>)로 익명 방문 통계를 수집합니다. GA4는 쿠키를 이용해 방문 페이지, 머문 시간, 기기·브라우저 종류, 대략적인 지역, 유입 경로, 사이트 안에서 누른 버튼과 이동한 페이지 같은 이용 정보를 수집하며, 이 정보는 Google LLC의 서버에서 처리될 수 있습니다(Google 개인정보처리방침: <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">policies.google.com/privacy ↗</a>).</p>
         <ul class="bullets">
-          <li>운영자는 방문자별 사용 기록을 모으는 분석 도구를 두지 않습니다.</li>
-          <li>운영자가 심는 쿠키는 없습니다. 단골 저장에 쓰는 브라우저 저장소(localStorage)도 서버로 전송되지 않습니다.</li>
+          <li><strong>위치·단골·검색어 원문은 통계로도 보내지 않습니다.</strong> 위치 좌표, 단골 목록, 검색창에 입력한 글자 원문은 GA4로 전송하지 않으며, 검색은 글자 수 구간만 기록합니다.</li>
+          <li>운영자는 위 방문 통계 외에 방문자별 사용 기록을 모으는 분석 도구를 두지 않습니다. 단골 저장에 쓰는 브라우저 저장소(localStorage)도 서버로 전송되지 않습니다.</li>
           <li>회원가입·로그인 절차가 없어 이름·전화번호·이메일 주소를 받지 않습니다.</li>
         </ul>
+        <p class="body-p"><strong>쿠키 차단 방법:</strong> 브라우저 설정에서 쿠키를 차단하거나 삭제하면 GA4 통계 수집을 막을 수 있고, Google 애널리틱스 차단 브라우저 부가기능(<a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">tools.google.com/dlpage/gaoptout ↗</a>)을 설치해도 됩니다. 쿠키를 막아도 가맹점 지도·계산기 등 모든 기능은 그대로 동작합니다.</p>
       </article>
 
       <article class="panel" id="data">
@@ -2519,8 +2539,8 @@ def build_privacy(out):
 </main>"""
 
     cfg_head_city[0] = None
-    desc = fit_desc("퀵툴즈 로컬의 개인정보 처리방침. 단골 즐겨찾기는 이 브라우저에만 저장하고, 위치는 기기 밖으로 보내지 않으며, "
-                    f"가맹점 정보는 경기데이터드림 공공데이터({ds['data_date']} 기준)를 정리한 것임을 밝힙니다.")
+    desc = fit_desc("퀵툴즈 로컬 개인정보 처리방침. 단골 즐겨찾기는 브라우저에만 저장하고 위치는 보내지 않으며, "
+                    "가맹점 정보 출처와 방문 통계(GA4)·쿠키 차단 방법을 밝힙니다.")
     title = title_ok("개인정보 처리방침 — 단골·위치·공공데이터 안내")
     ld = [
         {"@context": "https://schema.org", "@type": "WebPage", "@id": SITE + path + "#webpage",
