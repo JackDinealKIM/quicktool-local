@@ -31,7 +31,7 @@ DATA_SOURCE = {
             "계속사업자(01)로 확인된 가맹점만 실었습니다.",
 }
 
-BUILD_DATE = "2026-12-29"             # 사이트 빌드·확인일 (KST)
+BUILD_DATE = "2026-12-30"             # 사이트 빌드·확인일 (KST)
 
 # 사이트맵·RSS 공통 기준 시각 (KST)
 BUILD_DT = "2026-12-29T12:20:00+09:00"
@@ -411,6 +411,17 @@ _SUWON["benefits"] = [
                               "캐시백으로 돌려줍니다. 이 기간에 30만 원을 충전해 전액 결제하면 인센티브 3만 원과 "
                               "캐시백 3만 원을 합쳐 최대 6만 원의 혜택을 받을 수 있습니다."),
 ] + [b for b in _SUWON["benefits"] if b[0] not in ("충전 인센티브", "2026년 12월 추가 혜택")]
+
+# 2027-01-01 가평GP페이 인센티브 인상(가평군 보도자료 2026-12-30)을 가평군 안내에 먼저 반영
+_GAPYEONG = CITY_BY_SLUG["gapyeong"]
+_GAPYEONG["benefits"] = [
+    ("충전 인센티브", "2027년 1월 1일 충전분부터 13% · 월 60만 원 한도(최대 7만 8,000원)로 인상. "
+                    "60만 원을 충전하면 인센티브 7만 8,000원이 더해져 67만 8,000원을 사용할 수 있습니다. "
+                    "예산이 소진되면 조기에 끝날 수 있습니다."),
+    ("명절·축제 캐시백", "설·추석 명절과 코리아그랜드페스티벌 기간에는 월 충전 한도가 100만 원으로 확대되고 "
+                       "본인 충전금으로 결제한 금액의 5%를 캐시백(최대 5만 원)으로 돌려줍니다. "
+                       "100만 원을 충전해 전액 결제하면 인센티브 13만 원과 캐시백 5만 원으로 최대 18% 혜택입니다."),
+] + [b for b in _GAPYEONG["benefits"] if b[0] not in ("충전 인센티브", "2026년 12월 추가 혜택")]
 
 # 업종 분류 (순서 = 화면 노출 순서)
 #   match_keys: CSV '업종명(종목명)'에서 '/' 앞부분을 정리한 값과 정확히 같을 때
@@ -1167,6 +1178,20 @@ for _inc in INCENTIVES:
         _inc["verified"] = "2026-12-29"
         _inc["source_name"] = "수원시청 보도자료 (2026-12-28)"
         _inc["source_url"] = "https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1043&seq=20261228161520521"
+
+# 가평GP페이 2027년 1월 인센티브 인상 (가평군 보도자료 2026-12-30 확인)
+for _inc in INCENTIVES:
+    if _inc["slug"] == "gapyeong":
+        _inc["rate"] = 13.0
+        _inc["limit"] = 600000
+        _inc["special_rate"] = None
+        _inc["special_limit"] = None
+        _inc["basis"] = ("2027년 1월 1일 충전분부터 13% · 월 60만 원 한도(최대 7만 8,000원). "
+                         "설·추석·코리아그랜드페스티벌 기간에는 월 100만 원 한도에 결제액의 5% 캐시백(최대 5만 원)을 "
+                         "더해 최대 18% 혜택. 2026년 12월까지는 한시적으로 12%·월 100만 원 한도였습니다.")
+        _inc["verified"] = "2026-12-30"
+        _inc["source_name"] = "가평군 보도자료 (2026-12-30)"
+        _inc["source_url"] = "https://www.gp.go.kr/portal/selectBbsNttView.do?key=787&bbsNo=127&nttNo=291329&searchCtgry=&searchCnd=all&searchKrwd=&pageIndex=1&integrDeptCode="
 
 # 소식 상세 기준 공통 문구
 NEWS_SOURCE_NOTE = ("모든 소식은 시청·공공기관 공식 누리집 또는 언론 보도를 직접 확인해 정리했고, "
