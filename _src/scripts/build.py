@@ -2022,9 +2022,11 @@ def build_city_news(out, slug, p, news, city_pack):
          f"{c['name']} 공지사항·문화재단·도서관 등 공식 누리집과 지방 언론 보도를 확인해 정리합니다. "
          "각 카드의 출처 링크에서 원문을 볼 수 있습니다."),
         ("다른 도시 소식과 절약 계산기는 어디에 있나요?",
-         "전체 소식은 새 소식 허브에서, 충전 인센티브로 아끼는 금액은 절약 계산기에서 볼 수 있습니다. "
-         f"이번 주 공연·전시 일정은 {c['short']} 행사 페이지에 정리해 두었습니다."),
+         "전체 소식은 새 소식 허브에서, 충전 인센티브로 아끼는 금액은 절약 계산기에서 볼 수 있습니다."
+         + (f" 이번 주 공연·전시 일정은 {c['short']} 행사 페이지에 정리해 두었습니다." if CFG.EVENTS.get(slug) else "")),
     ]
+    ev_btn = ('<a class="btn btn--ghost" href="../events/">이번 주 행사</a>'
+              if CFG.EVENTS.get(slug) else "")
 
     other_links = "".join(
         f'<a class="cat-card" href="{base}{s2}/news/"><span>{esc(city_map[s2]["short"])} 새 소식</span>'
@@ -2041,7 +2043,7 @@ def build_city_news(out, slug, p, news, city_pack):
       <a class="btn btn--ghost" href="{base}{slug}/rss.xml">{esc(c['short'])} 소식 RSS</a>
       <a class="btn btn--ghost" href="{base}calculator/">절약 계산기</a>
       <a class="btn btn--ghost" href="../gift-card/">가맹점 지도</a>
-      <a class="btn btn--ghost" href="../events/">이번 주 행사</a>
+      {ev_btn}
     </div>
   </section>
 
