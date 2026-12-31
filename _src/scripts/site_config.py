@@ -31,7 +31,7 @@ DATA_SOURCE = {
             "계속사업자(01)로 확인된 가맹점만 실었습니다.",
 }
 
-BUILD_DATE = "2026-12-30"             # 사이트 빌드·확인일 (KST)
+BUILD_DATE = "2026-12-31"             # 사이트 빌드·확인일 (KST)
 
 # 사이트맵·RSS 공통 기준 시각 (KST)
 BUILD_DT = "2026-12-29T12:20:00+09:00"
@@ -422,6 +422,51 @@ _GAPYEONG["benefits"] = [
                        "본인 충전금으로 결제한 금액의 5%를 캐시백(최대 5만 원)으로 돌려줍니다. "
                        "100만 원을 충전해 전액 결제하면 인센티브 13만 원과 캐시백 5만 원으로 최대 18% 혜택입니다."),
 ] + [b for b in _GAPYEONG["benefits"] if b[0] not in ("충전 인센티브", "2026년 12월 추가 혜택")]
+
+# 2027-01-01 양평통보 인센티브 인상(경강일보·중도일보 2026-12-31)
+_YANGPYEONG = CITY_BY_SLUG["yangpyeong"]
+_YANGPYEONG["benefits"] = [
+    ("충전 인센티브", "2027년 1월 1일~12월 31일 11% · 월 30만 원 한도(최대 3만 3,000원)로 인상. "
+                    "2026년에는 8%가 적용됐습니다. 예산이 소진되면 조기에 끝날 수 있습니다."),
+] + [b for b in _YANGPYEONG["benefits"] if b[0] not in ("충전 인센티브", "2026년 12월 추가 혜택")]
+
+# 2027년 김포페이 개편(김포시 보도자료 2026-12-31)
+_GIMPO = CITY_BY_SLUG["gimpo"]
+_GIMPO["benefits"] = [
+    ("충전 할인", "2027년 1월부터 평월 8% · 명절 15% 할인, 월 50만 원 한도(평월 최대 4만 원, 명절 최대 7만 5,000원). "
+               "2026년에는 평월 8%·명절 10%, 월 20만 원 한도였습니다. 예산이 소진되면 조기에 끝날 수 있습니다."),
+    ("보유 한도·충전", "충전금 보유 한도는 200만 원에서 100만 원으로 줄고 자동충전(충전예약) 기능은 폐지됩니다. "
+                    "보유잔액이 100만 원을 넘으면 100만 원 이하로 줄 때까지 추가 충전이 제한됩니다."),
+    ("가맹점 기준", "가맹점 등록 기준이 연매출 12억 원 이하에서 15억 원 이하로 완화되고, 가맹점에는 통일된 신규 스티커가 배부됩니다."),
+] + [b for b in _GIMPO["benefits"] if b[0] not in ("충전 할인", "2026년 12월 추가 혜택")]
+
+# 2027년 광명사랑화폐 10% 유지·발행 확대(뉴시스 2026-12-31)
+_GWANGMYEONG = CITY_BY_SLUG["gwangmyeong"]
+_GWANGMYEONG["benefits"] = [
+    ("충전 인센티브", "2027년 1월 10% · 월 50만 원 한도(최대 5만 원). 1월 1~3일은 충전이 중단되고 "
+                    "1월 4일 0시부터 충전과 인센티브 지급이 재개됩니다. 예산이 소진되면 조기에 끝날 수 있습니다."),
+    ("캐시백·발행 규모", "2027년 발행 규모를 2,500억 원으로 확대하고, 명절·가정의 달 등에는 특별 캐시백을 지급합니다. "
+                      "착한가격업소 캐시백도 이어갑니다. 2027년 1월부터 1인당 보유 한도는 150만 원입니다."),
+] + [b for b in _GWANGMYEONG["benefits"] if b[0] not in ("충전 인센티브", "2026년 12월 추가 혜택")]
+
+# 2027년 안산화폐 다온 10% 유지(뉴스다컴·브릿지경제 2026-12-31)
+_ANSAN = CITY_BY_SLUG["ansan"]
+_ANSAN["benefits"] = [
+    ("충전 인센티브", "2027년에도 10% · 월 30만 원 한도(최대 3만 원) 유지. 2027년 충전은 1월 4일 0시부터 시작합니다. "
+                    "예산이 소진되면 조기에 끝날 수 있습니다."),
+    ("2027년 제도 변경", "1월 4일부터 카드 재발급 비용 3,000원은 사용자가 부담합니다. 대규모점포(대형마트·쇼핑센터·백화점) "
+                       "내 입점 개별 점포도 매출 기준(일반 업종 연 12억 원 미만, 도소매·병원·약국·학원 등 연 30억 원 미만)을 "
+                       "충족하면 가맹점 등록이 가능해집니다."),
+] + [b for b in _ANSAN["benefits"] if b[0] not in ("충전 인센티브", "2026년 12월 추가 혜택")]
+
+# 2027-01-06 부천페이 결제 캐시백 전환(부천시 새소식 2026-12-30·머니투데이 2026-12-31)
+_BUCHEON = CITY_BY_SLUG["bucheon"]
+_BUCHEON["benefits"] = [
+    ("결제 캐시백(2027년 1월 6일~)", "2027년 1월 6일 오전 9시부터 충전 인센티브 대신 결제 후캐시백 방식으로 바뀝니다. "
+                                   "1월·3~6월은 월 결제액 30만 원까지 10%(최대 3만 원), 설 명절이 있는 2월은 월 50만 원까지 13%(최대 6만 5,000원) 적립됩니다."),
+    ("전환 일정", "충전은 2026년 12월 28일 0시부터 2027년 1월 6일 오전 9시까지, 결제 취소·환불은 2027년 1월 4일 오전 9시부터 "
+               "6일 오전 9시까지 중단됩니다. 기존 충전금과 인센티브 잔액은 '전환캐시'로 옮겨집니다."),
+] + [b for b in _BUCHEON["benefits"] if b[0] not in ("충전 인센티브", "2026년 12월 추가 혜택")]
 
 # 업종 분류 (순서 = 화면 노출 순서)
 #   match_keys: CSV '업종명(종목명)'에서 '/' 앞부분을 정리한 값과 정확히 같을 때
@@ -1192,6 +1237,70 @@ for _inc in INCENTIVES:
         _inc["verified"] = "2026-12-30"
         _inc["source_name"] = "가평군 보도자료 (2026-12-30)"
         _inc["source_url"] = "https://www.gp.go.kr/portal/selectBbsNttView.do?key=787&bbsNo=127&nttNo=291329&searchCtgry=&searchCnd=all&searchKrwd=&pageIndex=1&integrDeptCode="
+
+# 2027년 지역화폐 개편 (2026-12-31 확인분)
+for _inc in INCENTIVES:
+    if _inc["slug"] == "yangpyeong":
+        _inc["rate"] = 11.0
+        _inc["limit"] = 300000
+        _inc["special_rate"] = None
+        _inc["special_limit"] = None
+        _inc["basis"] = ("2027년 1월 1일~12월 31일 11% · 월 30만 원 한도(최대 3만 3,000원). "
+                         "2026년에는 8%가 적용됐습니다. 예산이 소진되면 조기 종료될 수 있습니다.")
+        _inc["verified"] = "2026-12-31"
+        _inc["source_name"] = "경강일보·중도일보 (2026-12-31)"
+        _inc["source_url"] = "https://ggilbo.kr/View.aspx?No=4381352"
+
+for _inc in INCENTIVES:
+    if _inc["slug"] == "gimpo":
+        _inc["rate"] = 8.0
+        _inc["limit"] = 500000
+        _inc["special_rate"] = 15.0
+        _inc["special_limit"] = 500000
+        _inc["basis"] = ("2027년 1월부터 평월 8% · 명절 15% 할인, 월 50만 원 한도"
+                         "(평월 최대 4만 원, 명절 최대 7만 5,000원). 보유 한도 200만→100만 원, "
+                         "자동충전 폐지, 가맹점 기준 연매출 15억 원 이하로 완화.")
+        _inc["verified"] = "2026-12-31"
+        _inc["source_name"] = "김포시뉴스포털 보도자료 (2026-12-31)"
+        _inc["source_url"] = "https://www.gimpo.go.kr/news/selectBbsNttView.do?key=9377&bbsNo=466&nttNo=1041470&pageUnit=10&pageIndex=1&searchCnd=all"
+
+for _inc in INCENTIVES:
+    if _inc["slug"] == "gwangmyeong":
+        _inc["rate"] = 10.0
+        _inc["limit"] = 500000
+        _inc["special_rate"] = None
+        _inc["special_limit"] = None
+        _inc["basis"] = ("2027년 1월 10% · 월 50만 원 한도(최대 5만 원). 1월 1~3일 충전 중단 후 "
+                         "1월 4일 0시 재개. 2027년 발행 2,500억 원, 1인당 보유 한도 150만 원. "
+                         "명절·가정의 달 특별 캐시백 별도.")
+        _inc["verified"] = "2026-12-31"
+        _inc["source_name"] = "뉴시스 (2026-12-31)"
+        _inc["source_url"] = "https://www.newsis.com/view/NISX20261231_0003931054"
+
+for _inc in INCENTIVES:
+    if _inc["slug"] == "ansan":
+        _inc["rate"] = 10.0
+        _inc["limit"] = 300000
+        _inc["special_rate"] = None
+        _inc["special_limit"] = None
+        _inc["basis"] = ("2027년에도 10% · 월 30만 원 한도(최대 3만 원) 유지. 1월 4일 0시 충전 시작, "
+                         "카드 재발급 3,000원 사용자 부담, 대규모점포 내 입점 개별 점포 가맹 등록 허용.")
+        _inc["verified"] = "2026-12-31"
+        _inc["source_name"] = "뉴스다컴 (2026-12-31)"
+        _inc["source_url"] = "https://www.newsdacom.com/news/view/1065572472334553"
+
+for _inc in INCENTIVES:
+    if _inc["slug"] == "bucheon":
+        _inc["rate"] = 10.0
+        _inc["limit"] = 300000
+        _inc["special_rate"] = 13.0
+        _inc["special_limit"] = 500000
+        _inc["basis"] = ("2027년 1월 6일 9시부터 충전 인센티브 대신 결제 캐시백. 1월·3~6월 월 결제액 30만 원까지 "
+                         "10%(최대 3만 원), 2월은 월 50만 원까지 13%(최대 6만 5,000원). 기존 충전금·인센티브는 "
+                         "전환캐시로 전환.")
+        _inc["verified"] = "2026-12-31"
+        _inc["source_name"] = "부천시청 새소식·머니투데이 (2026-12-31)"
+        _inc["source_url"] = "https://www.mt.co.kr/policy/2026/12/31/2026123110324610375"
 
 # 소식 상세 기준 공통 문구
 NEWS_SOURCE_NOTE = ("모든 소식은 시청·공공기관 공식 누리집 또는 언론 보도를 직접 확인해 정리했고, "

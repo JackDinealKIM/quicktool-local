@@ -25,7 +25,7 @@
     "29": "salary", "30": "salary", "31": "tax", "32": "realestate",
     "33": "salary", "34": "realestate", "35": "life-docs", "36": "life-docs",
     "37": "life-docs", "38": "realestate", "39": "life-docs", "40": "life-docs",
-    "41": "life-docs", "42": "tax", "43": "image-pdf"
+    "41": "life-docs", "42": "tax", "43": "image-pdf", "44": "asset-tax"
   };
 
   // 경기도 31개 시·군 slug (로컬 페이지 분류용)
