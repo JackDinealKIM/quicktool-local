@@ -1,3 +1,8 @@
+> **2027-01-01 변경 — 가맹점 CSV 디렉터리 제거**
+> 검색 색인 어뷰징(대량 생성·Doorway) 리스크로 가맹점 CSV 기반 페이지(`/{city}/gift-card/`, `/{city}/gift-card/{category}/`, `data/{city}/*.json`, `assets/js/gift-card.js`)를 빌드·배포에서 제거했습니다.
+> 이제 사이트는 시·군별 **지역화폐 안내(인센티브·한도·사용 제한·문의처)**, **새 소식**, **생활 공공데이터 6종**, **실시간 공공데이터 허브 10곳**으로 구성됩니다. `build.py`의 `--csv` 인자는 호환용으로만 남아 있고 쓰지 않습니다.
+> (아래 본문의 가맹점 지도·업종 페이지·CSV 설명은 제거 전 기록입니다.)
+
 # 퀵툴즈 로컬 (quicktool.kr/local) — 원본 소스 보존
 
 > 2026-12-25 `https://quicktool.kr/local/` 로 통합되기 전 소스·빌드 결과를 그대로 보존한 폴더입니다. 실제 배포 위치는 `JackDinealKIM/daily-tools` 저장소의 `local/` 입니다.
