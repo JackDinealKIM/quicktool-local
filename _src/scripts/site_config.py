@@ -31,7 +31,7 @@ DATA_SOURCE = {
             "계속사업자(01)로 확인된 가맹점만 실었습니다.",
 }
 
-BUILD_DATE = "2027-01-01"             # 사이트 빌드·확인일 (KST)
+BUILD_DATE = "2027-01-02"             # 사이트 빌드·확인일 (KST)
 
 # 사이트맵·RSS 공통 기준 시각 (KST)
 BUILD_DT = "2026-12-29T12:20:00+09:00"
@@ -491,6 +491,28 @@ _HWASEONG["benefits"] = [
     ("충전 인센티브", "2027년부터 상시 10% · 월 50만 원 한도(최대 5만 원). 2026년에는 7~10%가 적용됐습니다. "
                     "2027년 발행 목표는 1조 원(2026년 7,700억 원)입니다. 예산이 소진되면 조기에 끝날 수 있습니다."),
 ] + [b for b in _HWASEONG["benefits"] if b[0] not in ("충전 인센티브", "2026년 12월 추가 혜택")]
+
+# 2027-01-01 안성사랑카드 인센티브 11% 상향(이뉴스투데이·시민일보 2026-12-31)
+_ANSEONG = CITY_BY_SLUG["anseong"]
+_ANSEONG["benefits"] = [
+    ("충전 인센티브", "2027년 1월 1일부터 11% · 월 200만 원 한도(최대 22만 원)로 인상. "
+                    "2026년에는 10%가 적용됐습니다. 예산이 소진되면 조기에 끝날 수 있습니다."),
+] + [b for b in _ANSEONG["benefits"] if b[0] not in ("충전 인센티브", "2026년 12월 추가 혜택")]
+
+# 2027-01-01 동두천사랑카드 인센티브 13%(동두천시 공식 블로그 2026-12-30)
+_DONGDUCHEON = CITY_BY_SLUG["dongducheon"]
+_DONGDUCHEON["benefits"] = [
+    ("충전 인센티브", "2027년 1월 1일부터 13% · 월 100만 원 한도(최대 13만 원)로 인상. "
+                    "2026년에는 8%가 적용됐습니다. 예산이 소진되면 조기에 끝날 수 있습니다."),
+    ("명절 캐시백", "설·추석 명절 기간에는 추가 캐시백 5%가 지급됩니다. 지급 한도·기간은 경기지역화폐 앱 공지를 확인하세요."),
+] + [b for b in _DONGDUCHEON["benefits"] if b[0] not in ("충전 인센티브", "2026년 12월 추가 혜택")]
+
+# 2027-01-01 연천사랑상품권 인센티브 13%(경인일보 2026-12-28)
+_YEONCHEON = CITY_BY_SLUG["yeoncheon"]
+_YEONCHEON["benefits"] = [
+    ("충전 인센티브", "2027년 1월 1일부터 13%로 인상. 2026년에는 12%가 적용됐고, 2027년 일반발행 규모는 300억 원입니다. "
+                    "월 충전 한도는 경기지역화폐 앱에서 확인하세요. 예산이 소진되면 조기에 끝날 수 있습니다."),
+] + [b for b in _YEONCHEON["benefits"] if b[0] not in ("충전 인센티브", "2026년 12월 추가 혜택")]
 
 # 업종 분류 (순서 = 화면 노출 순서)
 #   match_keys: CSV '업종명(종목명)'에서 '/' 앞부분을 정리한 값과 정확히 같을 때
@@ -1365,6 +1387,46 @@ for _inc in INCENTIVES:
         _inc["verified"] = "2027-01-01"
         _inc["source_name"] = "아시아투데이 (2026-12-27)"
         _inc["source_url"] = "https://www.asiatoday.co.kr/kn/view.php?key=20261227010010511"
+
+# 2027-01-01 안성사랑카드 인센티브 11% 상향 (이뉴스투데이·시민일보 2026-12-31)
+for _inc in INCENTIVES:
+    if _inc["slug"] == "anseong":
+        _inc["rate"] = 11.0
+        _inc["limit"] = 2000000
+        _inc["special_rate"] = None
+        _inc["special_limit"] = None
+        _inc["basis"] = ("2027년 1월 1일부터 11% · 월 200만 원 한도(최대 22만 원). "
+                         "2026년에는 10%가 적용됐습니다. 예산이 소진되면 조기 종료될 수 있습니다.")
+        _inc["verified"] = "2027-01-02"
+        _inc["source_name"] = "이뉴스투데이 (2026-12-31)"
+        _inc["source_url"] = "http://www.enewstoday.co.kr/news/articleView.html?idxno=2510832"
+
+# 2027-01-01 동두천사랑카드 인센티브 13% (동두천시 공식 블로그 2026-12-30)
+for _inc in INCENTIVES:
+    if _inc["slug"] == "dongducheon":
+        _inc["rate"] = 13.0
+        _inc["limit"] = 1000000
+        _inc["special_rate"] = None
+        _inc["special_limit"] = None
+        _inc["basis"] = ("2027년 1월 1일부터 13% · 월 100만 원 한도(최대 13만 원). "
+                         "2026년에는 8%가 적용됐고, 설·추석 명절에는 추가 캐시백 5%가 지급됩니다. "
+                         "예산이 소진되면 조기 종료될 수 있습니다.")
+        _inc["verified"] = "2027-01-02"
+        _inc["source_name"] = "동두천시 공식 블로그 (2026-12-30)"
+        _inc["source_url"] = "https://www.welfarehello.com/community/hometownNews/2027%EB%85%84-%EB%8F%99%EB%91%90%EC%B2%9C%EC%82%AC%EB%9E%91%EC%B9%B4%EB%93%9C-%ED%98%9C%ED%83%9D%EC%9D%B4-%EC%BB%A4%EC%A7%91%EB%8B%88%EB%8B%A4--ff40d171-2d30-49e4-8a2f-3ad6241f034c"
+
+# 2027-01-01 연천사랑상품권 인센티브 13% (경인일보 2026-12-28)
+for _inc in INCENTIVES:
+    if _inc["slug"] == "yeoncheon":
+        _inc["rate"] = 13.0
+        _inc["limit"] = 2000000
+        _inc["special_rate"] = None
+        _inc["special_limit"] = None
+        _inc["basis"] = ("2027년 1월 1일부터 13%(2026년 12%). 일반발행 규모 300억 원으로 확대. "
+                         "월 충전 한도는 경기지역화폐 앱에서 확인. 예산이 소진되면 조기 종료될 수 있습니다.")
+        _inc["verified"] = "2027-01-02"
+        _inc["source_name"] = "경인일보 (2026-12-28)"
+        _inc["source_url"] = "https://www.kyeongin.com/article/1777712"
 
 # 소식 상세 기준 공통 문구
 NEWS_SOURCE_NOTE = ("모든 소식은 시청·공공기관 공식 누리집 또는 언론 보도를 직접 확인해 정리했고, "
